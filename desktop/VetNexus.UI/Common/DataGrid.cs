@@ -11,7 +11,7 @@ namespace VetNexus.UI.Common;
 /// <summary>Salt okunur, tam satır seçimli liste (DevExpress <see cref="GridControl"/>).</summary>
 public class DataGrid : GridControl
 {
-    private const int HeaderPadding = 34;
+    private const int HeaderPadding = 46;
     private readonly GridView _view;
     private readonly RepositoryItemTextEdit _textCell = new() { AllowHtmlDraw = DefaultBoolean.False };
 
@@ -95,7 +95,7 @@ public class DataGrid : GridControl
         var column = new GridColumn { Caption = header, FieldName = property, Width = weight, Visible = true, VisibleIndex = _view.Columns.Count, ColumnEdit = _textCell };
         if (format is not null)
         {
-            column.DisplayFormat.FormatType = format[0] == 'd' ? FormatType.DateTime : FormatType.Numeric;
+            column.DisplayFormat.FormatType = format[0] is 'd' or 'H' ? FormatType.DateTime : FormatType.Numeric;
             column.DisplayFormat.FormatString = format;
         }
 
@@ -114,6 +114,16 @@ public class DataGrid : GridControl
     {
         var column = _view.Columns[property];
         column.MinWidth = Math.Max(column.MinWidth, width);
+        return this;
+    }
+
+    /// <summary>Uzun metin alt satıra iner; satır yüksekliği metne göre büyür.</summary>
+    public DataGrid Wrap(string property)
+    {
+        var memo = new RepositoryItemMemoEdit { AllowHtmlDraw = DefaultBoolean.False, WordWrap = true };
+        RepositoryItems.Add(memo);
+        _view.Columns[property].ColumnEdit = memo;
+        _view.OptionsView.RowAutoHeight = true;
         return this;
     }
 

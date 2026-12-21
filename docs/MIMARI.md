@@ -148,7 +148,7 @@ Servisler durumsuzdur ve `Singleton` kaydedilir; context'i `IUnitOfWorkFactory` 
 18. Mesajlar
 19. Ayarlar
 
-Ardından ADIM 7: gösterge paneli ve raporlar. Sıra bağımlılığa göredir: cari ve depo, borç ve stok hareketi üreten
+Ardından ADIM 7: gösterge paneli ve raporlar (`Business/Reports`, `UI/Reports`). Sıra bağımlılığa göredir: cari ve depo, borç ve stok hareketi üreten
 klinik modüllerden önce gelir.
 
 ## 10. Bilinçli farklar
@@ -167,6 +167,13 @@ klinik modüllerden önce gelir.
 | Parola özeti | PBKDF2 | BCrypt | Görev dosyası |
 | Veritabanı | SQLite | SQL Server LocalDB | Görev dosyası |
 | Yabancı anahtarlar | Çoğu ilişki FK'siz Guid | Gerçek FK, `Restrict` | Bütünlüğü veritabanı da korur |
+| PDF'ler | QuestPDF, her belge ayrı çizim kodu | Tek `ReportDocument` modeli, XtraReports ile çizim | Görünüm bir yerde; içerik arayüzsüz test edilir |
+| Veteriner performans raporu | Sayılar sıfır, "memnuniyet" sütunu | Kayıtlardan gerçek sayılar, memnuniyet yok | Memnuniyet verisi hiçbir yerde toplanmıyor |
+| İşletme sağlık raporu metni | LLM | Yok | Seçilen üç yapay zeka özelliğinin dışında |
+| Taburcu formu ve talimatı | İki ayrı PDF | Tek belge | Aynı bilgiyi tekrar ediyordu |
+| Numune etiketi | PDF | Yok | Etiket yazıcısı gerektirir; numune numarası listededir |
+| Laboratuvar klasörü izleme | Arka plan servisi | Sayfa açılınca okunur | Uygulama her zaman açık değildir |
+| Asistanın kayıt yazan komutları | Var | Yalnız soru yanıtlar | Yanlış anlaşılan cümle kayıt değiştirmesin |
 | Adlandırma | Türkçe kod | İngilizce kod, Türkçe arayüz | Görev dosyası |
 
 ## 11. Şema sapmaları

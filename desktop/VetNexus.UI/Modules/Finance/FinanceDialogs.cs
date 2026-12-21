@@ -1,6 +1,8 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Finance;
 using VetNexus.Business.Stock;
+using VetNexus.Business.Reports;
+using VetNexus.UI.Reports;
 
 namespace VetNexus.UI.Modules.Finance;
 
@@ -102,7 +104,7 @@ public sealed class DebtDialog : EditDialog
 /// <summary>Tahsilat makbuzunun ekran görünümü.</summary>
 public sealed class ReceiptDialog : EditDialog
 {
-    public ReceiptDialog(Receipt receipt) : base($"Tahsilat makbuzu {receipt.No:D6}", saveText: "Kapat", canCancel: false)
+    public ReceiptDialog(Receipt receipt, Action print) : base($"Tahsilat makbuzu {receipt.No:D6}", saveText: "Kapat", canCancel: false)
     {
         if (receipt.IsCancelled) Note("Bu tahsilat iptal edilmiştir.", Theme.ErrorBack);
         Section($"{receipt.Amount.ToMoney()} ({receipt.AmountInWords})");
@@ -119,19 +121,21 @@ public sealed class ReceiptDialog : EditDialog
             .Money("Borç", nameof(ReceiptLine.DebtAmount)).Money("Kapanan", nameof(ReceiptLine.PaidAmount));
         grid.SetRows(receipt.PaidDebts);
         Note(Receipt.Disclaimer);
+        FooterButton("Yazdır / PDF", print);
     }
 
     protected override Result Save() => Result.Ok();
 
-    public static void Show(IWin32Window? owner, Result<Receipt> receipt)
+    public static void Show(IWin32Window? owner, IAccountService accounts, IReportService reports, Guid paymentId)
     {
+        var receipt = accounts.GetReceipt(paymentId);
         if (!receipt.IsSuccess)
         {
             Dialogs.Info(owner, receipt.Message);
             return;
         }
 
-        using var dialog = new ReceiptDialog(receipt.Value);
+        using var dialog = new ReceiptDialog(receipt.Value, () => ReportPreview.Show(owner, reports.Receipt(paymentId)));
         dialog.ShowDialog(owner);
     }
 }

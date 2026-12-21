@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Field;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Field;
 
@@ -35,7 +36,7 @@ public sealed class FieldPlanPage : ModulePage
     private string _explanation = "";
     private bool _isDedicated, _isFilling;
 
-    public FieldPlanPage(IFieldPlanService service, FieldSelection selection, ICurrentUser user) : base("Saha planı")
+    public FieldPlanPage(IFieldPlanService service, FieldSelection selection, IReportService reports, ICurrentUser user) : base("Saha planı")
     {
         (_service, _selection) = (service, selection);
         var canEdit = user.Can(Permission.EditRecords);
@@ -104,6 +105,7 @@ public sealed class FieldPlanPage : ModulePage
         Command("Bekliyor", () => Mark(FieldTaskStatus.Pending), visible: canEdit, bar: planBar);
         Command("Planı sil", () => WithSelected<FieldPlanRow>(_plans, p => Execute(() => _service.Delete(p.Id),
             $"{p.Veterinarian} için {p.Date.ToText()} tarihli saha planı silinecek. Bu işlem geri alınamaz. Emin misiniz?")), ButtonKind.Danger, canEdit, planBar);
+        Command("Saha listesi", () => WithSelected<FieldPlanRow>(_plans, p => Print(() => reports.FieldList(p.Id))), bar: planBar);
         ExcelCommand(_tasks, planBar);
         _from = Filter(new DateInput(DateOnly.FromDateTime(DateTime.Today.AddDays(-30))), 115, "Tarih aralığı", planBar);
         _to = Filter(new DateInput(DateOnly.FromDateTime(DateTime.Today.AddDays(30))), 115, bar: planBar);

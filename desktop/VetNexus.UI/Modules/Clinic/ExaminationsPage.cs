@@ -4,6 +4,7 @@ using VetNexus.Business.Animals;
 using VetNexus.Business.Clinic;
 using VetNexus.Business.People;
 using VetNexus.Business.Stock;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Clinic;
 
@@ -25,7 +26,7 @@ public sealed class ExaminationsPage : ModulePage
     private readonly SimpleButton _edit, _treat, _delete, _deleteTreatment;
 
     public ExaminationsPage(IExaminationService examinations, ITreatmentService treatments, IStockService stock, IAnimalService animals,
-        IVeterinarianService veterinarians, IExoticService exotics, ICurrentUser user) : base("Muayene ve tedavi")
+        IVeterinarianService veterinarians, IExoticService exotics, IReportService reports, ICurrentUser user) : base("Muayene ve tedavi")
     {
         (_examinations, _treatments, _stock, _animals, _veterinarians, _exotics) = (examinations, treatments, stock, animals, veterinarians, exotics);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
@@ -68,6 +69,7 @@ public sealed class ExaminationsPage : ModulePage
         _deleteTreatment = Command("Tedaviyi sil", () => WithSelected<TreatmentRow>(_treatmentGrid, t => Execute(() => _treatments.Delete(t.Id),
             $"{t.Animal} için {t.Medicine} tedavisi ve arınma kaydı silinecek; ilaç depoya döner, borcu ters kayıtla kapanır. "
             + "İlaç hayvana gerçekten uygulandıysa silmeyin. Emin misiniz?")), ButtonKind.Danger, canEdit, treatmentBar);
+        Command("Reçete", () => WithSelected<TreatmentRow>(_treatmentGrid, t => Print(() => reports.Prescription(t.Id))), bar: treatmentBar);
         ExcelCommand(_treatmentGrid, treatmentBar);
         var note = Theme.Label("Sarı satır: arınması süren tedavi.", Theme.SmallFont, Theme.MutedText);
         note.Margin = new Padding(8, 11, 0, 0);

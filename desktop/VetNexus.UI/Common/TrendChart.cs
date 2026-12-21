@@ -3,7 +3,7 @@ using DevExpress.XtraCharts;
 
 namespace VetNexus.UI.Common;
 
-/// <summary>Günlere göre tek çizgi: süt verimi ve gösterge paneli kullanır.</summary>
+/// <summary>Günlere göre tek çizgi: süt verimi ve laboratuvar eğilimi kullanır.</summary>
 public sealed class TrendChart : ChartControl
 {
     private readonly ChartTitle _title = new() { Font = Theme.SectionFont, TextColor = Theme.Primary, WordWrap = true };

@@ -1,5 +1,7 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
+using VetNexus.Business.Reports;
+using VetNexus.UI.Reports;
 
 namespace VetNexus.UI.Common;
 
@@ -217,6 +219,14 @@ public abstract class ModulePage : XtraUserControl
         Success(result.Message);
         Reload();
         return true;
+    }
+
+    /// <summary>Raporu hazırlayıp önizlemede açar; PDF ve yazıcı çıktısı oradan alınır.</summary>
+    protected void Print(Func<Result<ReportDocument>> report)
+    {
+        Cursor.Current = Cursors.WaitCursor;
+        var document = report();
+        ReportPreview.Show(FindForm(), document);
     }
 
     /// <summary>Seçili satır yoksa uyarır.</summary>

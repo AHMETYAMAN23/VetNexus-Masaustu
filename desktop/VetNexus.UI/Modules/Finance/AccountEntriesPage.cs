@@ -1,5 +1,6 @@
 using VetNexus.Business.Finance;
 using VetNexus.Business.People;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Finance;
 
@@ -13,10 +14,10 @@ public sealed class AccountEntriesPage : ModulePage
     private readonly Choice<Guid?> _customer, _veterinarian;
     private readonly Choice<AccountEntryKind?> _kind;
 
-    public AccountEntriesPage(IAccountService service, ICustomerService customers, IVeterinarianService veterinarians) : base("Hesap hareketleri")
+    public AccountEntriesPage(IAccountService service, ICustomerService customers, IVeterinarianService veterinarians, IReportService reports) : base("Hesap hareketleri")
     {
         _service = service;
-        var receipt = Command("Makbuz", () => WithSelected<EntryRow>(_grid, e => ReceiptDialog.Show(FindForm(), _service.GetReceipt(e.Id))));
+        var receipt = Command("Makbuz", () => WithSelected<EntryRow>(_grid, e => ReceiptDialog.Show(FindForm(), _service, reports, e.Id)));
         ExcelCommand(_grid);
 
         var filters = Bar();

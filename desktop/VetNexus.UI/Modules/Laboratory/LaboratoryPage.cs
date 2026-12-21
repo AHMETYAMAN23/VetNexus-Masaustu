@@ -2,6 +2,7 @@ using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
 using VetNexus.Business.Laboratory;
 using VetNexus.Business.People;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Laboratory;
 
@@ -24,7 +25,7 @@ public sealed class LaboratoryPage : ModulePage
     private readonly LabelControl _warnings = Theme.Label("", Theme.SmallFont);
     private readonly SimpleButton _acknowledge, _delete, _approve, _reject, _editProfile, _deleteProfile, _deleteFolder;
 
-    public LaboratoryPage(ILaboratoryService service, IDeviceImportService import, IAnimalService animals, IVeterinarianService veterinarians, ICurrentUser user) : base("Laboratuvar")
+    public LaboratoryPage(ILaboratoryService service, IDeviceImportService import, IAnimalService animals, IVeterinarianService veterinarians, IReportService reports, ICurrentUser user) : base("Laboratuvar")
     {
         (_service, _import, _animals, _veterinarians, _user) = (service, import, animals, veterinarians, user);
         _canEdit = user.Can(Permission.EditRecords);
@@ -35,6 +36,7 @@ public sealed class LaboratoryPage : ModulePage
         _acknowledge = Command("Kritik değer görüldü", () => WithSelected<LabResultRow>(_results, r => Execute(() => _service.AcknowledgeCritical(r.Id))), visible: _canEdit, bar: resultBar);
         _delete = Command("Sil", () => WithSelected<LabResultRow>(_results, r => Execute(() => _service.Delete(r.Id), $"{r.Animal}: {r.Panel} sonucu silinecek. Emin misiniz?")), ButtonKind.Danger,
             _canEdit, resultBar);
+        Command("Sonucu yazdır", () => WithSelected<LabResultRow>(_results, r => Print(() => reports.LabResult(r))), bar: resultBar);
         var today = DateOnly.FromDateTime(DateTime.Today);
         _from = Filter(new DateInput(today.AddMonths(-3)), 115, "Başlangıç", resultBar);
         _to = Filter(new DateInput(today), 115, "Bitiş", resultBar);

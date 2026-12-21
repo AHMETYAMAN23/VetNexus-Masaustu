@@ -125,13 +125,13 @@ internal sealed partial class FieldTaskPool
     // --- İşletme bilgisi ---
 
     public Farm Farm(Guid id) => _farms[id];
-    public RouteOptions Options => new(new GeoPoint(Settings.ClinicLatitude, Settings.ClinicLongitude), Settings.RoadCurveFactor, Settings.AverageSpeedKmh);
+    public RouteOptions Options => Settings.RouteOptions();
     public int TravelLimit => (int)(Veterinarian.DailyWorkMinutes * Settings.MaxTravelRatio);
 
     public BiosecurityClass BiosecurityOf(Guid farmId) =>
         _risks.TryGetValue(farmId, out var risk) ? RoutePlanner.Biosecurity(risk.Level, risk.Suspicion is not null) : BiosecurityClass.Clean;
 
-    private int FixedMinutes(Guid farmId) => Settings.FarmPreparationMinutes + (BiosecurityOf(farmId) == BiosecurityClass.Suspicious ? Settings.BiosecurityExtraMinutes : 0);
+    private int FixedMinutes(Guid farmId) => Settings.WorkMinutes(BiosecurityOf(farmId), 0);
 
     public RouteStop StopFor(Guid farmId, IEnumerable<FieldWork> tasks) =>
         new(farmId, _farms[farmId].Name, GeoPoint.Of(_farms[farmId]), FixedMinutes(farmId) + tasks.Sum(t => t.Minutes), BiosecurityOf(farmId));
@@ -162,4 +162,14 @@ internal sealed partial class FieldTaskPool
 
     public RouteCandidate Candidate(Guid farmId, IReadOnlyList<FieldWork> tasks) =>
         new(StopFor(farmId, tasks), FarmRow(farmId, tasks).Priority, FixedMinutes(farmId), Units(tasks).Select(u => u.Sum(t => t.Minutes)).ToList());
+}
+
+internal static class FieldSettingsRules
+{
+    public static RouteOptions RouteOptions(this FieldSettings settings) =>
+        new(new GeoPoint(settings.ClinicLatitude, settings.ClinicLongitude), settings.RoadCurveFactor, settings.AverageSpeedKmh);
+
+    /// <summary>İşletmede geçecek süre: hazırlık, şüpheliyse ek biyogüvenlik ve işler.</summary>
+    public static int WorkMinutes(this FieldSettings settings, BiosecurityClass biosecurity, int taskMinutes) =>
+        settings.FarmPreparationMinutes + (biosecurity == BiosecurityClass.Suspicious ? settings.BiosecurityExtraMinutes : 0) + taskMinutes;
 }

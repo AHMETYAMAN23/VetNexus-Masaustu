@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Finance;
+using VetNexus.Business.Reports;
 using VetNexus.Business.Stock;
 
 namespace VetNexus.UI.Modules.Finance;
@@ -7,23 +8,29 @@ namespace VetNexus.UI.Modules.Finance;
 /// <summary>Müşteri bakiyeleri; altta seçili müşterinin hareketleri, ekstresi ve borç yaşlandırması.</summary>
 public sealed class AccountsPage : ModulePage
 {
+    private const int StatementMonths = 3;
+
     private readonly IAccountService _service;
     private readonly IStockSaleService _sales;
+    private readonly IReportService _reports;
     private readonly StatCards _cards = new("Bugün", "Bu hafta", "Bu ay", "Açık alacak", "Bu ay net (tahsilat − gider)");
     private readonly DataGrid _grid = new(), _entries = new(), _statement = new(), _aging = new();
     private readonly SearchControl _search;
     private readonly Choice<AccountListFilter?> _filter;
     private readonly SimpleButton _cancel, _receipt;
 
-    public AccountsPage(IAccountService service, IStockSaleService sales, ICurrentUser user) : base("Cari hesap")
+    public AccountsPage(IAccountService service, IStockSaleService sales, IReportService reports, ICurrentUser user) : base("Cari hesap")
     {
         _service = service;
         _sales = sales;
+        _reports = reports;
         var canEdit = user.Can(Permission.EditRecords);
         Command("Tahsilat al", TakePayment, ButtonKind.Primary, canEdit);
         Command("Borç / satış", () => WithAccount(account => Open(new DebtDialog(_service, _sales, account))), visible: canEdit);
         _cancel = Command("Hareketi iptal et", CancelEntry, visible: canEdit);
-        _receipt = Command("Makbuz", () => WithSelected<EntryRow>(_entries, e => ReceiptDialog.Show(FindForm(), _service.GetReceipt(e.Id))));
+        _receipt = Command("Makbuz", () => WithSelected<EntryRow>(_entries, e => ReceiptDialog.Show(FindForm(), _service, _reports, e.Id)));
+        Command("Ekstre", () => WithSelected<CustomerAccountRow>(_grid, c => Print(() =>
+            _reports.Statement(c.CustomerId, DateOnly.FromDateTime(DateTime.Today.AddMonths(-StatementMonths)), DateOnly.FromDateTime(DateTime.Today)))));
         ExcelCommand(_grid);
 
         var filters = Bar();
@@ -113,7 +120,7 @@ public sealed class AccountsPage : ModulePage
     private void TakePayment() => WithAccount(account =>
     {
         var dialog = new PaymentDialog(_service, account);
-        if (Open(dialog)) ReceiptDialog.Show(FindForm(), _service.GetReceipt(dialog.PaymentId));
+        if (Open(dialog)) ReceiptDialog.Show(FindForm(), _service, _reports, dialog.PaymentId);
     });
 
     private void CancelEntry() => WithSelected<EntryRow>(_entries, e =>

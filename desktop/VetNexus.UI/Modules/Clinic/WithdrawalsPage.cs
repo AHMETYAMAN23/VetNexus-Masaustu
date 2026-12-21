@@ -1,5 +1,6 @@
 using VetNexus.Business.Clinic;
 using VetNexus.Business.People;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Clinic;
 
@@ -12,7 +13,7 @@ public sealed class WithdrawalsPage : ModulePage
     private readonly Choice<Guid?> _farm;
     private readonly DateInput _day;
 
-    public WithdrawalsPage(IWithdrawalService service, IFarmService farms) : base("Arınma takvimi")
+    public WithdrawalsPage(IWithdrawalService service, IFarmService farms, IReportService reports) : base("Arınma takvimi")
     {
         _service = service;
         var feast = service.NextFeast();
@@ -33,6 +34,7 @@ public sealed class WithdrawalsPage : ModulePage
         var slaughterBar = Bar();
         _day = Filter(new DateInput(feast.Day), 115, "Kesim günü", slaughterBar);
         Command("Bayram gününü seç", () => _day.Date = feast.Day, bar: slaughterBar);
+        Command("Listeyi yazdır", () => Print(() => reports.Slaughter(_day.Required, _farm.Value)), bar: slaughterBar);
         ExcelCommand(_slaughter, slaughterBar);
         var note = Theme.Label($"Sıradaki Kurban Bayramı: {feast.Day.ToText()} ({feast.DaysLeft} gün){(feast.IsEstimate ? ", tahmini" : "")}. "
             + "Listedekilerin et arınması kesim gününde hâlâ sürüyor olacak.", Theme.SmallFont, Theme.MutedText);
@@ -40,6 +42,7 @@ public sealed class WithdrawalsPage : ModulePage
         slaughterBar.Controls.Add(note);
 
         var activeBar = Bar();
+        Command("Süt yasağı listesi", () => Print(() => reports.MilkBan(_farm.Value)), bar: activeBar);
         ExcelCommand(_active, activeBar);
         var tabs = Tabs();
         Tab(tabs, "Arınmadakiler", _active, activeBar);

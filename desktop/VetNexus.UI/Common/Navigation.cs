@@ -1,12 +1,14 @@
 using VetNexus.UI.Modules.Animals;
 using VetNexus.UI.Modules.Assistant;
 using VetNexus.UI.Modules.Clinic;
+using VetNexus.UI.Modules.Dashboard;
 using VetNexus.UI.Modules.Field;
 using VetNexus.UI.Modules.Finance;
 using VetNexus.UI.Modules.Laboratory;
 using VetNexus.UI.Modules.Messaging;
 using VetNexus.UI.Modules.People;
 using VetNexus.UI.Modules.Preventive;
+using VetNexus.UI.Modules.Reports;
 using VetNexus.UI.Modules.Reproduction;
 using VetNexus.UI.Modules.Settings;
 using VetNexus.UI.Modules.Stock;
@@ -25,6 +27,9 @@ public static class Navigation
 {
     public static readonly IReadOnlyList<MenuGroup> Groups =
     [
+        new("Genel",
+            new MenuEntry("Gösterge paneli", typeof(DashboardPage)),
+            new MenuEntry("Raporlar", typeof(ReportsPage))),
         new("Kayıtlar",
             new MenuEntry("Müşteriler", typeof(CustomersPage)),
             new MenuEntry("İşletmeler", typeof(FarmsPage)),

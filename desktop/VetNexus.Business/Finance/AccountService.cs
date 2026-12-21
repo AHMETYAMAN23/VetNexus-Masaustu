@@ -81,7 +81,7 @@ internal sealed class AccountService(ServiceContext context) : ServiceBase(conte
         if (uow.Find<Customer>(customerId) is not { } customer) return Result<CustomerAccount>.Fail(NotFound);
         var entries = WithNames(uow).Where(e => e.CustomerId == customerId).OrderBy(e => e.Date).ToList();
         var rows = ToRows(uow, entries.Where(e => e.Type != EntryType.Reversal).Reverse().ToList(), entries.CancelledIds());
-        return new CustomerAccount(customer.Id, customer.DisplayName, entries.Balance(), customer.DefaultDueDays, rows, Statement(entries), Aging(entries));
+        return new CustomerAccount(customer.Id, customer.DisplayName, entries.Balance(), customer.DefaultDueDays, rows, Statement(entries), entries.Aging(Today));
     });
 
     private static List<StatementLine> Statement(List<AccountEntry> entries)
@@ -94,17 +94,6 @@ internal sealed class AccountService(ServiceContext context) : ServiceBase(conte
             balance += isDebt ? e.Amount : -e.Amount;
             return new StatementLine(e.Date, e.Description, isDebt ? e.Amount : null, isDebt ? null : e.Amount, balance);
         }).ToList();
-    }
-
-    private List<AgingBucket> Aging(List<AccountEntry> entries)
-    {
-        var open = entries.OpenDebts().Select(o => (Days: Today.DayNumber - o.Debt.Due().DayNumber, o.Open)).ToList();
-        AgingBucket Bucket(string label, int min, int max) => new(label, open.Where(o => o.Days >= min && o.Days <= max).Sum(o => o.Open));
-        return
-        [
-            Bucket("Vadesi gelmemiş", int.MinValue, -1), Bucket("0-30 gün", 0, 30), Bucket("31-60 gün", 31, 60),
-            Bucket("61-90 gün", 61, 90), Bucket("90 günden eski", 91, int.MaxValue)
-        ];
     }
 
     public Result<EntryList> Entries(EntryFilter filter) => Read(uow =>

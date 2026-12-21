@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Finance;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Finance;
 
@@ -11,13 +12,14 @@ public sealed class CashPage : ModulePage
     private readonly DataGrid _payments = new(), _revenues = new(), _entries = new(), _expenses = new();
     private readonly DateInput _day;
 
-    public CashPage(ICashService service, ICurrentUser user) : base("Kasa ve giderler")
+    public CashPage(ICashService service, IReportService reports, ICurrentUser user) : base("Kasa ve giderler")
     {
         _service = service;
         var canEdit = user.Can(Permission.EditRecords);
         Command("Gider ekle", () => Open(new ExpenseDialog(_service)), ButtonKind.Primary, canEdit);
         SimpleButton cancel = Command("Gideri iptal et", () => WithSelected<ExpenseRow>(_expenses, e =>
             Execute(() => _service.CancelExpense(e.Id), $"\"{e.Description}\" gideri ({e.Amount.ToMoney()}) iptal edilsin mi?")), visible: canEdit);
+        Command("Gün sonu raporu", () => Print(() => reports.DayEnd(_day!.Required)));
         ExcelCommand(_expenses).Text = "Giderleri Excel'e aktar";
         _day = Filter(new DateInput(), 120, "Gün");
 

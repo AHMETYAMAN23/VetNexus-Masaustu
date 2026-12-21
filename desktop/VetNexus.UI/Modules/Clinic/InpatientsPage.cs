@@ -3,6 +3,7 @@ using VetNexus.Business.Animals;
 using VetNexus.Business.Clinic;
 using VetNexus.Business.Messaging;
 using VetNexus.Business.People;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Clinic;
 
@@ -23,7 +24,7 @@ public sealed class InpatientsPage : ModulePage
     private readonly SimpleButton _edit, _surgeryConsent, _start, _finish, _delete, _note, _stayConsent, _discharge, _instruction, _deleteStay, _dischargedInstruction, _dischargedConsent;
 
     public InpatientsPage(ISurgeryService surgeries, IHospitalizationService stays, IConsentService consents, IDischargeService discharges, IMessageService messages, IAnimalService animals,
-        IVeterinarianService veterinarians, ICurrentUser user) : base("Operasyon ve yatış")
+        IVeterinarianService veterinarians, IReportService reports, ICurrentUser user) : base("Operasyon ve yatış")
     {
         (_surgeries, _stays, _consents, _discharges, _messages, _animals, _veterinarians) = (surgeries, stays, consents, discharges, messages, animals, veterinarians);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
@@ -42,11 +43,12 @@ public sealed class InpatientsPage : ModulePage
         var surgeryBar = Bar();
         _edit = Command("Düzenle", EditSurgery, visible: canEdit, bar: surgeryBar);
         _surgeryConsent = Command("Onam formu", () => WithSelected<SurgeryRow>(_surgeryGrid, s => OpenConsent(ConsentType.Surgery, s.Id)), visible: canEdit, bar: surgeryBar);
+        Command("Onamı yazdır", () => WithSelected<SurgeryRow>(_surgeryGrid, s => Print(() => reports.Consent(ConsentType.Surgery, s.Id))), bar: surgeryBar);
         _start = Command("Başlat", StartSurgery, visible: canEdit, bar: surgeryBar);
         _finish = Command("Sonuç kaydet", () => WithSelected<SurgeryRow>(_surgeryGrid, s => Open(new SurgeryResultDialog(_surgeries, s))), visible: canEdit, bar: surgeryBar);
         _delete = Command("Sil", () => WithSelected<SurgeryRow>(_surgeryGrid, s => Execute(() => _surgeries.Delete(s.Id), $"{s.Animal} için planlanan operasyon silinecek. Emin misiniz?")),
             ButtonKind.Danger, canEdit, surgeryBar);
-        _search = Search("Hayvan, sahip ya da veteriner ara", 230, surgeryBar);
+        _search = Search("Hayvan, sahip, veteriner ara", 180, surgeryBar);
         _from = Filter(new DateInput(DateOnly.FromDateTime(DateTime.Today.AddDays(-14))), 115, "Tarih aralığı", surgeryBar);
         _to = Filter(new DateInput(DateOnly.FromDateTime(DateTime.Today.AddDays(30))), 115, bar: surgeryBar);
 
@@ -64,6 +66,7 @@ public sealed class InpatientsPage : ModulePage
         _discharge = Command("Taburcu et", () => WithSelected<HospitalizationRow>(_activeGrid, s => Open(new DischargeDialog(_stays, s))), ButtonKind.Primary, canEdit, stayBar);
         _deleteStay = Command("Yatışı sil", () => WithSelected<HospitalizationRow>(_activeGrid, s => Execute(() => _stays.Delete(s.Id), $"{s.Animal} için açılan yatış silinecek. Emin misiniz?")),
             ButtonKind.Danger, canEdit, stayBar);
+        PrintCommands(_activeGrid, stayBar);
 
         _dischargedGrid.Column("Hayvan", nameof(HospitalizationRow.Animal), 90).Column("İşletme / sahip", nameof(HospitalizationRow.Owner), 130).Column("Kafes", nameof(HospitalizationRow.CageNo), 55)
             .Time("Giriş", nameof(HospitalizationRow.AdmittedAt)).Time("Çıkış", nameof(HospitalizationRow.DischargedAt)).Column("Gün", nameof(HospitalizationRow.Days), 45, "N0")
@@ -71,7 +74,14 @@ public sealed class InpatientsPage : ModulePage
         var dischargedBar = Bar();
         _dischargedInstruction = Command("Taburcu talimatı", () => WithSelected<HospitalizationRow>(_dischargedGrid, OpenInstruction), visible: canEdit, bar: dischargedBar);
         _dischargedConsent = Command("Onam formu", () => WithSelected<HospitalizationRow>(_dischargedGrid, s => OpenConsent(ConsentType.Hospitalization, s.Id)), visible: canEdit, bar: dischargedBar);
+        PrintCommands(_dischargedGrid, dischargedBar);
         _dischargedGrid.SelectionChanged += (_, _) => ShowDischarged();
+
+        void PrintCommands(DataGrid grid, FlowLayoutPanel bar)
+        {
+            Command("Talimatı yazdır", () => WithSelected<HospitalizationRow>(grid, s => Print(() => reports.Discharge(s.Id))), bar: bar);
+            Command("Onamı yazdır", () => WithSelected<HospitalizationRow>(grid, s => Print(() => reports.Consent(ConsentType.Hospitalization, s.Id))), bar: bar);
+        }
 
         var tabs = Tabs();
         Tab(tabs, "Operasyonlar", Split(_surgeryGrid, _surgeryInfo, 330), surgeryBar);

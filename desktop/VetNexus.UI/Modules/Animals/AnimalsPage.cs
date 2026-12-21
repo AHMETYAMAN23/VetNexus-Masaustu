@@ -6,6 +6,7 @@ using VetNexus.Business.Preventive;
 using VetNexus.Business.Stock;
 using VetNexus.UI.Modules.Clinic;
 using VetNexus.UI.Modules.Preventive;
+using VetNexus.Business.Reports;
 
 namespace VetNexus.UI.Modules.Animals;
 
@@ -34,7 +35,7 @@ public sealed class AnimalsPage : ModulePage
 
     public AnimalsPage(IAnimalService service, IAnimalExitService exits, IAnimalSeriesService series, IAnimalMeasurementService measurements,
         IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, IPreventiveService preventive,
-        IExaminationService examinations, ITreatmentService treatments, IStockService stock, IExoticService exotics, ICurrentUser user) : base("Hayvanlar")
+        IExaminationService examinations, ITreatmentService treatments, IStockService stock, IExoticService exotics, IReportService reports, ICurrentUser user) : base("Hayvanlar")
     {
         (_service, _exits, _series, _measurements) = (service, exits, series, measurements);
         (_farms, _customers, _veterinarians, _preventive) = (farms, customers, veterinarians, preventive);
@@ -54,6 +55,7 @@ public sealed class AnimalsPage : ModulePage
         _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: canEdit);
         _exit = Command("Kayıttan çıkar", () => WithSelected<AnimalRow>(_grid, a => Open(new AnimalExitDialog(_exits, _farms, a))), visible: user.Can(Permission.ExitAnimals));
         Command("Kalıcı sil", Delete, ButtonKind.Danger, user.Can(Permission.DeleteAnimals));
+        Command("Aşı karnesi", () => WithSelected<AnimalRow>(_grid, a => Print(() => reports.VaccinationCard(a.Id))));
         ExcelCommand(_grid);
 
         var filters = Bar();

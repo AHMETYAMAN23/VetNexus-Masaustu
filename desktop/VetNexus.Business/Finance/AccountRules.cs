@@ -42,6 +42,18 @@ internal static class AccountRules
     /// <summary>Vadesi geçmiş açık borç toplamı.</summary>
     public static decimal Overdue(this IReadOnlyCollection<AccountEntry> entries, DateOnly today) => entries.OpenDebts().Where(d => d.Debt.Due() < today).Sum(d => d.Open);
 
+    /// <summary>Açık borçların, vadesinin üzerinden geçen güne göre dağılımı.</summary>
+    public static IReadOnlyList<AgingBucket> Aging(this IReadOnlyCollection<AccountEntry> entries, DateOnly today)
+    {
+        var open = entries.OpenDebts().Select(o => (Days: today.DayNumber - o.Debt.Due().DayNumber, o.Open)).ToList();
+        AgingBucket Bucket(string label, int min, int max) => new(label, open.Where(o => o.Days >= min && o.Days <= max).Sum(o => o.Open));
+        return
+        [
+            Bucket("Vadesi gelmemiş", int.MinValue, -1), Bucket("0-30 gün", 0, 30), Bucket("31-60 gün", 31, 60),
+            Bucket("61-90 gün", 61, 90), Bucket("90 günden eski", 91, int.MaxValue)
+        ];
+    }
+
     public static AccountEntryKind Kind(this AccountEntry entry) => entry.Type switch
     {
         EntryType.Payment => AccountEntryKind.Payment,
