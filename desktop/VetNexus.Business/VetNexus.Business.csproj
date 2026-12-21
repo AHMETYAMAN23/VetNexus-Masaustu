@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VetNexus.DataAccess\VetNexus.DataAccess.csproj" />
+    <ProjectReference Include="..\VetNexus.Entities\VetNexus.Entities.csproj" />
+    <InternalsVisibleTo Include="VetNexus.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="QuestPDF" Version="2025.7.4" />
+  </ItemGroup>
+</Project>
