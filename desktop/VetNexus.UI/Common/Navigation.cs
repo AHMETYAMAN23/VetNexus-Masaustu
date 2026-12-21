@@ -3,6 +3,7 @@ using VetNexus.UI.Modules.Clinic;
 using VetNexus.UI.Modules.Finance;
 using VetNexus.UI.Modules.People;
 using VetNexus.UI.Modules.Preventive;
+using VetNexus.UI.Modules.Reproduction;
 using VetNexus.UI.Modules.Stock;
 
 namespace VetNexus.UI.Common;
@@ -29,7 +30,9 @@ public static class Navigation
             new MenuEntry("Arınma takvimi", typeof(WithdrawalsPage)),
             new MenuEntry("Koruyucu hekimlik", typeof(PreventivePage)),
             new MenuEntry("Toplu işlem", typeof(BulkApplicationPage)),
-            new MenuEntry("Operasyon ve yatış", typeof(InpatientsPage))),
+            new MenuEntry("Operasyon ve yatış", typeof(InpatientsPage)),
+            new MenuEntry("Üreme ve tohumlama", typeof(ReproductionPage)),
+            new MenuEntry("Süt verimi", typeof(MilkPage))),
         new("Finans",
             new MenuEntry("Cari hesap", typeof(AccountsPage)),
             new MenuEntry("Hesap hareketleri", typeof(AccountEntriesPage)),
@@ -38,6 +41,7 @@ public static class Navigation
         new("Depo",
             new MenuEntry("Depo", typeof(StockPage)),
             new MenuEntry("Stok hareketleri", typeof(StockMovementsPage)),
+            new MenuEntry("Boğalar ve azot tankları", typeof(SemenPage)),
             new MenuEntry("ATS dışa aktarım", typeof(VaccineExportPage))),
         new("Yönetim",
             new MenuEntry("Veterinerler", typeof(VeterinariansPage)),

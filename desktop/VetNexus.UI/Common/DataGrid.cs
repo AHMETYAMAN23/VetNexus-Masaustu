@@ -119,6 +119,35 @@ public class DataGrid : GridControl
 
     public DataGrid Money(string header, string property, int weight = 75) => Column(header, property, weight, "N2");
 
+    /// <summary>Hücreye yazılabilen sayı sütunu. Girilenler <see cref="EditedRows{T}"/> ile okunur.</summary>
+    /// <param name="header">Sütun başlığı.</param>
+    /// <param name="property">Satır nesnesinin yazılabilir özelliği.</param>
+    /// <param name="weight">Genişlik payı.</param>
+    /// <param name="max">En büyük değer.</param>
+    /// <param name="decimals">Ondalık basamak.</param>
+    public DataGrid Editable(string header, string property, int weight, decimal max, int decimals = 0)
+    {
+        Column(header, property, weight, right: true);
+        var editor = new RepositoryItemSpinEdit { MinValue = 0, MaxValue = max, AllowNullInput = DefaultBoolean.True, IsFloatValue = decimals > 0 };
+        editor.MaskSettings.MaskExpression = "F" + decimals;
+        editor.UseMaskAsDisplayFormat = true;
+        RepositoryItems.Add(editor);
+        _view.OptionsBehavior.Editable = true;
+        _view.OptionsBehavior.EditorShowMode = EditorShowMode.MouseDown;
+        foreach (GridColumn column in _view.Columns) column.OptionsColumn.AllowEdit = column.FieldName == property;
+        _view.Columns[property].ColumnEdit = editor;
+        _view.Columns[property].AppearanceCell.BackColor = Theme.Surface;
+        return this;
+    }
+
+    /// <summary>Yazılmakta olan hücreyi de alarak bütün satırları döner.</summary>
+    public List<T> EditedRows<T>() where T : class
+    {
+        _view.CloseEditor();
+        _view.UpdateCurrentRow();
+        return ((IEnumerable<T>)DataSource).ToList();
+    }
+
     /// <summary>"#RRGGBB" metnini yazmak yerine hücreyi o renge boyayan sütun.</summary>
     public DataGrid Swatch(string header, string property, int weight = 30)
     {
