@@ -168,10 +168,10 @@
     "semantic_hash": "e1c06e9de78b4e1f6e8011e5bf05fb90"
   },
   "desktop/VetNexus.DataAccess/Repositories/UnitOfWork.cs": {
-    "mtime": 1797838707.185444,
-    "seen": 1797840486.5707138,
-    "ast_hash": "76ec037ce6a0f3e8b29d590d3f115cad",
-    "semantic_hash": "76ec037ce6a0f3e8b29d590d3f115cad"
+    "mtime": 1797844374.5367372,
+    "seen": 1797844418.6197937,
+    "ast_hash": "c308aa13e3229cd434120b2beb35e35d",
+    "semantic_hash": "c308aa13e3229cd434120b2beb35e35d"
   },
   "desktop/VetNexus.DataAccess/Seed/CatalogData.cs": {
     "mtime": 1797838758.268871,
@@ -294,10 +294,10 @@
     "semantic_hash": "2a721f926e0c7170c8cb91c150ffdd38"
   },
   "desktop/VetNexus.Entities/Enums/AnimalKindExtensions.cs": {
-    "mtime": 1797838410.243397,
-    "seen": 1797840486.5707138,
-    "ast_hash": "988f089bbc372a977c9799284535dd09",
-    "semantic_hash": "988f089bbc372a977c9799284535dd09"
+    "mtime": 1797843613.1482666,
+    "seen": 1797844418.6197937,
+    "ast_hash": "94ffb1cbfbe71898ace0ac78b98c51f2",
+    "semantic_hash": "94ffb1cbfbe71898ace0ac78b98c51f2"
   },
   "desktop/VetNexus.Entities/Enums/ClinicEnums.cs": {
     "mtime": 1797838410.1820922,
@@ -474,10 +474,10 @@
     "semantic_hash": "1386778dff7c5154ad060382cb707c97"
   },
   "desktop/VetNexus.UI/Common/EditDialog.cs": {
-    "mtime": 1797840649.2842984,
-    "seen": 1797840739.5598366,
-    "ast_hash": "0510da944e1e541283fc04f73aabe125",
-    "semantic_hash": "0510da944e1e541283fc04f73aabe125"
+    "mtime": 1797844003.6611204,
+    "seen": 1797844418.6197937,
+    "ast_hash": "ca2b7f0661f5bce1baf959e6ede8dd78",
+    "semantic_hash": "ca2b7f0661f5bce1baf959e6ede8dd78"
   },
   "desktop/VetNexus.UI/Common/GlobalExceptionHandler.cs": {
     "mtime": 1797840649.4323084,
@@ -492,16 +492,16 @@
     "semantic_hash": "c3aaaf96e835cd899dde3b43a9dc5308"
   },
   "desktop/VetNexus.UI/Common/ModulePage.cs": {
-    "mtime": 1797840662.9191556,
-    "seen": 1797840739.5598366,
-    "ast_hash": "7a66d3ccfbfed5c37dd3f920deb21b35",
-    "semantic_hash": "7a66d3ccfbfed5c37dd3f920deb21b35"
+    "mtime": 1797843613.211734,
+    "seen": 1797844418.6197937,
+    "ast_hash": "f39fc76daffe1ed819cd703161a7fde6",
+    "semantic_hash": "f39fc76daffe1ed819cd703161a7fde6"
   },
   "desktop/VetNexus.UI/Common/Navigation.cs": {
-    "mtime": 1797842376.0328946,
-    "seen": 1797842448.2425303,
-    "ast_hash": "29cdcd48c6c0930a1a0bb9642b5c1430",
-    "semantic_hash": "29cdcd48c6c0930a1a0bb9642b5c1430"
+    "mtime": 1797844309.40411,
+    "seen": 1797844418.6197937,
+    "ast_hash": "cab29301c9c970340588c5aa9eed08d2",
+    "semantic_hash": "cab29301c9c970340588c5aa9eed08d2"
   },
   "desktop/VetNexus.UI/Common/Theme.cs": {
     "mtime": 1797840649.2790053,
@@ -558,16 +558,16 @@
     "semantic_hash": "c895d542ed91d5cc591c0e38845e658a"
   },
   "docs/ILERLEME.md": {
-    "mtime": 1797842444.4548306,
-    "seen": 1797842448.2425303,
-    "ast_hash": "6d712513b79db0e0f5027b46b38b3aa4",
-    "semantic_hash": "6d712513b79db0e0f5027b46b38b3aa4"
+    "mtime": 1797844414.384037,
+    "seen": 1797844418.6197937,
+    "ast_hash": "007d3c00251039e788a4e720a024158a",
+    "semantic_hash": "007d3c00251039e788a4e720a024158a"
   },
   "docs/MIMARI.md": {
-    "mtime": 1797840736.2267578,
-    "seen": 1797840739.5598366,
-    "ast_hash": "28cb9176ad1984b7e383383a273c814c",
-    "semantic_hash": "28cb9176ad1984b7e383383a273c814c"
+    "mtime": 1797844414.384037,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a597bf813bd94b625a624fe2d462618b",
+    "semantic_hash": "a597bf813bd94b625a624fe2d462618b"
   },
   "desktop/VetNexus.UI/Common/TurkishLocalizer.cs": {
     "mtime": 1797840649.2817442,
@@ -622,5 +622,305 @@
     "seen": 1797842448.2425303,
     "ast_hash": "204ab2b7399eeb9e91a7406605ced77b",
     "semantic_hash": "204ab2b7399eeb9e91a7406605ced77b"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalExitService.cs": {
+    "mtime": 1797843613.1537097,
+    "seen": 1797844418.6197937,
+    "ast_hash": "d7d7c1fb054c9676ec5c7da676844c59",
+    "semantic_hash": "d7d7c1fb054c9676ec5c7da676844c59"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalFormValidator.cs": {
+    "mtime": 1797843613.151375,
+    "seen": 1797844418.6197937,
+    "ast_hash": "643704045339467f7eba4d0c70e67842",
+    "semantic_hash": "643704045339467f7eba4d0c70e67842"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalMeasurementService.cs": {
+    "mtime": 1797843613.154715,
+    "seen": 1797844418.6197937,
+    "ast_hash": "8b0b475b35d8010d559e9a817fc31e73",
+    "semantic_hash": "8b0b475b35d8010d559e9a817fc31e73"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalModels.cs": {
+    "mtime": 1797843613.150374,
+    "seen": 1797844418.6197937,
+    "ast_hash": "7c1ebd4abbf43633b190aa661ac008d6",
+    "semantic_hash": "7c1ebd4abbf43633b190aa661ac008d6"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalSeriesService.cs": {
+    "mtime": 1797843613.1537097,
+    "seen": 1797844418.6197937,
+    "ast_hash": "e96c10801ece0d47854fb5719fdebaef",
+    "semantic_hash": "e96c10801ece0d47854fb5719fdebaef"
+  },
+  "desktop/VetNexus.Business/Animals/AnimalService.cs": {
+    "mtime": 1797843613.1529596,
+    "seen": 1797844418.6197937,
+    "ast_hash": "1ae4b443a7f7152ca5432c281a9f6563",
+    "semantic_hash": "1ae4b443a7f7152ca5432c281a9f6563"
+  },
+  "desktop/VetNexus.Business/Animals/EarTagRules.cs": {
+    "mtime": 1797843613.1493726,
+    "seen": 1797844418.6197937,
+    "ast_hash": "b05af0d88c72eae76fd383642efbb416",
+    "semantic_hash": "b05af0d88c72eae76fd383642efbb416"
+  },
+  "desktop/VetNexus.Business/Finance/AccountModels.cs": {
+    "mtime": 1797844003.591864,
+    "seen": 1797844418.6197937,
+    "ast_hash": "b80203da3e610b9f38af5b5795a31d31",
+    "semantic_hash": "b80203da3e610b9f38af5b5795a31d31"
+  },
+  "desktop/VetNexus.Business/Finance/AccountRules.cs": {
+    "mtime": 1797844003.591864,
+    "seen": 1797844418.6197937,
+    "ast_hash": "04162bfc212f01db75c095b8502aa86d",
+    "semantic_hash": "04162bfc212f01db75c095b8502aa86d"
+  },
+  "desktop/VetNexus.Business/Finance/AccountService.cs": {
+    "mtime": 1797844003.5967486,
+    "seen": 1797844418.6197937,
+    "ast_hash": "f070168f7e47393e99a4ae39e392be60",
+    "semantic_hash": "f070168f7e47393e99a4ae39e392be60"
+  },
+  "desktop/VetNexus.Business/Finance/AmountInWords.cs": {
+    "mtime": 1797844003.591864,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a7826e864fb47bccc3ea30632568ffaf",
+    "semantic_hash": "a7826e864fb47bccc3ea30632568ffaf"
+  },
+  "desktop/VetNexus.Business/Finance/CashService.cs": {
+    "mtime": 1797844029.0065393,
+    "seen": 1797844418.6197937,
+    "ast_hash": "bdfed56426d2d1f2403b32376ef96ea0",
+    "semantic_hash": "bdfed56426d2d1f2403b32376ef96ea0"
+  },
+  "desktop/VetNexus.Business/Finance/ChequeService.cs": {
+    "mtime": 1797844003.5967486,
+    "seen": 1797844418.6197937,
+    "ast_hash": "0f8a776754f4fd92a9d7346f39516910",
+    "semantic_hash": "0f8a776754f4fd92a9d7346f39516910"
+  },
+  "desktop/VetNexus.Business/Finance/ServicePriceService.cs": {
+    "mtime": 1797844003.5990252,
+    "seen": 1797844418.6197937,
+    "ast_hash": "ef6aec2bbc8531220d8fecf6affc4dad",
+    "semantic_hash": "ef6aec2bbc8531220d8fecf6affc4dad"
+  },
+  "desktop/VetNexus.Business/People/CustomerModels.cs": {
+    "mtime": 1797843264.298608,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a177b76d178dd66802bb2a6b191c3695",
+    "semantic_hash": "a177b76d178dd66802bb2a6b191c3695"
+  },
+  "desktop/VetNexus.Business/People/CustomerService.cs": {
+    "mtime": 1797843264.2995784,
+    "seen": 1797844418.6197937,
+    "ast_hash": "bf1a0243cd24fba9693625e380896b88",
+    "semantic_hash": "bf1a0243cd24fba9693625e380896b88"
+  },
+  "desktop/VetNexus.Business/People/DistrictCatalog.cs": {
+    "mtime": 1797843301.9404964,
+    "seen": 1797844418.6197937,
+    "ast_hash": "9c5b01862470d0baad76cc3b895887c1",
+    "semantic_hash": "9c5b01862470d0baad76cc3b895887c1"
+  },
+  "desktop/VetNexus.Business/People/FarmService.cs": {
+    "mtime": 1797843301.9404964,
+    "seen": 1797844418.6197937,
+    "ast_hash": "1be2795048358279abda92df8d096216",
+    "semantic_hash": "1be2795048358279abda92df8d096216"
+  },
+  "desktop/VetNexus.Business/Stock/Gs1Barcode.cs": {
+    "mtime": 1797844309.3397696,
+    "seen": 1797844418.6197937,
+    "ast_hash": "827f496a5380d2d85d8f5444c5597ddb",
+    "semantic_hash": "827f496a5380d2d85d8f5444c5597ddb"
+  },
+  "desktop/VetNexus.Business/Stock/StockLedger.cs": {
+    "mtime": 1797844003.5990252,
+    "seen": 1797844418.6197937,
+    "ast_hash": "4a391883e8b157093354a0da718edc80",
+    "semantic_hash": "4a391883e8b157093354a0da718edc80"
+  },
+  "desktop/VetNexus.Business/Stock/StockModels.cs": {
+    "mtime": 1797844309.3397696,
+    "seen": 1797844418.6197937,
+    "ast_hash": "32e745a9b474781a68ffc585a0c3e835",
+    "semantic_hash": "32e745a9b474781a68ffc585a0c3e835"
+  },
+  "desktop/VetNexus.Business/Stock/StockSaleService.cs": {
+    "mtime": 1797844003.6000237,
+    "seen": 1797844418.6197937,
+    "ast_hash": "db431caeefb4a81c07858434c714a086",
+    "semantic_hash": "db431caeefb4a81c07858434c714a086"
+  },
+  "desktop/VetNexus.Business/Stock/StockService.cs": {
+    "mtime": 1797844309.3397696,
+    "seen": 1797844418.6197937,
+    "ast_hash": "0109ad43f371bda51040a1530b0bcd0f",
+    "semantic_hash": "0109ad43f371bda51040a1530b0bcd0f"
+  },
+  "desktop/VetNexus.Business/Stock/VaccineExportService.cs": {
+    "mtime": 1797844309.3397696,
+    "seen": 1797844418.6197937,
+    "ast_hash": "926311a5ebbce321541a9e09f00f05be",
+    "semantic_hash": "926311a5ebbce321541a9e09f00f05be"
+  },
+  "desktop/VetNexus.Tests/AccountServiceTests.cs": {
+    "mtime": 1797844061.315323,
+    "seen": 1797844418.6197937,
+    "ast_hash": "591975b83020540fbb9b07fdba8158ee",
+    "semantic_hash": "591975b83020540fbb9b07fdba8158ee"
+  },
+  "desktop/VetNexus.Tests/AnimalServiceTests.cs": {
+    "mtime": 1797843613.1577158,
+    "seen": 1797844418.6197937,
+    "ast_hash": "6489e5bcba5708fdbc258e61d068730e",
+    "semantic_hash": "6489e5bcba5708fdbc258e61d068730e"
+  },
+  "desktop/VetNexus.Tests/CustomerServiceTests.cs": {
+    "mtime": 1797843264.3015776,
+    "seen": 1797844418.6197937,
+    "ast_hash": "c4626bbcc5d30837de15076bc7c63e14",
+    "semantic_hash": "c4626bbcc5d30837de15076bc7c63e14"
+  },
+  "desktop/VetNexus.Tests/FarmServiceTests.cs": {
+    "mtime": 1797843578.214465,
+    "seen": 1797844418.6197937,
+    "ast_hash": "83991c2414f7e3663f4e7499bc1ceec9",
+    "semantic_hash": "83991c2414f7e3663f4e7499bc1ceec9"
+  },
+  "desktop/VetNexus.Tests/StockServiceTests.cs": {
+    "mtime": 1797844343.1006083,
+    "seen": 1797844418.6197937,
+    "ast_hash": "c16386d3be43badfb357fe486b492cca",
+    "semantic_hash": "c16386d3be43badfb357fe486b492cca"
+  },
+  "desktop/VetNexus.UI/Common/StatCards.cs": {
+    "mtime": 1797844003.6000237,
+    "seen": 1797844418.6197937,
+    "ast_hash": "912f1727ecbcc205b5c548c2de2dc44d",
+    "semantic_hash": "912f1727ecbcc205b5c548c2de2dc44d"
+  },
+  "desktop/VetNexus.UI/Modules/Animals/AnimalDialog.cs": {
+    "mtime": 1797843613.154715,
+    "seen": 1797844418.6197937,
+    "ast_hash": "b9b649dc58f3e9b4c29c1a5d4da64b69",
+    "semantic_hash": "b9b649dc58f3e9b4c29c1a5d4da64b69"
+  },
+  "desktop/VetNexus.UI/Modules/Animals/AnimalExitDialog.cs": {
+    "mtime": 1797843613.1557138,
+    "seen": 1797844418.6197937,
+    "ast_hash": "5c02535a66fb9bed94ec78b917db70f6",
+    "semantic_hash": "5c02535a66fb9bed94ec78b917db70f6"
+  },
+  "desktop/VetNexus.UI/Modules/Animals/AnimalSeriesDialog.cs": {
+    "mtime": 1797843613.1567135,
+    "seen": 1797844418.6197937,
+    "ast_hash": "3d8cfb00d762f8d448c1a2ea19edb07c",
+    "semantic_hash": "3d8cfb00d762f8d448c1a2ea19edb07c"
+  },
+  "desktop/VetNexus.UI/Modules/Animals/AnimalsPage.cs": {
+    "mtime": 1797843613.1577158,
+    "seen": 1797844418.6197937,
+    "ast_hash": "40a386c6ab41baf64543048544ed1c2b",
+    "semantic_hash": "40a386c6ab41baf64543048544ed1c2b"
+  },
+  "desktop/VetNexus.UI/Modules/Animals/MeasurementDialogs.cs": {
+    "mtime": 1797843613.1567135,
+    "seen": 1797844418.6197937,
+    "ast_hash": "095267921d93a0ff373c0a0b3b7f80be",
+    "semantic_hash": "095267921d93a0ff373c0a0b3b7f80be"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/AccountEntriesPage.cs": {
+    "mtime": 1797844003.6030283,
+    "seen": 1797844418.6197937,
+    "ast_hash": "c3f42d11ff6b9201ec53ca48652be68a",
+    "semantic_hash": "c3f42d11ff6b9201ec53ca48652be68a"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/AccountsPage.cs": {
+    "mtime": 1797844003.602025,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a3c320c7f5a00c97babff60ef5f6e63c",
+    "semantic_hash": "a3c320c7f5a00c97babff60ef5f6e63c"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/CashPage.cs": {
+    "mtime": 1797844003.6036122,
+    "seen": 1797844418.6197937,
+    "ast_hash": "aec1e81ab42c5b4726128461237d9c85",
+    "semantic_hash": "aec1e81ab42c5b4726128461237d9c85"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/ChequesPage.cs": {
+    "mtime": 1797844003.6036122,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a3ff95a8cbc612ec29e1b18ce7d5fd40",
+    "semantic_hash": "a3ff95a8cbc612ec29e1b18ce7d5fd40"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/FinanceDialogs.cs": {
+    "mtime": 1797844003.6010232,
+    "seen": 1797844418.6197937,
+    "ast_hash": "c924273946c5ed74b89474e45936df35",
+    "semantic_hash": "c924273946c5ed74b89474e45936df35"
+  },
+  "desktop/VetNexus.UI/Modules/Finance/ServicePricesPage.cs": {
+    "mtime": 1797844003.604836,
+    "seen": 1797844418.6197937,
+    "ast_hash": "a1c854abd0cb7b2d521140e9ef17934e",
+    "semantic_hash": "a1c854abd0cb7b2d521140e9ef17934e"
+  },
+  "desktop/VetNexus.UI/Modules/People/CustomerDialog.cs": {
+    "mtime": 1797843264.2995784,
+    "seen": 1797844418.6197937,
+    "ast_hash": "1b0f90e66e3c27208e2129226223f86e",
+    "semantic_hash": "1b0f90e66e3c27208e2129226223f86e"
+  },
+  "desktop/VetNexus.UI/Modules/People/CustomersPage.cs": {
+    "mtime": 1797844003.6611204,
+    "seen": 1797844418.6197937,
+    "ast_hash": "376a29ca7ac29f7893585b5c68c84658",
+    "semantic_hash": "376a29ca7ac29f7893585b5c68c84658"
+  },
+  "desktop/VetNexus.UI/Modules/People/FarmDialog.cs": {
+    "mtime": 1797843301.9404964,
+    "seen": 1797844418.6197937,
+    "ast_hash": "252718ea3707c3704a9e6206e4c77860",
+    "semantic_hash": "252718ea3707c3704a9e6206e4c77860"
+  },
+  "desktop/VetNexus.UI/Modules/People/FarmsPage.cs": {
+    "mtime": 1797843301.950072,
+    "seen": 1797844418.6197937,
+    "ast_hash": "ae1f4a3d26cd9660e7bd3e1e8e0a93ff",
+    "semantic_hash": "ae1f4a3d26cd9660e7bd3e1e8e0a93ff"
+  },
+  "desktop/VetNexus.UI/Modules/Stock/ReceiveDialog.cs": {
+    "mtime": 1797844309.345238,
+    "seen": 1797844418.6197937,
+    "ast_hash": "f9f46f46e414279cb5a77b4d1be0514b",
+    "semantic_hash": "f9f46f46e414279cb5a77b4d1be0514b"
+  },
+  "desktop/VetNexus.UI/Modules/Stock/StockItemDialog.cs": {
+    "mtime": 1797844309.345238,
+    "seen": 1797844418.6197937,
+    "ast_hash": "e6f6575ab1d13b754e30270e065da041",
+    "semantic_hash": "e6f6575ab1d13b754e30270e065da041"
+  },
+  "desktop/VetNexus.UI/Modules/Stock/StockMovementsPage.cs": {
+    "mtime": 1797844309.3461537,
+    "seen": 1797844418.6197937,
+    "ast_hash": "73696b8983b074dec631e163e8e5812c",
+    "semantic_hash": "73696b8983b074dec631e163e8e5812c"
+  },
+  "desktop/VetNexus.UI/Modules/Stock/StockPage.cs": {
+    "mtime": 1797844309.3461537,
+    "seen": 1797844418.6197937,
+    "ast_hash": "bda90ee9f0133b038b3396934a895a5c",
+    "semantic_hash": "bda90ee9f0133b038b3396934a895a5c"
+  },
+  "desktop/VetNexus.UI/Modules/Stock/VaccineExportPage.cs": {
+    "mtime": 1797844309.3461537,
+    "seen": 1797844418.6197937,
+    "ast_hash": "5c0c0f73aa560c19b808fffccaeac5d5",
+    "semantic_hash": "5c0c0f73aa560c19b808fffccaeac5d5"
   }
 }

@@ -54,7 +54,7 @@ senaryosu ve hesap kuralları bununla doğrulanır.
 - **Result / Result<T>:** servisler iş hatasında exception fırlatmaz; Türkçe mesaj ve alan bazlı hata sözlüğü döner.
   Dialoglar alan hatalarını `DXErrorProvider` ile ilgili kontrolün yanında gösterir.
 - **Ortak iş yardımcıları** (aynı UnitOfWork içinde çalışır, böylece tek işlemde kaydolur): `StockLedger` (FEFO düşüm),
-  `AccountLedger` (borç, FIFO kapama, ters kayıt), `PriceBook` (hizmet fiyatı), `ReproductionTimeline`.
+  `AccountRules` (bakiye, FIFO kapama, ters kayıt), `PriceBook` (hizmet fiyatı), `ReproductionTimeline`.
   Web'deki domain olaylarının (Observer) yerini bu doğrudan çağrılar alır: masaüstünde tek süreç vardır, sıra açıkça okunur.
 
 ## 4. Web → masaüstü eşleme
@@ -74,7 +74,7 @@ NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabCon
 | `/ureme` | `ReproductionPage` ve dialogları | TabControl, DataGridView | `IReproductionService`, `IInseminationService`, `IMilkService` |
 | `/operasyon` | `SurgeryPage`, `ConsentDialog` (fareyle imza) | TabControl, DataGridView, Panel | `ISurgeryService`, `IHospitalizationService`, `IConsentService`, `IDischargeService` |
 | `/toplu-islem` | `BulkApplicationPage` | ComboBox, CheckedListBox/DataGridView | `IBulkApplicationService` |
-| `/depo` | `StockPage` ve dialogları | TabControl, DataGridView, NumericUpDown | `IStockService` |
+| `/depo` | `StockPage`, `StockMovementsPage`, `VaccineExportPage` ve dialogları | TabControl, DataGridView, NumericUpDown | `IStockService`, `IVaccineExportService` |
 | `/arinma` | `WithdrawalPage` | TabControl, DataGridView, DateTimePicker | `IWithdrawalService` |
 | `/saha-plani` | `FieldPlanPage` | DataGridView, DateTimePicker | `IFieldPlanService` |
 | `/risk-haritasi` | `RegionalRiskPage` (tablo) | DataGridView, ComboBox | `IRegionalRiskService` |
@@ -82,7 +82,7 @@ NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabCon
 | `/laboratuvar` | `LaboratoryPage`, `LabResultDialog`, `LabCsvImportDialog` | TabControl, DataGridView, OpenFileDialog | `ILaboratoryService` |
 | `/musteriler` | `CustomersPage`, `CustomerDialog`, `CustomerDetailForm` | DataGridView, ComboBox | `ICustomerService` |
 | `/isletmeler/*` | `FarmsPage`, `FarmDialog` | DataGridView, ComboBox | `IFarmService` |
-| `/cari-hesap` | `AccountsPage` ve dialogları | TabControl, DataGridView | `IAccountService`, `ICashService` |
+| `/cari-hesap` | `AccountsPage`, `AccountEntriesPage`, `ChequesPage`, `CashPage`, `ServicePricesPage` | TabControl, DataGridView | `IAccountService`, `IChequeService`, `ICashService`, `IServicePriceService`, `IStockSaleService` |
 | `/mesajlar` | `MessagesPage` | DataGridView, ComboBox, TextBox | `IMessageService` |
 | `/raporlar` | `ReportsPage` | ListBox, ComboBox, DateTimePicker | `IReportService` |
 | `/veterinerler` | `VeterinariansPage`, `VeterinarianDialog` | DataGridView, CheckedListBox | `IVeterinarianService` |
