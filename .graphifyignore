@@ -5,3 +5,4 @@ VETNEXUS_PROMPT.md
 CLAUDE.md
 desktop/VetNexus.DataAccess/Migrations/
 appsettings*.json
+*.docx

@@ -4,6 +4,7 @@ obj/
 .vs/
 *.user
 graphify-out/cache/
+graphify-out/converted/
 TestResults/
 
 # Bağlantı dizesi, parola ve API anahtarı içeren yerel ayarlar
