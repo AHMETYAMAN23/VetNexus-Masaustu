@@ -15,6 +15,7 @@ internal static class Program
         var culture = CultureInfo.GetCultureInfo("tr-TR");
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
+        Theme.Initialize();
         GlobalExceptionHandler.Register();
 
         ServiceProvider provider;

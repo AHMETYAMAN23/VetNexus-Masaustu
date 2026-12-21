@@ -13,7 +13,7 @@ egzotik dahil bütün modüller taşınır; ses kapsam dışıdır. Proje dönem
 | Veritabanı | SQL Server LocalDB (`(localdb)\MSSQLLocalDB`, veritabanı `VetNexusDesktop`) |
 | Parola | BCrypt.Net-Next |
 | Bağımlılık yönetimi | Microsoft.Extensions.DependencyInjection |
-| Arayüz | DevExpress WinForms 26.1 (`XtraForm`, `GridControl`, `LayoutControl`, `XtraEditors`) |
+| Arayüz | DevExpress WinForms 26.1 (`XtraForm`, `AccordionControl`, `GridControl`, `XtraEditors`) |
 | Rapor, PDF, Excel | DevExpress XtraReports |
 | Grafik | DevExpress `ChartControl` |
 | Yapay zeka | `HttpClient` ile Ollama (yerel) ya da Gemini (bulut) |
@@ -93,7 +93,7 @@ NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabCon
 
 `MainForm`: solda sabit menü paneli (web'deki gruplama ve sıra), üstte kullanıcı adı, rolü, parola değiştir ve çıkış,
 ortada içerik paneli. Menü öğesi seçilince ilgili `ModulePage` (UserControl) DI kapsayıcısından üretilip panele
-yerleştirilir, öncekisi `Dispose` edilir. Menü tanımı tek listededir (`Navigation`): başlık, simge, sayfa tipi, izinli roller.
+yerleştirilir, öncekisi `Dispose` edilir. Menü `AccordionControl`'dür; tanımı tek listededir (`Navigation`): grup, başlık, sayfa tipi, gereken izin.
 
 ## 6. Giriş ve yetki
 

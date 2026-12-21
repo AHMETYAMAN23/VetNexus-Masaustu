@@ -16,7 +16,7 @@ public static class GlobalExceptionHandler
     public static void Handle(Exception? exception)
     {
         var path = Log(exception);
-        MessageBox.Show(Describe(exception) + (path is null ? "" : $"\n\nAyrıntılar: {path}"),
+        DevExpress.XtraEditors.XtraMessageBox.Show(Describe(exception) + (path is null ? "" : $"\n\nAyrıntılar: {path}"),
             "Beklenmeyen hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 

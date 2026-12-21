@@ -6,7 +6,7 @@ Föy ile `VETNEXUS_PROMPT.md` çelişirse **föy geçerlidir**.
 | Föy maddesi | Karşılığı | Durum |
 |---|---|---|
 | 2.1 Visual Studio, C#, Windows Forms | .NET 8 WinForms, `desktop/VetNexus.sln` | Var |
-| 2.2 DevExpress zorunlu | DevExpress WinForms 26.1: `XtraForm`, `GridControl`, `LayoutControl`, editörler, `ChartControl`, `XtraReport` | ADIM 5'ten itibaren |
+| 2.2 DevExpress zorunlu | DevExpress WinForms 26.1: `XtraForm`, `AccordionControl`, `GridControl`, editörler, `DXErrorProvider` | Altyapı yazıldı; grafik ve raporlar ADIM 7 |
 | 2.3 Access dışında veritabanı, EF Core önerilir | SQL Server LocalDB, EF Core 8 Code First | Var |
 | 2.4 GitHub reposu, süreç içinde commit, README | Adım ve modül başına commit | Uzak repo yok; push için kullanıcı onayı gerekir |
 | 2.4 Bağlantı dizesi, parola, API anahtarı repoda olmaz | `appsettings.json` `.gitignore`'da, `appsettings.example.json` repoda | Var (geçmişle ilgili not aşağıda) |
@@ -32,8 +32,9 @@ Föy ile `VETNEXUS_PROMPT.md` çelişirse **föy geçerlidir**.
 
 ## Dikkat edilecekler
 
-- **DevExpress denemesi:** 26.1.5, 30.09.2026'da kurulmuş. Deneme sürümüyse 30 gün dolmuştur ve filigran çıkabilir. Deneme
-  derlemesi lisans uyarısı vermedi; çalışan ekranda denenmedi.
+- **DevExpress denemesi:** 26.1.5, 30.09.2026'da kurulmuş. Derleme DX1000 uyarısı veriyor: "For evaluation purposes only".
+  Lisans deneme lisansıdır; 30 gün 30.10.2026'da dolmuş görünüyor, bu yüzden ekranda ve raporlarda filigran çıkabilir.
+  Uyarı bastırılmadı. Lisans kaydedilmeden ADIM 10'daki "sıfır uyarı" hedefi tutmaz.
 - **Visual Studio:** föy 2026 diyor, bilgisayarda 2022 (17.14) var. DevExpress 26.1 ikisini de destekler.
 - **Git geçmişi:** `86ebf69` commit'inde parolasız LocalDB bağlantı dizesi, ilk commit'teki ANALIZ.md'de web demosunun örnek
   parolaları durur. Push edilmeden önce geçmişin temizlenip temizlenmeyeceği kullanıcıya sorulacak.

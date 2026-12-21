@@ -1,26 +1,34 @@
+using DevExpress.XtraEditors;
+using DevExpress.XtraSplashScreen;
+using DevExpress.XtraTab;
+
 namespace VetNexus.UI.Common;
 
 /// <summary>Ana formun içerik paneline yüklenen modül sayfası: başlık, araç çubuğu, gövde ve durum satırı.</summary>
-public abstract class ModulePage : UserControl
+public abstract class ModulePage : XtraUserControl
 {
-    private readonly Label _status = new()
-    {
-        Dock = DockStyle.Bottom, Height = 30, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(10, 0, 0, 0),
-        ForeColor = Theme.MutedText, Font = Theme.SmallFont, UseMnemonic = false
-    };
+    private readonly string _title;
+    private readonly LabelControl _status = Theme.Label("", Theme.SmallFont, Theme.MutedText);
     private readonly System.Windows.Forms.Timer _statusTimer = new() { Interval = 6000 };
+    private string _idleStatus = "";
     private int _loadVersion;
 
     protected ModulePage(string title)
     {
+        _title = title;
         Dock = DockStyle.Fill;
-        BackColor = Theme.Background;
-        Font = Theme.Font;
+        Appearance.BackColor = Theme.Background;
+        Appearance.Options.UseBackColor = true;
         Padding = new Padding(20, 12, 20, 4);
         var heading = Theme.Label(title, Theme.TitleFont, Theme.Primary);
-        heading.AutoSize = false;
+        heading.AutoSizeMode = LabelAutoSizeMode.None;
         heading.Dock = DockStyle.Top;
         heading.Height = 44;
+        _status.AutoSizeMode = LabelAutoSizeMode.None;
+        _status.Dock = DockStyle.Bottom;
+        _status.Height = 30;
+        _status.Padding = new Padding(10, 0, 0, 0);
+        _status.Appearance.Options.UseBackColor = true;
 
         Controls.Add(Body);
         Controls.Add(Toolbar);
@@ -29,11 +37,9 @@ public abstract class ModulePage : UserControl
         _statusTimer.Tick += (_, _) =>
         {
             _statusTimer.Stop();
-            SetStatus(_idleStatus, Color.Transparent);
+            SetStatus(_idleStatus, success: false);
         };
     }
-
-    private string _idleStatus = "";
 
     protected FlowLayoutPanel Toolbar { get; } = new()
     {
@@ -53,7 +59,7 @@ public abstract class ModulePage : UserControl
 
     // --- Araç çubuğu ---
 
-    protected Button Command(string text, Action onClick, ButtonKind kind = ButtonKind.Secondary, bool visible = true, FlowLayoutPanel? bar = null)
+    protected SimpleButton Command(string text, Action onClick, ButtonKind kind = ButtonKind.Secondary, bool visible = true, FlowLayoutPanel? bar = null)
     {
         var button = Theme.Button(text, kind, (_, _) => onClick());
         button.Visible = visible;
@@ -62,9 +68,10 @@ public abstract class ModulePage : UserControl
     }
 
     /// <summary>Yazma bitince (300 ms) listeyi yenileyen arama kutusu.</summary>
-    protected TextBox Search(string placeholder, int width = 220, FlowLayoutPanel? bar = null, Action? onSearch = null)
+    protected SearchControl Search(string placeholder, int width = 240, FlowLayoutPanel? bar = null, Action? onSearch = null)
     {
-        var box = new TextBox { Width = width, PlaceholderText = placeholder, Margin = new Padding(0, 4, 8, 0), AccessibleName = placeholder };
+        var box = new SearchControl { Width = width, Margin = new Padding(0, 4, 8, 0), AccessibleName = placeholder };
+        box.Properties.NullValuePrompt = placeholder;
         var timer = new System.Windows.Forms.Timer { Interval = 300 };
         timer.Tick += (_, _) =>
         {
@@ -82,46 +89,56 @@ public abstract class ModulePage : UserControl
     }
 
     /// <summary>Değişince listeyi yenileyen süzgeç kontrolü.</summary>
-    protected T Filter<T>(T control, int width = 170, string? label = null, FlowLayoutPanel? bar = null, Action? onChange = null) where T : Control
+    protected T Filter<T>(T control, int width = 170, string? label = null, FlowLayoutPanel? bar = null, Action? onChange = null) where T : BaseEdit
     {
         var target = bar ?? Toolbar;
         if (label is not null)
         {
             var caption = Theme.Label(label, Theme.SmallFont, Theme.MutedText);
-            caption.Margin = new Padding(0, 9, 4, 0);
+            caption.Margin = new Padding(0, 11, 4, 0);
             target.Controls.Add(caption);
         }
 
-        var changed = onChange ?? Reload;
         control.Margin = new Padding(0, 4, 8, 0);
-        if (control is not CheckBox) control.Width = width;
-        else control.AutoSize = true;
-        switch (control)
+        if (control is CheckEdit check) check.Properties.AutoWidth = true;
+        else control.Width = width;
+        control.EditValueChanged += (_, _) =>
         {
-            case ComboBox combo: combo.SelectedIndexChanged += (_, _) => Changed(); break;
-            case CheckBox check: check.CheckedChanged += (_, _) => Changed(); break;
-            case DateTimePicker picker: picker.ValueChanged += (_, _) => Changed(); break;
-        }
-
+            if (IsHandleCreated) (onChange ?? Reload)();
+        };
         target.Controls.Add(control);
         return control;
-
-        void Changed()
-        {
-            if (IsHandleCreated) changed();
-        }
     }
+
+    /// <summary>Listeyi Excel'e aktaran düğme.</summary>
+    protected SimpleButton ExcelCommand(DataGrid grid, FlowLayoutPanel? bar = null) => Command("Excel'e aktar", () =>
+    {
+        using var dialog = new SaveFileDialog { Filter = "Excel dosyası (*.xlsx)|*.xlsx", FileName = $"{_title} {DateTime.Now:yyyy-MM-dd}.xlsx" };
+        if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+        try
+        {
+            grid.ExportExcel(dialog.FileName);
+            Success("Liste Excel dosyasına aktarıldı.");
+        }
+        catch (IOException)
+        {
+            Dialogs.Error(FindForm(), "Dosya yazılamadı. Excel'de açıksa kapatıp yeniden deneyin.");
+        }
+    }, bar: bar);
 
     protected static FlowLayoutPanel Bar() => new()
     {
         Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 8, 0, 8), MinimumSize = new Size(0, 48)
     };
 
-    protected static TabControl Tabs() => new() { Dock = DockStyle.Fill, Padding = new Point(14, 6) };
+    protected static XtraTabControl Tabs() => new() { Dock = DockStyle.Fill };
 
-    protected static TabPage Tab(TabControl tabs, string title, params Control[] fillFirst)
+    /// <param name="tabs">Sekmelerin ekleneceği kontrol.</param>
+    /// <param name="title">Sekme başlığı.</param>
+    /// <param name="fillFirst">Sekmenin kontrolleri; alanı dolduran önce verilir.</param>
+    protected static XtraTabPage Tab(XtraTabControl tabs, string title, params Control[] fillFirst)
     {
-        var page = new TabPage(title) { BackColor = Theme.Background, Padding = new Padding(8) };
+        var page = new XtraTabPage { Text = title, Padding = new Padding(8) };
         page.Controls.AddRange(fillFirst);
         tabs.TabPages.Add(page);
         return page;
@@ -149,28 +166,26 @@ public abstract class ModulePage : UserControl
         }
     }
 
-    /// <summary>Uzun süren işi arka planda yapar, bitene kadar sayfayı kilitler.</summary>
-    protected async void RunAsync<T>(Func<T> work, Action<T> done)
+    /// <summary>Uzun süren işi arka planda yapar; bitene kadar sayfanın üstünü bekleme katmanıyla örter.</summary>
+    protected async void RunAsync<T>(Func<Task<T>> work, Action<T> done)
     {
-        Enabled = false;
-        UseWaitCursor = true;
+        var overlay = SplashScreenManager.ShowOverlayForm(this);
+        T result;
         try
         {
-            var result = await Task.Run(work);
-            if (!IsDisposed) done(result);
+            result = await Task.Run(work);
         }
         catch (Exception ex)
         {
             GlobalExceptionHandler.Handle(ex);
+            return;
         }
         finally
         {
-            if (!IsDisposed)
-            {
-                UseWaitCursor = false;
-                Enabled = true;
-            }
+            SplashScreenManager.CloseOverlayForm(overlay);
         }
+
+        if (!IsDisposed) done(result);
     }
 
     /// <summary>Dialogu açar; kaydedildiyse mesajı gösterip listeyi yeniler.</summary>
@@ -214,7 +229,7 @@ public abstract class ModulePage : UserControl
     protected void Success(string message)
     {
         if (message.Length == 0) return;
-        SetStatus("✔ " + message, Theme.SuccessBack);
+        SetStatus("✔ " + message, success: true);
         _statusTimer.Stop();
         _statusTimer.Start();
     }
@@ -223,14 +238,14 @@ public abstract class ModulePage : UserControl
     protected void Idle(string text)
     {
         _idleStatus = text;
-        if (!_statusTimer.Enabled) SetStatus(text, Color.Transparent);
+        if (!_statusTimer.Enabled) SetStatus(text, success: false);
     }
 
-    private void SetStatus(string text, Color back)
+    private void SetStatus(string text, bool success)
     {
         _status.Text = text;
-        _status.BackColor = back == Color.Transparent ? Theme.Background : back;
-        _status.ForeColor = back == Color.Transparent ? Theme.MutedText : Theme.Primary;
+        _status.Appearance.BackColor = success ? Theme.SuccessBack : Theme.Background;
+        _status.Appearance.ForeColor = success ? Theme.Primary : Theme.MutedText;
     }
 
     protected override void Dispose(bool disposing)

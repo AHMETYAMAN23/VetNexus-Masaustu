@@ -1,128 +1,117 @@
 using System.ComponentModel;
+using DevExpress.Utils;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace VetNexus.UI.Common;
 
-/// <summary>Salt okunur, tam satır seçimli, başlığa tıklayınca sıralanan liste.</summary>
-public class DataGrid : DataGridView
+/// <summary>Salt okunur, tam satır seçimli liste (DevExpress <see cref="GridControl"/>).</summary>
+public class DataGrid : GridControl
 {
-    private IReadOnlyList<object> _rows = [];
-    private DataGridViewColumn? _sortColumn;
-    private bool _descending;
+    private readonly GridView _view;
 
     public DataGrid()
     {
         Dock = DockStyle.Fill;
-        ReadOnly = true;
-        AutoGenerateColumns = false;
-        AllowUserToAddRows = AllowUserToDeleteRows = AllowUserToResizeRows = false;
-        MultiSelect = false;
-        SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        RowHeadersVisible = false;
-        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        BackgroundColor = Theme.Surface;
-        BorderStyle = BorderStyle.None;
-        CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-        GridColor = Theme.Line;
-        EnableHeadersVisualStyles = false;
-        ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-        ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        ColumnHeadersHeight = 36;
-        ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+        _view = new GridView(this);
+        MainView = _view;
+        ViewCollection.Add(_view);
+
+        _view.OptionsBehavior.Editable = false;
+        _view.OptionsBehavior.AutoPopulateColumns = false;
+        _view.OptionsSelection.EnableAppearanceFocusedCell = false;
+        _view.FocusRectStyle = DrawFocusRectStyle.RowFocus;
+        _view.OptionsView.ShowGroupPanel = false;
+        _view.OptionsView.ShowIndicator = false;
+        _view.OptionsView.ColumnAutoWidth = true;
+        _view.OptionsView.EnableAppearanceEvenRow = true;
+        _view.OptionsView.ShowVerticalLines = DefaultBoolean.False;
+        _view.OptionsMenu.EnableFooterMenu = false;
+        _view.RowHeight = 30;
+        _view.ColumnPanelRowHeight = 34;
+        _view.Appearance.HeaderPanel.Font = Theme.BoldFont;
+        _view.Appearance.HeaderPanel.Options.UseFont = true;
+
+        _view.CustomColumnDisplayText += (_, e) => e.DisplayText = e.Value switch
         {
-            BackColor = Theme.Highlight, ForeColor = Theme.Text, SelectionBackColor = Theme.Highlight, SelectionForeColor = Theme.Text,
-            Font = Theme.BoldFont, WrapMode = DataGridViewTriState.False
+            Enum value => value.Text(),
+            bool flag => flag ? "Evet" : "Hayır",
+            _ => e.DisplayText
         };
-        DefaultCellStyle = new DataGridViewCellStyle
+        _view.RowStyle += (_, e) =>
         {
-            BackColor = Theme.Surface, ForeColor = Theme.Text, SelectionBackColor = Theme.Selection, SelectionForeColor = Theme.Text, Font = Theme.Font
+            if (e.RowHandle < 0 || _view.GetRow(e.RowHandle) is not { } row || RowColor?.Invoke(row) is not { } color) return;
+            e.Appearance.BackColor = color;
+            e.Appearance.ForeColor = Theme.Text;
         };
-        RowTemplate.Height = 32;
-        DoubleBuffered = true;
+        _view.DoubleClick += (_, e) =>
+        {
+            if (e is DXMouseEventArgs mouse && _view.CalcHitInfo(mouse.Location).InRow) RowActivated?.Invoke(this, EventArgs.Empty);
+        };
+        _view.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode != Keys.Enter || _view.FocusedRowHandle < 0) return;
+            e.Handled = true;
+            RowActivated?.Invoke(this, EventArgs.Empty);
+        };
+        _view.FocusedRowObjectChanged += (_, _) => SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
+
+    /// <summary>Satıra çift tıklandı ya da satırdayken Enter'a basıldı.</summary>
+    public event EventHandler? RowActivated;
+
+    /// <summary>Seçili satır değişti.</summary>
+    public event EventHandler? SelectionChanged;
 
     /// <summary>Satırın zemin rengi; null dönerse varsayılan.</summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Func<object, Color?>? RowColor { get; set; }
 
+    public int RowCount => _view.DataRowCount;
+
+    /// <param name="header">Sütun başlığı.</param>
     /// <param name="property">Satır nesnesinin özelliği.</param>
     /// <param name="weight">Genişlik payı.</param>
-    public DataGrid Column(string header, string property, float weight = 100, string? format = null, bool right = false)
+    /// <param name="format">.NET biçim dizesi.</param>
+    /// <param name="right">Sağa yaslı mı.</param>
+    public DataGrid Column(string header, string property, int weight = 100, string? format = null, bool right = false)
     {
-        var column = new DataGridViewTextBoxColumn
+        var column = new GridColumn { Caption = header, FieldName = property, Width = weight, Visible = true, VisibleIndex = _view.Columns.Count };
+        if (format is not null)
         {
-            HeaderText = header, DataPropertyName = property, Name = property, FillWeight = weight, MinimumWidth = 50,
-            SortMode = DataGridViewColumnSortMode.Programmatic
-        };
-        if (format is not null) column.DefaultCellStyle.Format = format;
-        if (right || format is "N2" or "N0") column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-        if (column.DefaultCellStyle.Alignment == DataGridViewContentAlignment.MiddleRight)
-            column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-        Columns.Add(column);
+            column.DisplayFormat.FormatType = format[0] == 'd' ? FormatType.DateTime : FormatType.Numeric;
+            column.DisplayFormat.FormatString = format;
+        }
+
+        if (right || format is "N2" or "N0")
+            column.AppearanceCell.TextOptions.HAlignment = column.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
+        _view.Columns.Add(column);
         return this;
     }
 
-    public DataGrid Date(string header, string property, float weight = 70) => Column(header, property, weight, "dd.MM.yyyy");
-    public DataGrid Time(string header, string property, float weight = 95) => Column(header, property, weight, "dd.MM.yyyy HH:mm");
-    public DataGrid Money(string header, string property, float weight = 75) => Column(header, property, weight, "N2");
+    public DataGrid Date(string header, string property, int weight = 70) => Column(header, property, weight, "dd.MM.yyyy");
+    public DataGrid Time(string header, string property, int weight = 95) => Column(header, property, weight, "dd.MM.yyyy HH:mm");
+    public DataGrid Money(string header, string property, int weight = 75) => Column(header, property, weight, "N2");
+
+    /// <summary>Alt toplam satırında sütunun toplamını gösterir.</summary>
+    public DataGrid Total(string property, string format = "{0:N2}")
+    {
+        _view.OptionsView.ShowFooter = true;
+        _view.Columns[property].Summary.Add(DevExpress.Data.SummaryItemType.Sum, property, format);
+        return this;
+    }
 
     public void SetRows<T>(IEnumerable<T> rows) where T : class
     {
-        var selected = CurrentRow?.Index ?? 0;
-        _rows = rows.ToList<object>();
-        Bind();
-        if (Rows.Count > 0 && Columns.Count > 0) CurrentCell = Rows[Math.Clamp(selected, 0, Rows.Count - 1)].Cells[0];
+        var focused = _view.FocusedRowHandle;
+        DataSource = new BindingList<T>(rows.ToList());
+        if (_view.DataRowCount > 0) _view.FocusedRowHandle = Math.Clamp(focused, 0, _view.DataRowCount - 1);
     }
 
-    public T? Selected<T>() where T : class => CurrentRow?.DataBoundItem as T;
+    public T? Selected<T>() where T : class => _view.FocusedRowHandle < 0 ? null : _view.GetFocusedRow() as T;
 
-    private void Bind()
-    {
-        IEnumerable<object> ordered = _rows;
-        if (_sortColumn is { } column && _rows.Count > 0 && _rows[0].GetType().GetProperty(column.DataPropertyName) is { } property)
-        {
-            var comparer = Comparer<object?>.Create(Compare);
-            ordered = _descending
-                ? _rows.OrderByDescending(r => property.GetValue(r), comparer)
-                : _rows.OrderBy(r => property.GetValue(r), comparer);
-        }
-
-        DataSource = ordered.ToList();
-    }
-
-    private static int Compare(object? a, object? b) => (a, b) switch
-    {
-        (null, null) => 0,
-        (null, _) => -1,
-        (_, null) => 1,
-        (string x, string y) => string.Compare(x, y, StringComparison.CurrentCultureIgnoreCase),
-        (IComparable x, _) => x.CompareTo(b),
-        _ => string.Compare(a.ToString(), b.ToString(), StringComparison.CurrentCulture)
-    };
-
-    protected override void OnColumnHeaderMouseClick(DataGridViewCellMouseEventArgs e)
-    {
-        base.OnColumnHeaderMouseClick(e);
-        var column = Columns[e.ColumnIndex];
-        _descending = _sortColumn == column && !_descending;
-        _sortColumn = column;
-        Bind();
-        foreach (DataGridViewColumn c in Columns)
-            c.HeaderCell.SortGlyphDirection = c != column ? SortOrder.None : _descending ? SortOrder.Descending : SortOrder.Ascending;
-    }
-
-    protected override void OnCellFormatting(DataGridViewCellFormattingEventArgs e)
-    {
-        if (e.RowIndex >= 0 && Rows[e.RowIndex].DataBoundItem is { } item)
-        {
-            e.Value = e.Value switch
-            {
-                Enum value => value.Text(),
-                bool flag => flag ? "Evet" : "Hayır",
-                _ => e.Value
-            };
-            if (RowColor?.Invoke(item) is { } color && e.CellStyle is { } style) style.BackColor = color;
-        }
-
-        base.OnCellFormatting(e);
-    }
+    /// <summary>Görünen satır ve sütunları Excel dosyasına yazar.</summary>
+    public void ExportExcel(string path) => _view.ExportToXlsx(path);
 }

@@ -1,14 +1,15 @@
+using DevExpress.XtraEditors;
 using VetNexus.Business.Identity;
 
 namespace VetNexus.UI.Forms;
 
 /// <summary>Uygulamanın giriş ekranı.</summary>
-public class LoginForm : Form
+public class LoginForm : XtraForm
 {
     private readonly IAuthService _auth;
-    private readonly TextBox _userName = new() { Width = 300, MaxLength = 50, AccessibleName = "Kullanıcı adı", TabIndex = 0 };
-    private readonly TextBox _password = new() { Width = 300, MaxLength = 100, UseSystemPasswordChar = true, AccessibleName = "Parola", TabIndex = 1 };
-    private readonly Label _error = Theme.Label("", Theme.SmallFont, Theme.Error);
+    private readonly TextEdit _userName = new() { Width = 300, AccessibleName = "Kullanıcı adı", TabIndex = 0 };
+    private readonly TextEdit _password = new() { Width = 300, AccessibleName = "Parola", TabIndex = 1 };
+    private readonly LabelControl _error = Theme.Label("", Theme.SmallFont, Theme.Error);
 
     public LoginForm(IAuthService auth)
     {
@@ -21,17 +22,14 @@ public class LoginForm : Form
         StartPosition = FormStartPosition.CenterScreen;
 
         var header = new Panel { Dock = DockStyle.Top, Height = 110, BackColor = Theme.Primary };
-        header.Controls.Add(new Label
-        {
-            Text = "VetNexus", Font = new Font("Segoe UI Semibold", 24F), ForeColor = Color.White, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter
-        });
-        header.Controls.Add(new Label
-        {
-            Text = "Veteriner Klinik Otomasyonu", Font = Theme.Font, ForeColor = Theme.Selection, Dock = DockStyle.Bottom, Height = 34, TextAlign = ContentAlignment.TopCenter
-        });
+        header.Controls.Add(HeaderText("VetNexus", new Font("Segoe UI Semibold", 24F), Color.White, DockStyle.Fill));
+        header.Controls.Add(HeaderText("Veteriner Klinik Otomasyonu", Theme.Font, Theme.Selection, DockStyle.Bottom));
 
-        var show = new CheckBox { Text = "Parolayı göster", AutoSize = true, TabIndex = 2 };
-        show.CheckedChanged += (_, _) => _password.UseSystemPasswordChar = !show.Checked;
+        _userName.Properties.MaxLength = 50;
+        _password.Properties.MaxLength = 100;
+        _password.Properties.UseSystemPasswordChar = true;
+        var show = new CheckEdit { Text = "Parolayı göster", Width = 300, TabIndex = 2 };
+        show.CheckedChanged += (_, _) => _password.Properties.UseSystemPasswordChar = !show.Checked;
         var login = Theme.Button("Giriş yap", ButtonKind.Primary, (_, _) => Login());
         login.AutoSize = false;
         login.Size = new Size(300, 40);
@@ -39,16 +37,22 @@ public class LoginForm : Form
         AcceptButton = login;
 
         Place(Theme.Label("Kullanıcı adı"), 134);
-        Place(_userName, 158);
+        Place(_userName, 156);
         Place(Theme.Label("Parola"), 200);
-        Place(_password, 224);
-        Place(show, 258);
-        _error.AutoSize = false;
+        Place(_password, 222);
+        Place(show, 260);
+        _error.AutoSizeMode = LabelAutoSizeMode.None;
         _error.Size = new Size(300, 40);
         Place(_error, 292);
         Place(login, 338);
         Controls.Add(header);
     }
+
+    private static Label HeaderText(string text, Font font, Color color, DockStyle dock) => new()
+    {
+        Text = text, Font = font, ForeColor = color, Dock = dock, Height = 34,
+        TextAlign = dock == DockStyle.Fill ? ContentAlignment.MiddleCenter : ContentAlignment.TopCenter
+    };
 
     private void Place(Control control, int top)
     {

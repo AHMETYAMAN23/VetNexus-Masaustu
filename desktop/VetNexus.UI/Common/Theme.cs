@@ -1,8 +1,12 @@
+using DevExpress.LookAndFeel;
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+
 namespace VetNexus.UI.Common;
 
 public enum ButtonKind { Primary, Secondary, Danger }
 
-/// <summary>Bütün formların ortak renkleri, yazı tipi ve kontrol stilleri. Palet web uygulamasından alınmıştır.</summary>
+/// <summary>Bütün formların ortak DevExpress teması, renkleri ve yazı tipleri. Palet web uygulamasından alınmıştır.</summary>
 public static class Theme
 {
     public static readonly Color Primary = ColorTranslator.FromHtml("#1F3D2E");
@@ -27,31 +31,46 @@ public static class Theme
     public static readonly Font SectionFont = new("Segoe UI Semibold", 11F);
     public static readonly Font NumberFont = new("Segoe UI Semibold", 20F);
 
-    public static void ApplyTo(Form form)
+    /// <summary>Uygulama açılırken bir kez çağrılır.</summary>
+    public static void Initialize()
     {
-        form.Font = Font;
-        form.BackColor = Background;
-        form.ForeColor = Text;
+        WindowsFormsSettings.DefaultFont = Font;
+        WindowsFormsSettings.DefaultMenuFont = Font;
+        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        TurkishLocalizer.Register();
+    }
+
+    public static void ApplyTo(XtraForm form)
+    {
+        form.Appearance.BackColor = Background;
+        form.Appearance.ForeColor = Text;
+        form.Appearance.Options.UseBackColor = form.Appearance.Options.UseForeColor = true;
         form.AutoScaleMode = AutoScaleMode.Dpi;
     }
 
-    public static Button Button(string text, ButtonKind kind = ButtonKind.Secondary, EventHandler? onClick = null)
+    public static SimpleButton Button(string text, ButtonKind kind = ButtonKind.Secondary, EventHandler? onClick = null)
     {
-        var button = new Button
+        var button = new SimpleButton
         {
-            Text = text, AutoSize = true, MinimumSize = new Size(90, 34), Padding = new Padding(8, 2, 8, 2), Margin = new Padding(0, 0, 8, 0),
-            FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand, UseVisualStyleBackColor = false,
-            BackColor = kind switch { ButtonKind.Primary => Primary, ButtonKind.Danger => Error, _ => Surface },
-            ForeColor = kind == ButtonKind.Secondary ? Text : Color.White
+            Text = text, AutoSize = true, MinimumSize = new Size(90, 34), Margin = new Padding(0, 0, 8, 0), Cursor = Cursors.Hand, AllowHtmlDraw = DefaultBoolean.False
         };
-        button.FlatAppearance.BorderColor = kind == ButtonKind.Secondary ? Line : button.BackColor;
-        button.FlatAppearance.MouseOverBackColor = kind == ButtonKind.Secondary ? Highlight : PrimaryDark;
-        button.EnabledChanged += (_, _) => button.BackColor = !button.Enabled ? Line
-            : kind switch { ButtonKind.Primary => Primary, ButtonKind.Danger => Error, _ => Surface };
+        if (kind != ButtonKind.Secondary)
+        {
+            button.Appearance.BackColor = kind == ButtonKind.Danger ? Error : Primary;
+            button.Appearance.ForeColor = Color.White;
+            button.Appearance.Options.UseBackColor = button.Appearance.Options.UseForeColor = true;
+        }
+
         if (onClick is not null) button.Click += onClick;
         return button;
     }
 
-    public static Label Label(string text, Font? font = null, Color? color = null) =>
-        new() { Text = text, AutoSize = true, Font = font ?? Font, ForeColor = color ?? Text, UseMnemonic = false };
+    public static LabelControl Label(string text, Font? font = null, Color? color = null)
+    {
+        var label = new LabelControl { Text = text, UseMnemonic = false, AllowHtmlString = false };
+        label.Appearance.Font = font ?? Font;
+        label.Appearance.ForeColor = color ?? Text;
+        label.Appearance.Options.UseFont = label.Appearance.Options.UseForeColor = true;
+        return label;
+    }
 }

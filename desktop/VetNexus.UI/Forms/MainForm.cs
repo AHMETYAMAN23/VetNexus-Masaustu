@@ -1,20 +1,17 @@
+using DevExpress.XtraBars.Navigation;
+using DevExpress.XtraEditors;
 using Microsoft.Extensions.DependencyInjection;
 using VetNexus.Business.Identity;
 
 namespace VetNexus.UI.Forms;
 
 /// <summary>Sol menü ve içerik paneli. Menüde yalnız kullanıcının rolüne açık modüller görünür.</summary>
-public class MainForm : Form
+public class MainForm : XtraForm
 {
     private readonly IServiceProvider _services;
     private readonly IAuthService _auth;
     private readonly Panel _content = new() { Dock = DockStyle.Fill, BackColor = Theme.Background };
-    private readonly FlowLayoutPanel _menu = new()
-    {
-        Dock = DockStyle.Left, Width = 224, BackColor = Theme.Primary, FlowDirection = FlowDirection.TopDown, WrapContents = false,
-        AutoScroll = true, Padding = new Padding(0, 6, 0, 12)
-    };
-    private Button? _activeButton;
+    private readonly AccordionControl _menu = new() { Dock = DockStyle.Left, Width = 240, ScrollBarMode = ScrollBarMode.Auto };
 
     public MainForm(IServiceProvider services, IAuthService auth, ICurrentUser session)
     {
@@ -38,14 +35,14 @@ public class MainForm : Form
 
     private Panel BuildHeader(SessionUser user)
     {
-        var header = new Panel { Dock = DockStyle.Top, Height = 52, BackColor = Theme.PrimaryDark };
+        var header = new Panel { Dock = DockStyle.Top, Height = 54, BackColor = Theme.PrimaryDark };
         header.Controls.Add(new Label
         {
-            Text = "VetNexus", Font = Theme.TitleFont, ForeColor = Color.White, Dock = DockStyle.Left, Width = 224, TextAlign = ContentAlignment.MiddleCenter
+            Text = "VetNexus", Font = Theme.TitleFont, ForeColor = Color.White, Dock = DockStyle.Left, Width = 240, TextAlign = ContentAlignment.MiddleCenter
         });
-        var right = new FlowLayoutPanel { Dock = DockStyle.Right, FlowDirection = FlowDirection.LeftToRight, AutoSize = true, WrapContents = false, Padding = new Padding(0, 9, 8, 0) };
+        var right = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, WrapContents = false, Padding = new Padding(0, 9, 8, 0) };
         var name = Theme.Label($"{user.DisplayName}  ·  {user.Role.Text()}", color: Color.White);
-        name.Margin = new Padding(0, 7, 16, 0);
+        name.Margin = new Padding(0, 9, 16, 0);
         right.Controls.Add(name);
         right.Controls.Add(Theme.Button("Parola değiştir", onClick: (_, _) =>
         {
@@ -64,40 +61,29 @@ public class MainForm : Form
 
     private void BuildMenu(ICurrentUser session)
     {
-        foreach (var entry in Navigation.Entries)
+        _menu.AllowItemSelection = true;
+        _menu.BeginUpdate();
+        foreach (var group in Navigation.Groups)
         {
-            if (entry is null)
-            {
-                _menu.Controls.Add(new Panel { Size = new Size(184, 1), BackColor = Theme.Selection, Margin = new Padding(20, 8, 20, 8) });
-                continue;
-            }
-
-            if (entry.Permission is { } permission && !session.Can(permission)) continue;
-            var button = new Button
-            {
-                Text = $"{entry.Icon}   {entry.Title}", TextAlign = ContentAlignment.MiddleLeft, Size = new Size(206, 34), Margin = new Padding(0),
-                FlatStyle = FlatStyle.Flat, ForeColor = Color.White, BackColor = Theme.Primary, Padding = new Padding(14, 0, 0, 0),
-                Cursor = Cursors.Hand, UseMnemonic = false, AccessibleName = entry.Title
-            };
-            button.FlatAppearance.BorderSize = 0;
-            button.FlatAppearance.MouseOverBackColor = Theme.PrimaryDark;
-            button.Click += (_, _) => Show(entry.Page, button);
-            _menu.Controls.Add(button);
+            var items = group.Entries.Where(e => e.Permission is not { } p || session.Can(p))
+                .Select(e => new AccordionControlElement(ElementStyle.Item) { Text = e.Title, Tag = e.Page }).ToArray();
+            if (items.Length == 0) continue;
+            var element = new AccordionControlElement(ElementStyle.Group) { Text = group.Title, Expanded = true };
+            element.Elements.AddRange(items);
+            _menu.Elements.Add(element);
         }
+
+        _menu.EndUpdate();
+        _menu.SelectedElementChanged += (_, e) =>
+        {
+            if (e.Element?.Tag is Type page) Navigate(page);
+        };
     }
 
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        _menu.Controls.OfType<Button>().FirstOrDefault()?.PerformClick();
-    }
-
-    private void Show(Type pageType, Button button)
-    {
-        if (_activeButton is not null) _activeButton.BackColor = Theme.Primary;
-        _activeButton = button;
-        button.BackColor = Theme.Accent;
-        Navigate(pageType);
+        if (_menu.Elements.FirstOrDefault()?.Elements.FirstOrDefault() is { } first) _menu.SelectedElement = first;
     }
 
     private void Navigate(Type pageType)
