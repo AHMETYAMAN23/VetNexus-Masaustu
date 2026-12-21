@@ -1,6 +1,7 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
 using VetNexus.Business.Clinic;
+using VetNexus.Business.Messaging;
 using VetNexus.Business.People;
 
 namespace VetNexus.UI.Modules.Clinic;
@@ -155,7 +156,7 @@ public sealed class DischargeInstructionDialog : EditDialog
     private readonly CheckEdit? _approve;
     private DischargeInstructionView _view;
 
-    public DischargeInstructionDialog(IDischargeService service, DischargeInstructionView view, bool canApprove)
+    public DischargeInstructionDialog(IDischargeService service, IMessageService messages, DischargeInstructionView view, bool canApprove)
         : base($"Taburcu talimatı: {view.Animal}", height: 640, saveText: view.IsApproved ? "Kapat" : "Kaydet", canCancel: !view.IsApproved)
     {
         (_service, _view) = (service, view);
@@ -165,7 +166,18 @@ public sealed class DischargeInstructionDialog : EditDialog
         _text.Properties.ReadOnly = view.IsApproved;
         _checkup = Add("CheckupDate", "Kontrol günü", new DateInput(view.CheckupDate, optional: true));
         _checkup.Properties.ReadOnly = view.IsApproved;
-        if (view.IsApproved) return;
+        if (view.IsApproved)
+        {
+            ButtonRow(Theme.Button("Sahibine SMS gönder", onClick: (_, _) =>
+            {
+                if (!Dialogs.Confirm(this, $"{view.Customer} için talimatın hazır olduğunu bildiren SMS gönderilsin mi?")) return;
+                var sent = messages.SendDischargeNotice(view.HospitalizationId);
+                if (sent.IsSuccess) Dialogs.Info(this, sent.Message);
+                else Dialogs.Error(this, sent.Message);
+            }));
+            return;
+        }
+
         if (canApprove) _approve = CheckField("Approve", "Okudum, onaylıyorum");
         ButtonRow(Theme.Button("Taslağı yeniden yaz", onClick: (_, _) => Rewrite()));
     }

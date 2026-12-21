@@ -1,6 +1,7 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
 using VetNexus.Business.Clinic;
+using VetNexus.Business.Messaging;
 using VetNexus.Business.People;
 
 namespace VetNexus.UI.Modules.Clinic;
@@ -12,6 +13,7 @@ public sealed class InpatientsPage : ModulePage
     private readonly IHospitalizationService _stays;
     private readonly IConsentService _consents;
     private readonly IDischargeService _discharges;
+    private readonly IMessageService _messages;
     private readonly IAnimalService _animals;
     private readonly IVeterinarianService _veterinarians;
     private readonly Guid? _currentVeterinarianId;
@@ -20,10 +22,10 @@ public sealed class InpatientsPage : ModulePage
     private readonly SearchControl _search;
     private readonly SimpleButton _edit, _surgeryConsent, _start, _finish, _delete, _note, _stayConsent, _discharge, _instruction, _deleteStay, _dischargedInstruction, _dischargedConsent;
 
-    public InpatientsPage(ISurgeryService surgeries, IHospitalizationService stays, IConsentService consents, IDischargeService discharges, IAnimalService animals,
+    public InpatientsPage(ISurgeryService surgeries, IHospitalizationService stays, IConsentService consents, IDischargeService discharges, IMessageService messages, IAnimalService animals,
         IVeterinarianService veterinarians, ICurrentUser user) : base("Operasyon ve yatış")
     {
-        (_surgeries, _stays, _consents, _discharges, _animals, _veterinarians) = (surgeries, stays, consents, discharges, animals, veterinarians);
+        (_surgeries, _stays, _consents, _discharges, _messages, _animals, _veterinarians) = (surgeries, stays, consents, discharges, messages, animals, veterinarians);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
         var canEdit = user.Can(Permission.EditRecords);
         Command("Yeni operasyon", () => Open(new SurgeryDialog(_surgeries, _animals, _veterinarians,
@@ -146,6 +148,6 @@ public sealed class InpatientsPage : ModulePage
         var view = _discharges.Get(stay.Id);
         if (view is { IsSuccess: true, Value: null }) view = _discharges.CreateDraft(stay.Id);
         if (!view.IsSuccess) Dialogs.Error(FindForm(), view.Message);
-        else if (!Open(new DischargeInstructionDialog(_discharges, view.Value!, _currentVeterinarianId is not null))) Reload();
+        else if (!Open(new DischargeInstructionDialog(_discharges, _messages, view.Value!, _currentVeterinarianId is not null))) Reload();
     }
 }

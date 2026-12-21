@@ -39,6 +39,9 @@ internal static class AccountRules
         return open;
     }
 
+    /// <summary>Vadesi geçmiş açık borç toplamı.</summary>
+    public static decimal Overdue(this IReadOnlyCollection<AccountEntry> entries, DateOnly today) => entries.OpenDebts().Where(d => d.Debt.Due() < today).Sum(d => d.Open);
+
     public static AccountEntryKind Kind(this AccountEntry entry) => entry.Type switch
     {
         EntryType.Payment => AccountEntryKind.Payment,

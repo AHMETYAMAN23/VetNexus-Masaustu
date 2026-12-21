@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using VetNexus.Business.Messaging;
 using VetNexus.DataAccess;
 using VetNexus.DataAccess.Seed;
 
@@ -15,6 +16,7 @@ public static class ServiceRegistration
         services.AddDataAccess(connectionString, new SeedPasswords(adminPassword, demoPassword));
         services.AddSingleton<IDatabaseInitializer, DatabaseInitializer>();
         services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<IMessageSender, SimulatedMessageSender>();
         services.AddSingleton<Session>();
         services.AddSingleton<ICurrentUser>(p => p.GetRequiredService<Session>());
         services.AddSingleton<ServiceContext>();
