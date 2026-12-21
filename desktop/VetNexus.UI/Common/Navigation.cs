@@ -15,7 +15,8 @@ public static class Navigation
     public static readonly IReadOnlyList<MenuGroup> Groups =
     [
         new("Kayıtlar",
-            new MenuEntry("Müşteriler", typeof(CustomersPage))),
+            new MenuEntry("Müşteriler", typeof(CustomersPage)),
+            new MenuEntry("İşletmeler", typeof(FarmsPage))),
         new("Yönetim", new MenuEntry("Veterinerler", typeof(VeterinariansPage)))
     ];
 }

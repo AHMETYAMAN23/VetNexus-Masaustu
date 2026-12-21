@@ -7,19 +7,24 @@ namespace VetNexus.UI.Modules.People;
 public sealed class CustomersPage : ModulePage
 {
     private readonly ICustomerService _service;
+    private readonly IFarmService _farms;
+    private readonly IVeterinarianService _veterinarians;
     private readonly DataGrid _grid = new();
     private readonly SearchControl _search;
     private readonly Choice<bool?> _type;
     private readonly CheckEdit _includeInactive;
-    private readonly SimpleButton _edit, _toggle;
+    private readonly SimpleButton _edit, _addFarm, _toggle;
 
-    public CustomersPage(ICustomerService service, ICurrentUser user) : base("Müşteriler")
+    public CustomersPage(ICustomerService service, IFarmService farms, IVeterinarianService veterinarians, ICurrentUser user) : base("Müşteriler")
     {
         _service = service;
+        _farms = farms;
+        _veterinarians = veterinarians;
         var canEdit = user.Can(Permission.EditCustomers);
 
         Command("Yeni müşteri", () => Open(new CustomerDialog(_service, new CustomerForm())), ButtonKind.Primary, canEdit);
         _edit = Command("Düzenle", Edit, visible: canEdit);
+        _addFarm = Command("İşletme ekle", () => WithSelected<CustomerRow>(_grid, AddFarm), visible: user.Can(Permission.EditRecords));
         _toggle = Command("Pasifleştir", ToggleActive, visible: canEdit);
         ExcelCommand(_grid);
 
@@ -58,7 +63,7 @@ public sealed class CustomersPage : ModulePage
     private void UpdateCommands()
     {
         var row = _grid.Selected<CustomerRow>();
-        _edit.Enabled = row is { IsActive: true };
+        _edit.Enabled = _addFarm.Enabled = row is { IsActive: true };
         _toggle.Enabled = row is not null;
         _toggle.Text = row is { IsActive: false } ? "Aktifleştir" : "Pasifleştir";
     }
@@ -70,6 +75,8 @@ public sealed class CustomersPage : ModulePage
         if (form.IsSuccess) Open(new CustomerDialog(_service, form.Value));
         else Dialogs.Error(FindForm(), form.Message);
     });
+
+    private void AddFarm(CustomerRow row) => Open(new FarmDialog(_farms, _service, _veterinarians, new FarmForm { CustomerId = row.Id }));
 
     private void ToggleActive() => WithSelected<CustomerRow>(_grid, row =>
     {
