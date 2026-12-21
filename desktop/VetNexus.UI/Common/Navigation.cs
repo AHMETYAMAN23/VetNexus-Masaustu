@@ -1,4 +1,5 @@
 using VetNexus.UI.Modules.Animals;
+using VetNexus.UI.Modules.Assistant;
 using VetNexus.UI.Modules.Clinic;
 using VetNexus.UI.Modules.Field;
 using VetNexus.UI.Modules.Finance;
@@ -54,6 +55,7 @@ public static class Navigation
             new MenuEntry("Boğalar ve azot tankları", typeof(SemenPage)),
             new MenuEntry("ATS dışa aktarım", typeof(VaccineExportPage))),
         new("Yönetim",
+            new MenuEntry("Klinik asistanı", typeof(AssistantPage)),
             new MenuEntry("Mesajlar", typeof(MessagesPage)),
             new MenuEntry("Veterinerler", typeof(VeterinariansPage)),
             new MenuEntry("Hizmet fiyatları", typeof(ServicePricesPage), Permission.ManageSettings),

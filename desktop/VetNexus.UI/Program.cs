@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using VetNexus.Business;
+using VetNexus.Business.Ai;
 using VetNexus.UI.Forms;
 using VetNexus.UI.Modules.Field;
 
@@ -52,15 +53,27 @@ internal static class Program
     {
         var configuration = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory).AddJsonFile("appsettings.json", optional: true).Build();
         var services = new ServiceCollection();
-        services.AddVetNexus(Setting("ConnectionStrings:VetNexus"), Setting("Seed:AdminPassword"), Setting("Seed:DemoPassword"));
+        services.AddVetNexus(Setting("ConnectionStrings:VetNexus"), Setting("Seed:AdminPassword"), Setting("Seed:DemoPassword"), ReadAi(configuration));
         services.AddTransient<LoginForm>();
         services.AddTransient<MainForm>();
+        services.AddSingleton<Navigator>();
         services.AddSingleton<FieldSelection>();
         foreach (var page in typeof(Program).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(ModulePage)) && !t.IsAbstract))
             services.AddTransient(page);
         return services.BuildServiceProvider();
 
         string Setting(string key) => configuration[key] is { Length: > 0 } value ? value : throw new MissingSettingException(key);
+    }
+
+    /// <summary>Yapay zeka bölümü isteğe bağlıdır; yoksa özellikler kural tabanlı çalışır.</summary>
+    private static AiOptions ReadAi(IConfiguration configuration)
+    {
+        var (section, defaults) = (configuration.GetSection("Ai"), new AiOptions());
+        return new AiOptions
+        {
+            Provider = Enum.TryParse<AiProvider>(section["Provider"], true, out var provider) ? provider : AiProvider.None, OllamaUrl = section["OllamaUrl"] ?? defaults.OllamaUrl,
+            OllamaModel = section["OllamaModel"] ?? defaults.OllamaModel, GeminiModel = section["GeminiModel"] ?? "", GeminiApiKey = section["GeminiApiKey"] ?? ""
+        };
     }
 
     /// <summary>İlk açılışta veritabanını kurar ve örnek veriyi yükler.</summary>

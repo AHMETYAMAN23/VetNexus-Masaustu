@@ -1,5 +1,4 @@
 using DevExpress.XtraEditors;
-using DevExpress.XtraSplashScreen;
 using DevExpress.XtraTab;
 
 namespace VetNexus.UI.Common;
@@ -185,23 +184,8 @@ public abstract class ModulePage : XtraUserControl
     /// <summary>Uzun süren işi arka planda yapar; bitene kadar sayfanın üstünü bekleme katmanıyla örter.</summary>
     protected async void RunAsync<T>(Func<Task<T>> work, Action<T> done)
     {
-        var overlay = SplashScreenManager.ShowOverlayForm(this);
-        T result;
-        try
-        {
-            result = await Task.Run(work);
-        }
-        catch (Exception ex)
-        {
-            GlobalExceptionHandler.Handle(ex);
-            return;
-        }
-        finally
-        {
-            SplashScreenManager.CloseOverlayForm(overlay);
-        }
-
-        if (!IsDisposed) done(result);
+        var result = await Waiting.RunAsync(this, work);
+        if (result.Done) done(result.Value!);
     }
 
     /// <summary>Dialogu açar; kaydedildiyse mesajı gösterip listeyi yeniler.</summary>

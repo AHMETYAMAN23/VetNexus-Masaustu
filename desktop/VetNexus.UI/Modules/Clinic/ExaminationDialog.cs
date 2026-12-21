@@ -13,7 +13,8 @@ public sealed class ExaminationDialog : EditDialog
     private readonly Choice<Guid?>? _animal;
     private readonly DateTimeInput _date;
     private readonly Choice<Guid?> _veterinarian, _product;
-    private readonly MemoEdit _complaint, _findings, _diagnosis, _notes;
+    private readonly MemoEdit _note, _complaint, _findings, _diagnosis, _notes;
+    private readonly LabelControl _draftInfo;
     private readonly OptionalNumberInput _temperature;
     private readonly OptionalNumberInput? _weight;
     private readonly TextEdit _dose;
@@ -41,6 +42,9 @@ public sealed class ExaminationDialog : EditDialog
         _date = Add(nameof(ExaminationForm.Date), "Tarih", new DateTimeInput(form.Date), true);
         _veterinarian = Add(nameof(ExaminationForm.VeterinarianId), "Veteriner", Choices.OfLookup(veterinarians.Lookup(), "Seçin"), true);
         _veterinarian.Value = form.VeterinarianId;
+        _note = MemoField("Note", "Hızlı not (isteğe bağlı): muayeneyi serbestçe yazın, yapay zeka aşağıdaki alanlara dağıtsın", maxLength: 4000, height: 60);
+        ButtonRow(Theme.Button("Alanlara dağıt", onClick: (_, _) => Draft()));
+        _draftInfo = Note("");
         _complaint = MemoField(nameof(ExaminationForm.Complaint), "Şikayet", form.Complaint, required: true, height: 50);
         _findings = MemoField(nameof(ExaminationForm.Findings), "Bulgular", form.Findings, maxLength: 4000);
         _diagnosis = MemoField(nameof(ExaminationForm.Diagnosis), "Tanı", form.Diagnosis, required: true, height: 50);
@@ -58,6 +62,25 @@ public sealed class ExaminationDialog : EditDialog
             .Column("Gün", nameof(PrescriptionLine.Days), 40).Column("Yol", nameof(PrescriptionLine.Route), 90);
         Host(_lines, 110, nameof(ExaminationForm.Prescriptions));
         _lines.SetRows(_prescriptions);
+    }
+
+    private async void Draft()
+    {
+        var (note, animalId) = (_note.Text, _animal is null ? _form.AnimalId : _animal.Value);
+        var isEmpty = new[] { _complaint, _findings, _diagnosis, _notes }.All(b => b.Text.Trim().Length == 0);
+        if (!isEmpty && !Dialogs.Confirm(this, "Şikayet, bulgu, tanı ve plan alanlarının yerine taslak yazılacak. Devam edilsin mi?")) return;
+        var (done, result) = await Waiting.RunAsync(this, () => _service.DraftAsync(note, animalId));
+        if (!done) return;
+        if (!result!.IsSuccess)
+        {
+            Dialogs.Error(this, result.Message);
+            return;
+        }
+
+        var draft = result.Value;
+        (_complaint.Text, _findings.Text, _diagnosis.Text, _notes.Text) = (draft.Complaint, draft.Findings, draft.Diagnosis, draft.Plan);
+        if (draft.Temperature is { } temperature) _temperature.Number = temperature;
+        _draftInfo.Text = $"Yapay zeka taslağı ({draft.Source}). Kaydetmeden önce denetleyip düzeltin. {draft.Warning}".Trim();
     }
 
     private void AddLine()

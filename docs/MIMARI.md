@@ -191,8 +191,11 @@ Föy 2.5'in "bulut API" ve "yerel LLM" yaklaşımları birlikte kullanılır.
 
 - `IAiClient` arayüzü ve ortak `HttpClient`, zaman aşımı ve hata işlemesini taşıyan soyut `AiClientBase`; ondan türeyen
   `OllamaClient` ve `GeminiClient`. Sağlayıcı `appsettings.json` ile seçilir; anahtar repoya girmez.
-- **SOAP taslağı:** muayene notundan öznel/nesnel/değerlendirme/plan metni.
-- **Taburcu talimatı:** hasta sahibine sade Türkçe metin; model yoksa kural tabanlı üretici.
-- **Klinik asistanı:** kullanıcının sorusunu, uygulamanın kendi sorgularından gelen verilerle yanıtlar.
+- **SOAP taslağı:** serbest muayene notunu şikayet/bulgu/tanı/plan alanlarına dağıtır, son laboratuvar özetlerini ekler. Notta olmayan
+  sayı ve atlanan bölüm uyarı olarak gösterilir.
+- **Taburcu talimatı:** beslenme, belirti ve bakım bölümlerinin hazır metnini hastaya uyarlar. İlaç, kontrol günü ve arınma bölümleri
+  modele yazdırılmaz.
+- **Klinik asistanı:** model soruyu 11 konudan birine bağlar; yanıtı o konunun sınıfı uygulamanın servislerinden üretir.
+- Model kapalıysa ya da yanıt vermezse üç özellik de kural tabanlı çalışır.
 - Buluta giden metinden kişi adı, telefon, TC/vergi no ve adres çıkarılır (web'deki `Anonimlestirici`).
 - Yanıt kayda kendiliğinden yazılmaz: hekim düzenleyip onaylar. Ekranda "Yapay zeka taslağı" ibaresi durur.

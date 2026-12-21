@@ -1,3 +1,4 @@
+using VetNexus.Business.Ai;
 using VetNexus.Business.Finance;
 using VetNexus.Business.Preventive;
 
@@ -18,11 +19,14 @@ public interface IDischargeService
 
     /// <summary>Yatış notları, süren tedaviler ve operasyondan yeni bir taslak yazar; eski taslağın yerine geçer.</summary>
     Result<DischargeInstructionView?> CreateDraft(Guid hospitalizationId);
+
+    /// <summary>Beslenme, belirti ve bakım bölümlerini yapay zekaya yazdırır; ilaç ve tarihler yine kayıttan gelir.</summary>
+    Task<Result<DischargeInstructionView?>> CreateAiDraftAsync(Guid hospitalizationId);
     Result SaveDraft(Guid id, string? text, DateOnly? checkupDate, byte[]? rowVersion);
     Result Approve(Guid id, string? text, DateOnly? checkupDate, byte[]? rowVersion);
 }
 
-internal sealed class DischargeService(ServiceContext context) : ServiceBase(context), IDischargeService
+internal sealed class DischargeService(ServiceContext context, DischargeAdviser adviser) : ServiceBase(context), IDischargeService
 {
     public Result<DischargeInstructionView?> Get(Guid hospitalizationId) => Read(uow => Find(uow, hospitalizationId));
 
@@ -34,7 +38,19 @@ internal sealed class DischargeService(ServiceContext context) : ServiceBase(con
             i.CheckupDate, i.Status, i.ApprovedByVeterinarian?.FullName, i.ApprovedAt, i.RowVersion));
     }
 
-    public Result<DischargeInstructionView?> CreateDraft(Guid hospitalizationId)
+    public Result<DischargeInstructionView?> CreateDraft(Guid hospitalizationId) => CreateDraft(hospitalizationId, null);
+
+    public async Task<Result<DischargeInstructionView?>> CreateAiDraftAsync(Guid hospitalizationId)
+    {
+        if (!adviser.IsEnabled) return Result<DischargeInstructionView?>.Fail("Yapay zeka ayarlı değil. Metin kayıtlardan hazır şablonla yazılıyor.");
+        var facts = Read(uow => uow.Find<Hospitalization>(hospitalizationId) is { } stay
+            ? Facts(uow, stay, PreventiveCalendar.Animals(uow, includePassive: true).First(a => a.Id == stay.AnimalId)) : null);
+        if (facts is null) return Result<DischargeInstructionView?>.Fail(NotFound);
+        var advice = await adviser.AdviseAsync(facts);
+        return advice.IsSuccess ? CreateDraft(hospitalizationId, advice.Value) : Result<DischargeInstructionView?>.Fail(advice.Message);
+    }
+
+    private Result<DischargeInstructionView?> CreateDraft(Guid hospitalizationId, DischargeAdvice? advice)
     {
         var saved = Write(Permission.EditRecords, uow =>
         {
@@ -45,7 +61,7 @@ internal sealed class DischargeService(ServiceContext context) : ServiceBase(con
             if (animal.PayingCustomer() is not { } customer) return Result.Fail("Hayvanın sahibi bulunamadı.");
             var facts = Facts(uow, stay, animal);
             if (instruction is null) uow.Add(instruction = new DischargeInstruction { HospitalizationId = stay.Id, AnimalId = animal.Id, CustomerId = customer.Id });
-            (instruction.Text, instruction.CheckupDate) = (DischargeWriter.Write(facts), facts.CheckupDate);
+            (instruction.Text, instruction.CheckupDate) = (DischargeWriter.Write(facts, advice), facts.CheckupDate);
             return Result.Ok();
         });
         return saved.IsSuccess ? Get(hospitalizationId) : Result<DischargeInstructionView?>.Fail(saved.Message);

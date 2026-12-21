@@ -1,4 +1,5 @@
 using System.Text;
+using VetNexus.Business.Ai;
 
 namespace VetNexus.Business.Clinic;
 
@@ -33,7 +34,26 @@ public static class DischargeWriter
         _ => $"günde {timesPerDay} kez, eşit aralıklarla"
     };
 
-    public static string Write(DischargeFacts facts)
+    /// <summary>Beslenme, belirti ve bakım bölümlerinin hazır metni.</summary>
+    public static DischargeAdvice StandardAdvice(DischargeFacts facts)
+    {
+        var hadSurgery = facts.Surgery is not null;
+        return new DischargeAdvice(
+            facts.IsFarmAnimal
+                ? "Yemini ve suyunu her zamanki gibi verin; ilk 2–3 gün yem yiyip yemediğini ve geviş getirmesini izleyin. Temiz su her zaman bulunsun."
+                : hadSurgery
+                    ? "Eve döndüğü gün az miktarda, kolay sindirilen mama verin; ertesi günden itibaren normal mamasına geçebilirsiniz. Temiz su her zaman açık olsun."
+                    : "Normal mamasını az az ve sık aralıklarla verin. Temiz su her zaman açık olsun.",
+            "Şunlardan birini görürseniz beklemeden kliniği arayın: 24 saatten uzun süren iştahsızlık, kusma veya ishal, belirgin halsizlik, nefes almada zorluk, ateş"
+                + (hadSurgery ? ", dikiş yerinde kızarıklık, şişlik, akıntı veya açılma." : "."),
+            hadSurgery
+                ? $"{facts.Surgery} sonrası ilk 10 gün koşmasına, zıplamasına ve dikişlerini yalamasına izin vermeyin (gerekirse koruyucu yaka kullanın)."
+                : "Birkaç gün sakin ve sıcak bir yerde dinlenmesini sağlayın.");
+    }
+
+    /// <param name="facts">Kayıtlar.</param>
+    /// <param name="advice">Yapay zekanın hastaya uyarladığı öneriler; yoksa ya da bölümü boşsa hazır metin kullanılır.</param>
+    public static string Write(DischargeFacts facts, DischargeAdvice? advice = null)
     {
         var text = new StringBuilder();
         void Section(string title, string content)
@@ -43,18 +63,11 @@ public static class DischargeWriter
             text.AppendLine(title).Append(content);
         }
 
-        var hadSurgery = facts.Surgery is not null;
+        var standard = StandardAdvice(facts);
         Section("İLAÇLAR VE SAATLERİ", Medicines(facts));
-        Section("BESLENME", facts.IsFarmAnimal
-            ? "Yemini ve suyunu her zamanki gibi verin; ilk 2–3 gün yem yiyip yemediğini ve geviş getirmesini izleyin. Temiz su her zaman bulunsun."
-            : hadSurgery
-                ? "Eve döndüğü gün az miktarda, kolay sindirilen mama verin; ertesi günden itibaren normal mamasına geçebilirsiniz. Temiz su her zaman açık olsun."
-                : "Normal mamasını az az ve sık aralıklarla verin. Temiz su her zaman açık olsun.");
-        Section("DİKKAT EDİLECEK BELİRTİLER", "Şunlardan birini görürseniz beklemeden kliniği arayın: 24 saatten uzun süren iştahsızlık, kusma veya ishal, belirgin halsizlik, "
-            + "nefes almada zorluk, ateş" + (hadSurgery ? ", dikiş yerinde kızarıklık, şişlik, akıntı veya açılma." : "."));
-        Section("GENEL BAKIM", (hadSurgery
-            ? $"{facts.Surgery} sonrası ilk 10 gün koşmasına, zıplamasına ve dikişlerini yalamasına izin vermeyin (gerekirse koruyucu yaka kullanın)."
-            : "Birkaç gün sakin ve sıcak bir yerde dinlenmesini sağlayın.") + (facts.Notes.Count > 0 ? $" Klinikteki son durum: {facts.Notes[^1]}" : ""));
+        Section("BESLENME", advice?.Feeding ?? standard.Feeding!);
+        Section("DİKKAT EDİLECEK BELİRTİLER", advice?.Symptoms ?? standard.Symptoms!);
+        Section("GENEL BAKIM", advice?.Care ?? standard.Care + (facts.Notes.Count > 0 ? $" Klinikteki son durum: {facts.Notes[^1]}" : ""));
         Section("KONTROL", $"Kontrol muayenesi: {facts.CheckupDate.ToString("d MMMM yyyy dddd", Formatting.Turkish)}. Randevu için kliniği arayın.");
         Section("ARINMA UYARISI", WithdrawalText(facts));
         return text.ToString();

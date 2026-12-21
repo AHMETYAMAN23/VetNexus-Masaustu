@@ -1,3 +1,4 @@
+using VetNexus.Business.Ai;
 using VetNexus.Business.Animals;
 using VetNexus.Business.Finance;
 using VetNexus.Business.Preventive;
@@ -43,11 +44,30 @@ public interface IExaminationService
 
     /// <summary>Reçeteye yazılabilecek ürünler.</summary>
     IReadOnlyList<LookupItem> Products();
+
+    /// <summary>Serbest notu şikayet, bulgu, tanı ve plana ayırır; hayvanın son laboratuvar özetlerini bulgulara ekler.</summary>
+    Task<Result<ExaminationDraft>> DraftAsync(string? note, Guid? animalId);
 }
 
-internal sealed class ExaminationService(ServiceContext context) : ServiceBase(context), IExaminationService
+internal sealed class ExaminationService(ServiceContext context, ExaminationDrafter drafter) : ServiceBase(context), IExaminationService
 {
     private const decimal MinTemperature = 20, MaxTemperature = 45;
+    private const int MaxNoteLength = 4000, LabDays = 30, MaxLabResults = 3;
+
+    public async Task<Result<ExaminationDraft>> DraftAsync(string? note, Guid? animalId)
+    {
+        if (!User.Can(Permission.EditRecords)) return Result<ExaminationDraft>.Fail("Bu işlem için yetkiniz yok.");
+        var text = Clean(note);
+        var validator = new Validator().Required(text, "Note", "Muayene notu", MaxNoteLength);
+        if (!validator.IsValid) return validator.Fail<ExaminationDraft>();
+        var laboratory = Read(uow =>
+        {
+            var from = Now.AddDays(-LabDays);
+            return uow.Query<TestResult>().Where(t => t.AnimalId == animalId && t.Date >= from && t.Summary != "").OrderByDescending(t => t.Date).Take(MaxLabResults)
+                .Select(t => new { t.Date, t.Summary }).ToList().Select(t => $"Laboratuvar ({t.Date:dd.MM.yyyy}): {t.Summary}").ToList();
+        });
+        return await drafter.DraftAsync(text!, string.Join(Environment.NewLine, laboratory));
+    }
 
     public IReadOnlyList<ExaminationRow> List(DateOnly from, DateOnly to, string? search, Guid? veterinarianId) => Read(uow =>
     {

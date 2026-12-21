@@ -161,7 +161,7 @@ public sealed class DischargeInstructionDialog : EditDialog
     {
         (_service, _view) = (service, view);
         Note(view.IsApproved ? $"Dr. {view.ApprovedBy} tarafından {view.ApprovedAt?.ToText()} tarihinde onaylandı; artık değiştirilemez."
-            : "Taslak kayıtlardan yazıldı. Metni gözden geçirip düzeltin; sahibe yalnız veteriner onayından sonra verilir.", view.IsApproved ? Theme.SuccessBack : null);
+            : "Bu bir taslaktır. İlaç, kontrol ve arınma bölümleri kayıtlardan yazılır; yapay zeka yalnız beslenme, belirti ve bakım önerilerini yazar. Metni gözden geçirip düzeltin; sahibe yalnız veteriner onayından sonra verilir.", view.IsApproved ? Theme.SuccessBack : null);
         _text = MemoField("Text", "Talimat", view.Text, required: true, maxLength: DischargeInstruction.MaxTextLength, height: 340);
         _text.Properties.ReadOnly = view.IsApproved;
         _checkup = Add("CheckupDate", "Kontrol günü", new DateInput(view.CheckupDate, optional: true));
@@ -179,14 +179,16 @@ public sealed class DischargeInstructionDialog : EditDialog
         }
 
         if (canApprove) _approve = CheckField("Approve", "Okudum, onaylıyorum");
-        ButtonRow(Theme.Button("Taslağı yeniden yaz", onClick: (_, _) => Rewrite()));
+        ButtonRow(Theme.Button("Yapay zeka ile yaz", onClick: (_, _) => Rewrite(() => _service.CreateAiDraftAsync(_view.HospitalizationId))),
+            Theme.Button("Kayıtlardan yeniden yaz", onClick: (_, _) => Rewrite(() => Task.FromResult(_service.CreateDraft(_view.HospitalizationId)))));
     }
 
-    private void Rewrite()
+    private async void Rewrite(Func<Task<Result<DischargeInstructionView?>>> write)
     {
-        if (!Dialogs.Confirm(this, "Metin kayıtlardan yeniden yazılacak; yaptığınız düzeltmeler silinir. Devam edilsin mi?")) return;
-        var result = _service.CreateDraft(_view.HospitalizationId);
-        if (!result.IsSuccess)
+        if (!Dialogs.Confirm(this, "Metin yeniden yazılacak; yaptığınız düzeltmeler silinir. Devam edilsin mi?")) return;
+        var (done, result) = await Waiting.RunAsync(this, write);
+        if (!done) return;
+        if (!result!.IsSuccess)
         {
             Dialogs.Error(this, result.Message);
             return;

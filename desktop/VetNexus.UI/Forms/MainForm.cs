@@ -10,13 +10,16 @@ public class MainForm : XtraForm
 {
     private readonly IServiceProvider _services;
     private readonly IAuthService _auth;
+    private readonly Navigator _navigator;
     private readonly Panel _content = new() { Dock = DockStyle.Fill, BackColor = Theme.Background };
     private readonly AccordionControl _menu = new() { Dock = DockStyle.Left, Width = 240, ScrollBarMode = ScrollBarMode.Auto };
 
-    public MainForm(IServiceProvider services, IAuthService auth, ICurrentUser session)
+    public MainForm(IServiceProvider services, IAuthService auth, ICurrentUser session, Navigator navigator)
     {
         _services = services;
         _auth = auth;
+        _navigator = navigator;
+        _navigator.Requested += SelectPage;
         Theme.ApplyTo(this);
         Text = "VetNexus - Veteriner Klinik Otomasyonu";
         StartPosition = FormStartPosition.CenterScreen;
@@ -84,6 +87,18 @@ public class MainForm : XtraForm
     {
         base.OnShown(e);
         if (_menu.Elements.FirstOrDefault()?.Elements.FirstOrDefault() is { } first) _menu.SelectedElement = first;
+    }
+
+    /// <summary>Sayfayı menüden seçer; kullanıcının menüsünde yoksa bir şey yapmaz.</summary>
+    private void SelectPage(Type page)
+    {
+        if (_menu.Elements.SelectMany(g => g.Elements).FirstOrDefault(e => (Type?)e.Tag == page) is { } element) _menu.SelectedElement = element;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) _navigator.Requested -= SelectPage;
+        base.Dispose(disposing);
     }
 
     private void Navigate(Type pageType)
