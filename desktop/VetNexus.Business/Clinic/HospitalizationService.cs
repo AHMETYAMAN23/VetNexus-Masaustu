@@ -101,7 +101,7 @@ internal sealed class HospitalizationService(ServiceContext context) : ServiceBa
 
     private static (int Days, ServiceCharge? Charge) Price(IUnitOfWork uow, DateTime now, Hospitalization stay, DateTime dischargedAt)
     {
-        var animal = PreventiveCalendar.Animals(uow).IgnoreQueryFilters().First(a => a.Id == stay.AnimalId);
+        var animal = PreventiveCalendar.Animals(uow, includePassive: true).First(a => a.Id == stay.AnimalId);
         var (days, billing) = (DaysBetween(stay.AdmittedAt, dischargedAt), new ServiceBilling(uow, now));
         return (days, billing.ChargeFor(animal, days * (billing.FindPrice(animal.Kind.Group(), ServiceType.Hospitalization) ?? 0)));
     }
@@ -124,7 +124,7 @@ internal sealed class HospitalizationService(ServiceContext context) : ServiceBa
         if (!validator.IsValid) return validator.Fail();
         stay.DischargedAt = dischargedAt;
         var (days, charge) = Price(uow, Now, stay, dischargedAt);
-        var identity = uow.Query<RegisteredAnimal>().IgnoreQueryFilters().First(a => a.Id == stay.AnimalId).Identity;
+        var identity = uow.QueryAll<RegisteredAnimal>().First(a => a.Id == stay.AnimalId).Identity;
         if (charge is not null) new ServiceBilling(uow, Now).Bill(charge, $"Yatış ücreti ({days} gün) — {identity}", SourceTypes.Hospitalization, id, stay.VeterinarianId);
         return Result.Ok($"{identity} taburcu edildi{(charge is null ? "" : $", {charge.Amount.ToMoney()} borç yazıldı")}.");
     });

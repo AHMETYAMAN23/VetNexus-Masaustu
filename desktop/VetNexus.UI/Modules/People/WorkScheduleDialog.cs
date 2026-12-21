@@ -14,7 +14,7 @@ public sealed class WorkScheduleDialog : EditDialog
     private readonly IVeterinarianService _service;
     private readonly Guid _veterinarianId;
     private readonly NumberInput _dailyHours;
-    private readonly List<(DayOfWeek Day, CheckEdit Works, TimeEdit Start, TimeEdit End)> _days = [];
+    private readonly List<(DayOfWeek Day, CheckEdit Works, TimeInput Start, TimeInput End)> _days = [];
 
     public WorkScheduleDialog(IVeterinarianService service, VeterinarianRow veterinarian, WorkSchedule schedule)
         : base($"Çalışma saatleri: {veterinarian.FullName}", columns: 1)
@@ -40,18 +40,13 @@ public sealed class WorkScheduleDialog : EditDialog
         _days.Add((day, works, start, end));
     }
 
-    private static TimeEdit Time(TimeOnly value, int left, string name, int tabIndex)
-    {
-        var box = new TimeEdit { Location = new Point(left, 2), Width = 90, AccessibleName = name, TabIndex = tabIndex, Time = DateTime.Today + value.ToTimeSpan() };
-        box.Properties.MaskSettings.MaskExpression = "HH:mm";
-        box.Properties.UseMaskAsDisplayFormat = true;
-        return box;
-    }
+    private static TimeInput Time(TimeOnly value, int left, string name, int tabIndex) =>
+        new(value) { Location = new Point(left, 2), AccessibleName = name, TabIndex = tabIndex };
 
     protected override Result Save()
     {
         var days = _days.Where(d => d.Works.Checked)
-            .Select(d => new WorkingHours(d.Day, TimeOnly.FromDateTime(d.Start.Time), TimeOnly.FromDateTime(d.End.Time))).ToList();
+            .Select(d => new WorkingHours(d.Day, d.Start.Value, d.End.Value)).ToList();
         return _service.SaveSchedule(_veterinarianId, new WorkSchedule((int)Math.Round(_dailyHours.Value * 60), days));
     }
 }

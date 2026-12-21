@@ -32,8 +32,8 @@ internal sealed class PreventiveCalendar
     }
 
     /// <summary>İşletme ve sahip bilgisiyle hayvanlar; takvim ve borç bunlarla hesaplanır.</summary>
-    public static IQueryable<RegisteredAnimal> Animals(IUnitOfWork uow) =>
-        uow.Query<RegisteredAnimal>().AsNoTracking().Include(a => a.Farm!.Customer).Include(a => a.OwnerCustomer);
+    public static IQueryable<RegisteredAnimal> Animals(IUnitOfWork uow, bool includePassive = false) =>
+        (includePassive ? uow.QueryAll<RegisteredAnimal>() : uow.Query<RegisteredAnimal>()).AsNoTracking().Include(a => a.Farm!.Customer).Include(a => a.OwnerCustomer);
 
     /// <summary>Hayvana uygun ve sırası belli olan işlemler; uygulanmayacak diye işaretlenenler de döner.</summary>
     public IEnumerable<PreventiveRow> RowsFor(RegisteredAnimal animal)

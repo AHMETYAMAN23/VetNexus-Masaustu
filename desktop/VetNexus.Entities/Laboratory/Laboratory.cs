@@ -16,7 +16,7 @@ public class LabParameter : BaseEntity
     public string Name { get; set; } = "";
     public string Unit { get; set; } = "";
     public int Decimals { get; set; }
-    /// <summary>Cihaz çıktısında geçebilecek diğer adlar, noktalı virgülle ayrılır.</summary>
+    /// <summary>Cihaz çıktısında geçebilecek diğer adlar, virgülle ayrılır.</summary>
     public string? Synonyms { get; set; }
     public int SortOrder { get; set; }
     public List<LabReferenceRange> ReferenceRanges { get; set; } = [];

@@ -41,7 +41,7 @@ internal sealed class DischargeService(ServiceContext context) : ServiceBase(con
             if (uow.Find<Hospitalization>(hospitalizationId) is not { } stay) return Result.Fail(NotFound);
             var instruction = uow.Query<DischargeInstruction>().FirstOrDefault(i => i.HospitalizationId == hospitalizationId);
             if (instruction is { Status: DischargeInstructionStatus.Approved }) return Result.Fail("Onaylanmış talimat yeniden yazılamaz.");
-            var animal = PreventiveCalendar.Animals(uow).IgnoreQueryFilters().First(a => a.Id == stay.AnimalId);
+            var animal = PreventiveCalendar.Animals(uow, includePassive: true).First(a => a.Id == stay.AnimalId);
             if (animal.PayingCustomer() is not { } customer) return Result.Fail("Hayvanın sahibi bulunamadı.");
             var facts = Facts(uow, stay, animal);
             if (instruction is null) uow.Add(instruction = new DischargeInstruction { HospitalizationId = stay.Id, AnimalId = animal.Id, CustomerId = customer.Id });

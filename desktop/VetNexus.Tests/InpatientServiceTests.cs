@@ -137,4 +137,21 @@ public class InpatientServiceTests(TestDatabase database) : ServiceTest(database
         Assert.Contains("Sezaryen sonrası", text);
         Assert.Contains("11 Mart 2027 Perşembe", text);
     }
+
+    [Fact]
+    public void Passive_animals_records_stay_usable()
+    {
+        var stay = Db(uow =>
+        {
+            var animal = new Pet { Kind = AnimalKind.Dog, Name = "Pasif", BirthDate = Today.AddYears(-2), RegisteredOn = Today.AddDays(-30), IsDeleted = true, OwnerCustomerId = uow.Query<Customer>().First().Id };
+            var added = new Hospitalization { AnimalId = animal.Id, VeterinarianId = uow.Query<Veterinarian>().First().Id, CageNo = "P-9", AdmittedAt = DateTime.Now.AddDays(-2) };
+            uow.Add<RegisteredAnimal>(animal);
+            uow.Add(added);
+            uow.SaveChanges();
+            return added.Id;
+        });
+        Assert.NotNull(Ok(Get<IDischargeService>().CreateDraft(stay)));
+        Assert.Equal("Pasif", Ok(Get<IConsentService>().Get(ConsentType.Hospitalization, stay)).Animal);
+        Ok(Stays.Discharge(stay, DateTime.Now));
+    }
 }

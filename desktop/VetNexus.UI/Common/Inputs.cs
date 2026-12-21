@@ -107,6 +107,25 @@ public class DateTimeInput : DateEdit
     }
 }
 
+/// <summary>Saat ve dakika.</summary>
+public class TimeInput : TimeEdit
+{
+    public TimeInput(TimeOnly value)
+    {
+        Properties.MaskSettings.MaskExpression = "HH:mm";
+        Properties.UseMaskAsDisplayFormat = true;
+        Width = 90;
+        Value = value;
+    }
+
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public TimeOnly Value
+    {
+        get => TimeOnly.FromDateTime(Time);
+        set => Time = DateTime.Today + value.ToTimeSpan();
+    }
+}
+
 /// <summary>Sayı kutusu.</summary>
 public class NumberInput : SpinEdit
 {

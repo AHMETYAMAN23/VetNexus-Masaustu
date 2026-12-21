@@ -64,7 +64,7 @@ internal sealed class ConsentService(ServiceContext context) : ServiceBase(conte
         var surgery = type == ConsentType.Surgery ? uow.Query<Surgery>().Include(s => s.Veterinarian).FirstOrDefault(s => s.Id == id) : null;
         var stay = type == ConsentType.Hospitalization ? uow.Query<Hospitalization>().Include(h => h.Veterinarian).FirstOrDefault(h => h.Id == id) : null;
         if ((surgery?.AnimalId ?? stay?.AnimalId) is not { } animalId) return Result<Source>.Fail(NotFound);
-        var animal = PreventiveCalendar.Animals(uow).IgnoreQueryFilters().First(a => a.Id == animalId);
+        var animal = PreventiveCalendar.Animals(uow, includePassive: true).First(a => a.Id == animalId);
         return animal.PayingCustomer() is { } customer
             ? new Source(animal, customer, surgery?.Veterinarian ?? stay!.Veterinarian, surgery)
             : Result<Source>.Fail("Hayvanın sahibi bulunamadı; onam formunu sahibi imzalar.");

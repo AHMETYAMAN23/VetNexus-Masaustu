@@ -7,6 +7,7 @@ using VetNexus.UI.Modules.Messaging;
 using VetNexus.UI.Modules.People;
 using VetNexus.UI.Modules.Preventive;
 using VetNexus.UI.Modules.Reproduction;
+using VetNexus.UI.Modules.Settings;
 using VetNexus.UI.Modules.Stock;
 
 namespace VetNexus.UI.Common;
@@ -55,6 +56,7 @@ public static class Navigation
         new("Yönetim",
             new MenuEntry("Mesajlar", typeof(MessagesPage)),
             new MenuEntry("Veterinerler", typeof(VeterinariansPage)),
-            new MenuEntry("Hizmet fiyatları", typeof(ServicePricesPage), Permission.ManageSettings))
+            new MenuEntry("Hizmet fiyatları", typeof(ServicePricesPage), Permission.ManageSettings),
+            new MenuEntry("Ayarlar", typeof(SettingsPage), Permission.ManageSettings))
     ];
 }

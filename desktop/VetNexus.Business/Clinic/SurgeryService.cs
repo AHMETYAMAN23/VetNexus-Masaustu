@@ -119,7 +119,7 @@ internal sealed class SurgeryService(ServiceContext context) : ServiceBase(conte
         if (surgery.Status == SurgeryStatus.Completed) return Result.Ok("Operasyon sonucu güncellendi.");
 
         surgery.Status = SurgeryStatus.Completed;
-        var animal = PreventiveCalendar.Animals(uow).IgnoreQueryFilters().First(a => a.Id == surgery.AnimalId);
+        var animal = PreventiveCalendar.Animals(uow, includePassive: true).First(a => a.Id == surgery.AnimalId);
         if (surgery.Type == SurgeryType.Neutering && uow.Find<RegisteredAnimal>(surgery.AnimalId) is Pet pet)
             (pet.IsNeutered, pet.NeuteredOn) = (true, DateOnly.FromDateTime(surgery.StartedAt ?? surgery.Date));
         var billing = new ServiceBilling(uow, Now);

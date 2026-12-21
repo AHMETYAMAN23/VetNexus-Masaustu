@@ -56,7 +56,7 @@ internal sealed class MessageService(ServiceContext context, IMessageSender send
     public MessageBox Box(MessageFilter filter) => Read(uow =>
     {
         var counts = uow.Query<OutgoingMessage>().GroupBy(m => m.Status).Select(g => new { g.Key, Count = g.Count() }).ToDictionary(g => g.Key, g => g.Count);
-        var rows = uow.Query<OutgoingMessage>().IgnoreQueryFilters().AsNoTracking()
+        var rows = uow.Query<OutgoingMessage>().AsNoTracking()
             .Where(m => (filter.Status == null || m.Status == filter.Status) && (filter.Channel == null || m.Channel == filter.Channel)).OrderByDescending(m => m.Date)
             .Select(m => new MessageRow(m.Id, m.Date, m.Customer.DisplayName, m.Channel, m.Recipient, m.Text, m.Status, m.TemplateType, m.IsAutomatic, m.SentAt, m.FailureReason))
             .AsEnumerable().Where(r => string.IsNullOrWhiteSpace(filter.Search) || r.Customer.Matches(filter.Search) || r.Text.Matches(filter.Search)).Take(MaxRows).ToList();
@@ -171,7 +171,7 @@ internal sealed class MessageService(ServiceContext context, IMessageSender send
     /// <summary>Kuyruktaki mesajları gönderir ve verilen mesajların son durumunu döner.</summary>
     private Result<List<OutgoingMessage>> Deliver(params Guid[] ids) => Write<List<OutgoingMessage>>(Permission.EditRecords, uow =>
     {
-        var messages = uow.Query<OutgoingMessage>().IgnoreQueryFilters().Include(m => m.Customer).Where(m => ids.Contains(m.Id) || m.Status == MessageStatus.Queued).OrderBy(m => m.Date).ToList();
+        var messages = uow.Query<OutgoingMessage>().Include(m => m.Customer).Where(m => ids.Contains(m.Id) || m.Status == MessageStatus.Queued).OrderBy(m => m.Date).ToList();
         foreach (var message in messages) MessageOutbox.Deliver(message, sender, Now);
         return messages.Where(m => ids.Contains(m.Id)).ToList();
     });
