@@ -11,7 +11,7 @@ namespace VetNexus.UI.Common;
 /// <summary>Salt okunur, tam satır seçimli liste (DevExpress <see cref="GridControl"/>).</summary>
 public class DataGrid : GridControl
 {
-    private const int HeaderPadding = 46;
+    private const int HeaderPadding = 42;
     private readonly GridView _view;
     private readonly RepositoryItemTextEdit _textCell = new() { AllowHtmlDraw = DefaultBoolean.False };
 
@@ -24,6 +24,7 @@ public class DataGrid : GridControl
 
         _view.OptionsBehavior.Editable = false;
         _view.OptionsBehavior.AutoPopulateColumns = false;
+        _view.OptionsNavigation.UseTabKey = false;
         _view.OptionsSelection.EnableAppearanceFocusedCell = false;
         _view.FocusRectStyle = DrawFocusRectStyle.RowFocus;
         _view.OptionsView.ShowGroupPanel = false;

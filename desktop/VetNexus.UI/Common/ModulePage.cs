@@ -56,7 +56,22 @@ public abstract class ModulePage : XtraUserControl
     {
         base.OnLoad(e);
         Toolbar.Visible = Toolbar.Controls.Count > 0;
+        PerformLayout();
+        OrderTabs(this);
         if (!DesignMode) Reload();
+    }
+
+    /// <summary>Tab tuşu ekrandaki sırayı izlesin: üstten alta, soldan sağa. Yaslanan kontroller tersten eklendiği için varsayılan sıra terstir.</summary>
+    private static void OrderTabs(Control container)
+    {
+        var children = container.Controls.Cast<Control>().ToList();
+        // Akan düzende sıra eklenme sırasıdır.
+        if (container is not FlowLayoutPanel) children = children.OrderBy(c => c.Top).ThenBy(c => c.Left).ToList();
+        for (var i = 0; i < children.Count; i++)
+        {
+            children[i].TabIndex = i;
+            if (children[i] is Panel or SplitContainerControl or SplitGroupPanel or XtraTabControl or XtraTabPage) OrderTabs(children[i]);
+        }
     }
 
     // --- Araç çubuğu ---

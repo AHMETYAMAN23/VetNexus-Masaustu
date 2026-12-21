@@ -212,6 +212,6 @@ internal sealed class FieldPlanQuery(IFieldPlanService plans)
         var (day, name) = DayOf(question, today);
         var rows = plans.Plans(day, day);
         return Answer(rows.Count == 0 ? $"{name} için saha planı yok." : $"{name} {rows.Count} saha planı var.",
-            rows.SelectMany(p => plans.Tasks(p.Id).GroupBy(t => t.Farm).Select(f => new DetailLine($"Dr. {p.Veterinarian} · {f.Key}", string.Join(", ", f.Select(t => t.Task))))));
+            rows.SelectMany(p => plans.Tasks(p.Id).GroupBy(t => t.Farm).Select(f => new DetailLine($"Dr. {p.Veterinarian} · {f.Key}", FieldTaskText.Counts(f.Select(t => t.Task))))));
     }
 }

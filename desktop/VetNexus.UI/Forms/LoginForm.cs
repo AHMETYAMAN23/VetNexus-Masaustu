@@ -22,7 +22,7 @@ public class LoginForm : XtraForm
         StartPosition = FormStartPosition.CenterScreen;
 
         var header = new Panel { Dock = DockStyle.Top, Height = 110, BackColor = Theme.Primary };
-        header.Controls.Add(HeaderText("VetNexus", new Font("Segoe UI Semibold", 24F), Color.White, DockStyle.Fill));
+        header.Controls.Add(HeaderText("VetNexus", Theme.BrandFont, Color.White, DockStyle.Fill));
         header.Controls.Add(HeaderText("Veteriner Klinik Otomasyonu", Theme.Font, Theme.Selection, DockStyle.Bottom));
 
         _userName.Properties.MaxLength = 50;

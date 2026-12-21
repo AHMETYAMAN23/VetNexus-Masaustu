@@ -125,6 +125,14 @@ public class ReportTests(TestDatabase database) : ServiceTest(database)
     }
 
     [Fact]
+    public void Field_list_writes_repeated_work_once()
+    {
+        var text = VetNexus.Business.Field.FieldTaskText.Summarize(["Şap — B-2", "Kontrol ziyareti", "Şap — A-1"]);
+        Assert.Equal("Kontrol ziyareti\nŞap (2): A-1, B-2", text);
+        Assert.Equal("Kontrol ziyareti, Şap (2)", VetNexus.Business.Field.FieldTaskText.Counts(["Şap — B-2", "Kontrol ziyareti", "Şap — A-1"]));
+    }
+
+    [Fact]
     public void Lab_report_marks_abnormal_values()
     {
         var row = Get<ILaboratoryService>().List(Today.AddYears(-3), Today).First(r => r.Values.Any(v => v.Flag is LabFlag.High or LabFlag.Low or LabFlag.CriticalHigh or LabFlag.CriticalLow));

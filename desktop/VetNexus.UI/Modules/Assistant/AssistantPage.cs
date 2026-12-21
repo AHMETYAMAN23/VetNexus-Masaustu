@@ -49,7 +49,7 @@ public sealed class AssistantPage : ModulePage
         _answer.Dock = DockStyle.Top;
         _answer.Height = 56;
         _answer.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        _lines.Column("Kayıt", nameof(DetailLine.Label), 240).Column("Bilgi", nameof(DetailLine.Value), 520);
+        _lines.Column("Kayıt", nameof(DetailLine.Label), 240).Column("Bilgi", nameof(DetailLine.Value), 520).Wrap(nameof(DetailLine.Value));
         _lines.Dock = DockStyle.Fill;
         _examples.Column("Örnek sorular", nameof(LookupItem.Text), 260);
         _examples.RowActivated += (_, _) =>

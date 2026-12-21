@@ -24,12 +24,23 @@ public static class Theme
     public static readonly Color WarningBack = ColorTranslator.FromHtml("#F1E4C3");
     public static readonly Color SuccessBack = ColorTranslator.FromHtml("#DCE3D2");
 
+    /// <summary>Elle atılan imzanın mürekkebi.</summary>
+    public static readonly Color Ink = Color.FromArgb(25, 35, 90);
+
     public static readonly Font Font = new("Segoe UI", 10F);
     public static readonly Font BoldFont = new("Segoe UI", 10F, FontStyle.Bold);
     public static readonly Font SmallFont = new("Segoe UI", 9F);
     public static readonly Font TitleFont = new("Segoe UI Semibold", 16F);
     public static readonly Font SectionFont = new("Segoe UI Semibold", 11F);
     public static readonly Font NumberFont = new("Segoe UI Semibold", 20F);
+    public static readonly Font BrandFont = new("Segoe UI Semibold", 24F);
+
+    public static readonly Icon AppIcon = new(Resource("vetnexus.ico"));
+
+    /// <summary>Koyu zemin üzerinde kullanılan logo.</summary>
+    public static readonly Image LightLogo = Image.FromStream(Resource("logo-light.png"));
+
+    private static Stream Resource(string name) => typeof(Theme).Assembly.GetManifestResourceStream(name) ?? throw new InvalidOperationException($"Gömülü dosya yok: {name}");
 
     /// <summary>Uygulama açılırken bir kez çağrılır.</summary>
     public static void Initialize()
@@ -46,6 +57,7 @@ public static class Theme
         form.Appearance.ForeColor = Text;
         form.Appearance.Options.UseBackColor = form.Appearance.Options.UseForeColor = true;
         form.AutoScaleMode = AutoScaleMode.Dpi;
+        form.IconOptions.Icon = AppIcon;
     }
 
     public static SimpleButton Button(string text, ButtonKind kind = ButtonKind.Secondary, EventHandler? onClick = null)

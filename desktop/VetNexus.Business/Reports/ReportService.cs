@@ -96,7 +96,7 @@ internal sealed class ReportService(
             var stop = route.Stops[i];
             clock = clock.AddMinutes(route.LegMinutes[i]);
             stops.Add(new FieldStop(tasks.Key, i + 1, farm.Key, stop.Name, $"{farm.First().Farm.District} / {farm.First().Farm.Village}", stop.Biosecurity, farm.Count(),
-                string.Join(", ", farm.OrderBy(t => t.Description).Select(t => t.Description)), stop.WorkMinutes, Math.Round(route.LegKm[i], 1), route.LegMinutes[i], clock, 0));
+                FieldTaskText.Summarize(farm.Select(t => t.Description)), stop.WorkMinutes, Math.Round(route.LegKm[i], 1), route.LegMinutes[i], clock, 0));
             clock = clock.AddMinutes(stop.WorkMinutes);
         }
 

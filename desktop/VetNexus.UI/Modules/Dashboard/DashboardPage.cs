@@ -44,7 +44,7 @@ public sealed class DashboardPage : ModulePage
         _reproduction.RowActivated += (_, _) => navigator.Open<ReproductionPage>();
 
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 2 };
-        foreach (var width in new[] { 34F, 36F, 30F }) layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, width));
+        foreach (var width in new[] { 35F, 33F, 32F }) layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, width));
         for (var i = 0; i < 2; i++) layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
         layout.Controls.Add(Section("Bugünün ajandası", _agenda), 0, 0);
         layout.Controls.Add(Section("Üreme: gecikenler ve önümüzdeki 7 gün", _reproduction), 0, 1);

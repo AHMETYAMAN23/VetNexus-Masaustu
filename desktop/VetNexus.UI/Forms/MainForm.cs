@@ -41,8 +41,9 @@ public class MainForm : XtraForm
         var header = new Panel { Dock = DockStyle.Top, Height = 54, BackColor = Theme.PrimaryDark };
         header.Controls.Add(new Label
         {
-            Text = "VetNexus", Font = Theme.TitleFont, ForeColor = Color.White, Dock = DockStyle.Left, Width = 240, TextAlign = ContentAlignment.MiddleCenter
+            Text = "VetNexus", Font = Theme.TitleFont, ForeColor = Color.White, Dock = DockStyle.Left, Width = 180, TextAlign = ContentAlignment.MiddleLeft
         });
+        header.Controls.Add(new PictureBox { Image = Theme.LightLogo, SizeMode = PictureBoxSizeMode.Zoom, Dock = DockStyle.Left, Width = 60, Padding = new Padding(10, 8, 6, 8) });
         var right = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, WrapContents = false, Padding = new Padding(0, 9, 8, 0) };
         var name = Theme.Label($"{user.DisplayName}  ·  {user.Role.Text()}", color: Color.White);
         name.Margin = new Padding(0, 9, 16, 0);

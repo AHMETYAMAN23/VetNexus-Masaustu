@@ -59,6 +59,7 @@ public sealed class TurkishGridLocalizer : GridLocalizer
         GridStringId.MenuColumnFindFilterShow => "Arama alanını göster",
         GridStringId.MenuColumnAutoFilterRowShow => "Süzgeç satırını göster",
         GridStringId.MenuColumnAutoFilterRowHide => "Süzgeç satırını gizle",
+        GridStringId.CheckboxSelectorColumnCaption => "Seçim",
         GridStringId.PopupFilterAll => "(Tümü)",
         GridStringId.PopupFilterBlanks => "(Boş)",
         GridStringId.PopupFilterNonBlanks => "(Dolu)",

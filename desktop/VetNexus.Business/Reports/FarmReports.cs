@@ -44,8 +44,7 @@ internal sealed class FieldListReport(FieldPlan plan, IReadOnlyList<(string Titl
             Heading(title);
             Text(tour.Summary);
             Table(tour.Stops, "", [new("Sıra", 0.4, true), new("İşletme", 1.8), new("İlçe / köy", 1.6), new("İşler", 4), new("Varış", 0.6), new("Km", 0.5, true), new("Biyogüvenlik", 1)],
-                s => [s.Order.ToString(), s.Farm, s.Place, s.Work, s.Arrival.ToString("HH\\:mm"), s.Km.ToString("0.0", Formatting.Turkish), s.Biosecurity.Text()],
-                isBold: s => s.Biosecurity == BiosecurityClass.Suspicious);
+                s => [s.Order.ToString(), s.Farm, s.Place, s.Work, s.Arrival.ToString("HH\\:mm"), s.Km.ToString("0.0", Formatting.Turkish), s.Biosecurity.Text()]);
         }
 
         var suspicious = tours.SelectMany(t => t.Tour.Stops).Where(s => s.Biosecurity == BiosecurityClass.Suspicious).ToList();

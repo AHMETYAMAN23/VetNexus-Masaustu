@@ -83,7 +83,7 @@ public sealed class SignaturePad : Control
     private void DrawStrokes(Graphics graphics)
     {
         graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var pen = new Pen(Color.FromArgb(25, 35, 90), 2.2f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
+        using var pen = new Pen(Theme.Ink, 2.2f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
         foreach (var stroke in _strokes.Where(s => s.Count > 1)) graphics.DrawLines(pen, stroke.ToArray());
     }
 

@@ -169,7 +169,7 @@ internal sealed class FieldPlanService(ServiceContext context, IReproductionServ
                     {
                         FieldPlanId = plan.Id, FarmId = stop.FarmId, Type = task.Type, SourceType = task.Source, SourceId = task.SourceId, AnimalId = task.AnimalId,
                         Priority = task.DaysLate > 0 ? 1 : task.DueOn == Today ? 2 : 3, Order = stop.Order, TourNo = stop.TourNo, EstimatedMinutes = task.Minutes,
-                        Biosecurity = stop.Biosecurity, Description = task.Animal is null ? task.Label : $"{task.Label} — {task.Animal}"
+                        Biosecurity = stop.Biosecurity, Description = FieldTaskText.Describe(task.Label, task.Animal)
                     });
             return plan.Id;
         });

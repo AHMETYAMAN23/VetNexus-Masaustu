@@ -49,7 +49,8 @@ public abstract class EditDialog : XtraForm
         _buttons.Controls.Add(save);
         _buttons.Controls.Add(cancel);
         AcceptButton = save;
-        CancelButton = cancel;
+        // Gizli düğme Esc ile basılamaz; yalnız bilgi gösteren pencereyi Esc de onay düğmesiyle kapatır.
+        CancelButton = canCancel ? cancel : save;
         Controls.Add(_fields);
         Controls.Add(_buttons);
     }
