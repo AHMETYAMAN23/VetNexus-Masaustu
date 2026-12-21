@@ -1,9 +1,16 @@
 namespace VetNexus.Business.Preventive;
 
+/// <param name="Coverage">Şu an gecikmesi olmayan işlemlerin oranı (0–1).</param>
+/// <param name="DelayRate">Son iki yılda geciken vadelerin vadesi gelenlere oranı (0–1).</param>
+internal sealed record PreventiveCompliance(double Coverage, double DelayRate);
+
 /// <summary>Hayvanların koruyucu işlem takvimini hesaplar. Tanımları ve son uygulamaları bir kez okur.</summary>
 internal sealed class PreventiveCalendar
 {
     private sealed record Last(Guid Id, Guid AnimalId, Guid ProcedureId, DateTime Date, bool IsSkipped);
+
+    /// <summary>Vadeden sonra bu kadar gün içinde yapılan uygulama gecikmiş sayılmaz.</summary>
+    private const int ToleranceDays = 14, ComplianceDays = 730;
 
     private readonly DateOnly _today;
     private readonly ILookup<AnimalKind, (PreventiveProcedure Procedure, ScheduleRule Rule)> _procedures;
@@ -42,6 +49,55 @@ internal sealed class PreventiveCalendar
                 procedure.Name, procedure.Type, lastDate, next, next is { } date ? date.DayNumber - _today.DayNumber : 0, procedure.DefaultProduct?.Name,
                 IsRisky(procedure.DefaultProduct, animal), skipped ? last!.Id : null);
         }
+    }
+
+    /// <summary>Hayvana uygun, uygulanmayacak diye işaretlenmemiş işlemler ve yapılan uygulamalarının günleri (eskiden yeniye).</summary>
+    private IEnumerable<(PreventiveProcedure Procedure, ScheduleRule Rule, List<DateOnly> Dates)> Active(RegisteredAnimal animal) =>
+        from p in _procedures[animal.Kind]
+        where p.Rule is not ManualRule && animal.Matches(p.Procedure, _today)
+        let history = _applications[(animal.Id, p.Procedure.Id)].ToList()
+        where history is not [{ IsSkipped: true }, ..]
+        select (p.Procedure, p.Rule, history.Where(a => !a.IsSkipped).Select(a => DateOnly.FromDateTime(a.Date)).Reverse().ToList());
+
+    /// <summary>Sıradaki vade. Hiç uygulanmamış işlem, hayvan kayda girdiği ya da yaşı geldiği günden beri bekliyor sayılır.</summary>
+    private DateOnly? Due(RegisteredAnimal animal, PreventiveProcedure procedure, ScheduleRule rule, List<DateOnly> dates)
+    {
+        var next = rule.NextDate(new ScheduleContext(animal, dates.Count == 0 ? null : dates[^1], _today, [.. _events[animal.Id]]));
+        if (dates.Count > 0 || next is null || next > _today) return next;
+        var minAge = animal is Animal a && procedure.MinAgeDays is { } days ? a.BirthDate.AddDays(days) : DateOnly.MinValue;
+        return new[] { animal.RegisteredOn, minAge, rule.PeriodStart(_today) }.Max();
+    }
+
+    public IEnumerable<(PreventiveProcedure Procedure, DateOnly Due, bool NeverApplied)> DueFor(RegisteredAnimal animal) =>
+        Active(animal).Select(p => (p.Procedure, Due: Due(animal, p.Procedure, p.Rule, p.Dates), NeverApplied: p.Dates.Count == 0))
+            .Where(p => p.Due is not null).Select(p => (p.Procedure, p.Due!.Value, p.NeverApplied));
+
+    /// <summary>Uygun işlemi olmayan hayvanda null.</summary>
+    public PreventiveCompliance? ComplianceOf(RegisteredAnimal animal)
+    {
+        var (procedures, openLate, due, late, since) = (0, 0, 0, 0, _today.AddDays(-ComplianceDays));
+        foreach (var (procedure, rule, dates) in Active(animal))
+        {
+            procedures++;
+            for (var i = 1; i < dates.Count; i++)
+            {
+                if (rule.NextDate(new ScheduleContext(animal, dates[i - 1], dates[i], [.. _events[animal.Id]])) is not { } expected || expected > dates[i] || expected < since) continue;
+                due++;
+                if (dates[i].DayNumber - expected.DayNumber > ToleranceDays) late++;
+            }
+
+            if (Due(animal, procedure, rule, dates) is not { } open || _today.DayNumber - open.DayNumber <= ToleranceDays) continue;
+            openLate++;
+            // Düzenli işlemde kaçırılan her dönem ayrı sayılır.
+            var interval = rule is PeriodicRule ? Math.Max(1, procedure.IntervalDays ?? 365) : ComplianceDays * 2;
+            var missed = 0;
+            for (var day = open; day <= _today.AddDays(-ToleranceDays); day = day.AddDays(interval))
+                if (day >= since) missed++;
+            due += missed;
+            late += missed;
+        }
+
+        return procedures == 0 ? null : new PreventiveCompliance(1 - (double)openLate / procedures, due == 0 ? 0 : (double)late / due);
     }
 
     public IReadOnlyList<CampaignRow> Campaigns(IReadOnlyCollection<RegisteredAnimal> animals)

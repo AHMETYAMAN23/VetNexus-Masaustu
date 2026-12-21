@@ -1,5 +1,6 @@
 using VetNexus.UI.Modules.Animals;
 using VetNexus.UI.Modules.Clinic;
+using VetNexus.UI.Modules.Field;
 using VetNexus.UI.Modules.Finance;
 using VetNexus.UI.Modules.Laboratory;
 using VetNexus.UI.Modules.People;
@@ -37,6 +38,9 @@ public static class Navigation
             new MenuEntry("Antibiyogram ve direnç", typeof(AntibiogramPage)),
             new MenuEntry("Laboratuvar", typeof(LaboratoryPage)),
             new MenuEntry("Egzotik takip", typeof(ExoticPage))),
+        new("Saha",
+            new MenuEntry("Saha planı", typeof(FieldPlanPage)),
+            new MenuEntry("Bölgesel risk", typeof(RegionalRiskPage))),
         new("Finans",
             new MenuEntry("Cari hesap", typeof(AccountsPage)),
             new MenuEntry("Hesap hareketleri", typeof(AccountEntriesPage)),

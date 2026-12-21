@@ -15,6 +15,9 @@ internal abstract class ScheduleRule
     /// <summary>Sıradaki tarih; bugünden önceyse gecikmiştir. İşlem beklenmiyorsa null.</summary>
     public abstract DateOnly? NextDate(ScheduleContext context);
 
+    /// <summary>İşlemin açık döneminin başı; gecikme bundan önceye sayılmaz.</summary>
+    public virtual DateOnly PeriodStart(DateOnly today) => DateOnly.MinValue;
+
     public static ScheduleRule For(PreventiveProcedure p) => p.Rule switch
     {
         RuleType.Periodic => new PeriodicRule(p.IntervalDays ?? 365),
@@ -63,6 +66,8 @@ internal sealed class SeasonalRule(int startMonth, int endMonth) : ScheduleRule
         if (c.Today.Month >= startMonth && c.Today.Month <= endMonth) return c.Last?.Year == c.Today.Year ? null : c.Today;
         return new DateOnly(c.Today.Month > endMonth ? c.Today.Year + 1 : c.Today.Year, startMonth, 1);
     }
+
+    public override DateOnly PeriodStart(DateOnly today) => new(today.Year, startMonth, 1);
 }
 
 /// <summary>
@@ -84,6 +89,8 @@ internal sealed class CampaignRule(int startMonth, int endMonth) : ScheduleRule
 
         return start > c.Today ? start : c.Today;
     }
+
+    public override DateOnly PeriodStart(DateOnly today) => OpenOrNext(today).Start;
 
     /// <summary>Uygulama, <paramref name="periodStart"/> günü başlayan dönemi karşılıyor mu?</summary>
     public bool Covers(DateOnly? last, DateOnly periodStart) => last is { } date && OnOrAfter(date.AddDays(MinIntervalDays)) > periodStart;
