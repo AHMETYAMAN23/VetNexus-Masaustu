@@ -17,7 +17,10 @@ public sealed record AnimalRow(
     ExitReason? ExitReason, DateOnly? ExitedOn, bool IsActive, string Withdrawal)
 {
     public string Age => AgeDays.ToAgeText();
-    public string Reproduction => string.Join(" · ", new[] { ReproductiveStatus?.Text(), MilkStatus?.Text() }.OfType<string>());
+    public string Reproduction => string.Join(" · ", new[]
+    {
+        ReproductiveStatus?.Text(), MilkStatus?.Text(), IsNeutered == true ? "Kısır" : null, HeadCount != 1 ? $"{HeadCount:N0} adet" : null
+    }.OfType<string>());
     public string Warning => string.Join(" · ", new[] { Withdrawal, NeedsPetvet ? "PETVET kaydı yok" : "" }.Where(w => w.Length > 0));
     public string Status => IsActive ? "Aktif" : $"{ExitReason?.Text() ?? "Pasif"} {ExitedOn:dd.MM.yyyy}".Trim();
 }

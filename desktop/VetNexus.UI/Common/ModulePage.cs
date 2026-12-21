@@ -54,6 +54,7 @@ public abstract class ModulePage : XtraUserControl
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
+        Toolbar.Visible = Toolbar.Controls.Count > 0;
         if (!DesignMode) Reload();
     }
 
@@ -91,22 +92,24 @@ public abstract class ModulePage : XtraUserControl
     /// <summary>Değişince listeyi yenileyen süzgeç kontrolü.</summary>
     protected T Filter<T>(T control, int width = 170, string? label = null, FlowLayoutPanel? bar = null, Action? onChange = null) where T : BaseEdit
     {
-        var target = bar ?? Toolbar;
-        if (label is not null)
-        {
-            var caption = Theme.Label(label, Theme.SmallFont, Theme.MutedText);
-            caption.Margin = new Padding(0, 11, 4, 0);
-            target.Controls.Add(caption);
-        }
-
-        control.Margin = new Padding(0, 4, 8, 0);
+        control.Margin = new Padding(0, control is CheckEdit ? 8 : 4, 8, 0);
         if (control is CheckEdit check) check.Properties.AutoWidth = true;
         else control.Width = width;
         control.EditValueChanged += (_, _) =>
         {
             if (IsHandleCreated) (onChange ?? Reload)();
         };
-        target.Controls.Add(control);
+        Control item = control;
+        if (label is not null)
+        {
+            // Etiket ile kutusu birlikte alt satıra geçsin diye ayrı bir kapta durur.
+            var caption = Theme.Label(label, Theme.SmallFont, Theme.MutedText);
+            caption.Margin = new Padding(0, 11, 4, 0);
+            item = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Margin = Padding.Empty };
+            item.Controls.AddRange([caption, control]);
+        }
+
+        (bar ?? Toolbar).Controls.Add(item);
         return control;
     }
 

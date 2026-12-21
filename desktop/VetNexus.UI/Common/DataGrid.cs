@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using DevExpress.Utils;
+using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
@@ -10,7 +11,9 @@ namespace VetNexus.UI.Common;
 /// <summary>Salt okunur, tam satır seçimli liste (DevExpress <see cref="GridControl"/>).</summary>
 public class DataGrid : GridControl
 {
+    private const int HeaderPadding = 34;
     private readonly GridView _view;
+    private readonly RepositoryItemTextEdit _textCell = new() { AllowHtmlDraw = DefaultBoolean.False };
 
     public DataGrid()
     {
@@ -30,7 +33,10 @@ public class DataGrid : GridControl
         _view.OptionsView.ShowVerticalLines = DefaultBoolean.False;
         _view.OptionsMenu.EnableFooterMenu = false;
         _view.RowHeight = 30;
-        _view.ColumnPanelRowHeight = 34;
+        _view.OptionsView.ColumnHeaderAutoHeight = DefaultBoolean.True;
+        _view.Appearance.HeaderPanel.TextOptions.WordWrap = WordWrap.Wrap;
+        _view.Appearance.HeaderPanel.Options.UseTextOptions = true;
+        RepositoryItems.Add(_textCell);
         _view.Appearance.HeaderPanel.Font = Theme.BoldFont;
         _view.Appearance.HeaderPanel.Options.UseFont = true;
 
@@ -41,11 +47,15 @@ public class DataGrid : GridControl
             bool flag => flag ? "Evet" : "Hayır",
             _ => e.DisplayText
         };
+        // Enum değeri sayı sayılıp sağa yaslanmasın.
+        _view.RowCellDefaultAlignment += (_, e) => e.HorzAlignment = e.Column.AppearanceHeader.TextOptions.HAlignment;
+        _view.OptionsView.HeaderFilterButtonShowMode = DevExpress.XtraEditors.Controls.FilterButtonShowMode.SmartTag;
         _view.RowStyle += (_, e) =>
         {
             if (e.RowHandle < 0 || _view.GetRow(e.RowHandle) is not { } row || RowColor?.Invoke(row) is not { } color) return;
             e.Appearance.BackColor = color;
             e.Appearance.ForeColor = Theme.Text;
+            e.HighPriority = true;
         };
         _view.DoubleClick += (_, e) =>
         {
@@ -66,6 +76,9 @@ public class DataGrid : GridControl
     /// <summary>Seçili satır değişti.</summary>
     public event EventHandler? SelectionChanged;
 
+    /// <summary>Onay kutulu listede seçim değişti.</summary>
+    public event EventHandler? CheckedChanged;
+
     /// <summary>Satırın zemin rengi; null dönerse varsayılan.</summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Func<object, Color?>? RowColor { get; set; }
@@ -79,21 +92,31 @@ public class DataGrid : GridControl
     /// <param name="right">Sağa yaslı mı.</param>
     public DataGrid Column(string header, string property, int weight = 100, string? format = null, bool right = false)
     {
-        var column = new GridColumn { Caption = header, FieldName = property, Width = weight, Visible = true, VisibleIndex = _view.Columns.Count };
+        var column = new GridColumn { Caption = header, FieldName = property, Width = weight, Visible = true, VisibleIndex = _view.Columns.Count, ColumnEdit = _textCell };
         if (format is not null)
         {
             column.DisplayFormat.FormatType = format[0] == 'd' ? FormatType.DateTime : FormatType.Numeric;
             column.DisplayFormat.FormatString = format;
         }
 
-        if (right || format is "N2" or "N0")
-            column.AppearanceCell.TextOptions.HAlignment = column.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
+        column.AppearanceHeader.TextOptions.HAlignment = right || format is "N2" or "N0" ? HorzAlignment.Far : HorzAlignment.Near;
+        // Başlığın en uzun sözcüğü her zaman okunur; başlık gerekirse alt satıra iner.
+        column.MinWidth = header.Split(' ').Max(word => TextRenderer.MeasureText(word, Theme.BoldFont).Width) + HeaderPadding;
         _view.Columns.Add(column);
         return this;
     }
 
-    public DataGrid Date(string header, string property, int weight = 70) => Column(header, property, weight, "dd.MM.yyyy");
-    public DataGrid Time(string header, string property, int weight = 95) => Column(header, property, weight, "dd.MM.yyyy HH:mm");
+    public DataGrid Date(string header, string property, int weight = 70) => Column(header, property, weight, "dd.MM.yyyy").AtLeast(property, 92);
+    public DataGrid Time(string header, string property, int weight = 95) => Column(header, property, weight, "dd.MM.yyyy HH:mm").AtLeast(property, 132);
+
+    /// <summary>Sütun, pencere daralsa da bu genişliğin altına inmez; tarih ve küpe numarası yarım görünmesin diye.</summary>
+    public DataGrid AtLeast(string property, int width)
+    {
+        var column = _view.Columns[property];
+        column.MinWidth = Math.Max(column.MinWidth, width);
+        return this;
+    }
+
     public DataGrid Money(string header, string property, int weight = 75) => Column(header, property, weight, "N2");
 
     /// <summary>"#RRGGBB" metnini yazmak yerine hücreyi o renge boyayan sütun.</summary>
@@ -112,6 +135,28 @@ public class DataGrid : GridControl
             e.Handled = true;
         };
         return this;
+    }
+
+    /// <summary>Başına onay kutusu sütunu ekler; böylece birden çok satır seçilebilir.</summary>
+    public DataGrid EnableChecks()
+    {
+        _view.OptionsSelection.MultiSelect = true;
+        _view.OptionsSelection.MultiSelectMode = GridMultiSelectMode.CheckBoxRowSelect;
+        _view.OptionsSelection.ShowCheckBoxSelectorInColumnHeader = DefaultBoolean.True;
+        _view.OptionsSelection.CheckBoxSelectorColumnWidth = 44;
+        _view.SelectionChanged += (_, _) => CheckedChanged?.Invoke(this, EventArgs.Empty);
+        return this;
+    }
+
+    public List<T> Checked<T>() where T : class => _view.GetSelectedRows().Select(_view.GetRow).OfType<T>().ToList();
+
+    public void SetChecked<T>(Func<T, bool> isChecked) where T : class
+    {
+        _view.BeginSelection();
+        _view.ClearSelection();
+        for (var handle = 0; handle < _view.DataRowCount; handle++)
+            if (_view.GetRow(handle) is T row && isChecked(row)) _view.SelectRow(handle);
+        _view.EndSelection();
     }
 
     /// <summary>Alt toplam satırında sütunun toplamını gösterir.</summary>

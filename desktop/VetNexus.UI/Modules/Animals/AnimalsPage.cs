@@ -61,15 +61,13 @@ public sealed class AnimalsPage : ModulePage
         _farm = Filter(Choices.OfLookup(_farms.Lookup(), "Tümü"), 200, "İşletme", filters);
         _includeInactive = Filter(new CheckEdit { Text = "Kayıttan çıkanları göster" }, bar: filters);
 
-        _grid.Column("Kimlik", nameof(AnimalRow.Identity), 110)
+        _grid.Column("Kimlik", nameof(AnimalRow.Identity), 110).AtLeast(nameof(AnimalRow.Identity), 95)
             .Column("Tür", nameof(AnimalRow.Kind), 55)
             .Column("Irk / tür", nameof(AnimalRow.Breed), 90)
             .Column("Cinsiyet", nameof(AnimalRow.Sex), 55)
             .Column("Yaş", nameof(AnimalRow.Age), 75)
             .Column("İşletme / sahip", nameof(AnimalRow.Owner), 120)
-            .Column("Adet", nameof(AnimalRow.HeadCount), 45, "N0")
-            .Column("Üreme / süt", nameof(AnimalRow.Reproduction), 100)
-            .Column("Kısır", nameof(AnimalRow.IsNeutered), 45)
+            .Column("Üreme / adet", nameof(AnimalRow.Reproduction), 110)
             .Column("Uyarı", nameof(AnimalRow.Warning), 130)
             .Column("Durum", nameof(AnimalRow.Status), 80);
         _grid.RowColor = row => row switch
@@ -90,7 +88,7 @@ public sealed class AnimalsPage : ModulePage
         Tab(tabs, "Geçmiş", _history);
         Tab(tabs, "Koruyucu takvim", _schedule);
         PreventivePage.ScheduleColumns(_schedule, withAnimal: false);
-        Body.Controls.Add(Split(_grid, tabs, 420));
+        Body.Controls.Add(Split(_grid, tabs, 350));
         Body.Controls.Add(filters);
     }
 

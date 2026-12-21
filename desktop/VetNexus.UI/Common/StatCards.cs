@@ -26,6 +26,14 @@ public sealed class StatCards : FlowLayoutPanel
         }
     }
 
+    /// <summary>Kartlar tek satıra sığacak kadar daralır; geniş pencerede de fazla büyümez.</summary>
+    protected override void OnLayout(LayoutEventArgs e)
+    {
+        var width = Math.Clamp((ClientSize.Width - 2) / Math.Max(1, Controls.Count) - 10, 150, 250);
+        foreach (Control card in Controls) card.Width = width;
+        base.OnLayout(e);
+    }
+
     private static void Place(Panel card, LabelControl label, int top, int height)
     {
         label.AutoSizeMode = LabelAutoSizeMode.None;

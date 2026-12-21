@@ -77,7 +77,7 @@ public abstract class EditDialog : XtraForm
     }
 
     protected CheckEdit CheckField(string key, string text, bool value = false) =>
-        Add(key, "", new CheckEdit { Text = text, Checked = value, Height = 28 });
+        Add(key, "", new CheckEdit { Text = text, Checked = value, Height = 28 }, wide: TextRenderer.MeasureText(text, Theme.Font).Width + 30 > FieldWidth);
 
     /// <summary>Etiketi üstte olan bir alan ekler.</summary>
     protected T Add<T>(string key, string label, T control, bool required = false, bool wide = false) where T : Control
@@ -116,16 +116,26 @@ public abstract class EditDialog : XtraForm
     protected LabelControl Note(string text, Color? back = null)
     {
         var label = Theme.Label(text, Theme.SmallFont);
-        label.AutoSizeMode = LabelAutoSizeMode.Vertical;
+        label.AutoSizeMode = LabelAutoSizeMode.None;
         label.Width = FullWidth;
         label.Padding = new Padding(8, 6, 8, 6);
+        label.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        label.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+        label.Appearance.Options.UseTextOptions = true;
         label.Margin = new Padding(0, 2, 0, 8);
         label.Appearance.BackColor = back ?? Theme.WarningBack;
         label.Appearance.Options.UseBackColor = true;
-        label.Visible = text.Length > 0;
-        label.TextChanged += (_, _) => label.Visible = label.Text.Length > 0;
+        label.TextChanged += (_, _) => FitNote(label);
+        FitNote(label);
         _fields.Controls.Add(label);
         return label;
+    }
+
+    private static void FitNote(LabelControl label)
+    {
+        var size = TextRenderer.MeasureText(label.Text, Theme.SmallFont, new Size(label.Width - 24, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+        label.Height = size.Height + 16;
+        label.Visible = label.Text.Length > 0;
     }
 
     /// <summary>Liste gibi tam genişlikte bir kontrolü verilen yükseklikle ekler.</summary>

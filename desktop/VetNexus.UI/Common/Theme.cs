@@ -59,6 +59,8 @@ public static class Theme
             button.Appearance.BackColor = kind == ButtonKind.Danger ? Error : Primary;
             button.Appearance.ForeColor = Color.White;
             button.Appearance.Options.UseBackColor = button.Appearance.Options.UseForeColor = true;
+            // Kapalı düğme renkli kalırsa yazısı okunmaz ve basılabilir sanılır.
+            button.EnabledChanged += (_, _) => button.Appearance.Options.UseBackColor = button.Appearance.Options.UseForeColor = button.Enabled;
         }
 
         if (onClick is not null) button.Click += onClick;
