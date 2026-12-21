@@ -6,10 +6,10 @@
     "semantic_hash": "2305ce5657c172037c48b4dad0518ffe"
   },
   "desktop/VetNexus.Business/Common/Formatting.cs": {
-    "mtime": 1797840174.6758237,
-    "seen": 1797840486.5707138,
-    "ast_hash": "4b84f24df662383fd6d7e9baa327e2d7",
-    "semantic_hash": "4b84f24df662383fd6d7e9baa327e2d7"
+    "mtime": 1797842376.1218574,
+    "seen": 1797842448.2425303,
+    "ast_hash": "3637ad5584d0a06d1bb8fff40e100d9b",
+    "semantic_hash": "3637ad5584d0a06d1bb8fff40e100d9b"
   },
   "desktop/VetNexus.Business/Common/LookupItem.cs": {
     "mtime": 1797840174.7146437,
@@ -462,10 +462,10 @@
     "semantic_hash": "79b739720fe6dd8fb8231e6118bb871b"
   },
   "desktop/VetNexus.UI/Common/DataGrid.cs": {
-    "mtime": 1797840649.2842984,
-    "seen": 1797840739.5598366,
-    "ast_hash": "5879a20cd10de626270393fe059e961c",
-    "semantic_hash": "5879a20cd10de626270393fe059e961c"
+    "mtime": 1797842376.123867,
+    "seen": 1797842448.2425303,
+    "ast_hash": "b5128360d2ef4dd61106945da0637e5e",
+    "semantic_hash": "b5128360d2ef4dd61106945da0637e5e"
   },
   "desktop/VetNexus.UI/Common/Dialogs.cs": {
     "mtime": 1797840649.2817442,
@@ -498,10 +498,10 @@
     "semantic_hash": "7a66d3ccfbfed5c37dd3f920deb21b35"
   },
   "desktop/VetNexus.UI/Common/Navigation.cs": {
-    "mtime": 1797840649.2887745,
-    "seen": 1797840739.5598366,
-    "ast_hash": "8de592da0b55326062c1789ae8d652db",
-    "semantic_hash": "8de592da0b55326062c1789ae8d652db"
+    "mtime": 1797842376.0328946,
+    "seen": 1797842448.2425303,
+    "ast_hash": "29cdcd48c6c0930a1a0bb9642b5c1430",
+    "semantic_hash": "29cdcd48c6c0930a1a0bb9642b5c1430"
   },
   "desktop/VetNexus.UI/Common/Theme.cs": {
     "mtime": 1797840649.2790053,
@@ -558,10 +558,10 @@
     "semantic_hash": "c895d542ed91d5cc591c0e38845e658a"
   },
   "docs/ILERLEME.md": {
-    "mtime": 1797840736.2267578,
-    "seen": 1797840739.5598366,
-    "ast_hash": "45f73f5c12d840c845c23f2e61fa4ae0",
-    "semantic_hash": "45f73f5c12d840c845c23f2e61fa4ae0"
+    "mtime": 1797842444.4548306,
+    "seen": 1797842448.2425303,
+    "ast_hash": "6d712513b79db0e0f5027b46b38b3aa4",
+    "semantic_hash": "6d712513b79db0e0f5027b46b38b3aa4"
   },
   "docs/MIMARI.md": {
     "mtime": 1797840736.2267578,
@@ -574,5 +574,53 @@
     "seen": 1797840739.5598366,
     "ast_hash": "30bbe25fd1c7e15510425232e10d21ae",
     "semantic_hash": "30bbe25fd1c7e15510425232e10d21ae"
+  },
+  "desktop/VetNexus.Business/People/VeterinarianModels.cs": {
+    "mtime": 1797842376.022381,
+    "seen": 1797842448.2425303,
+    "ast_hash": "e5a6185ecfa9fc952049df7b817d2aa1",
+    "semantic_hash": "e5a6185ecfa9fc952049df7b817d2aa1"
+  },
+  "desktop/VetNexus.Business/People/VeterinarianService.cs": {
+    "mtime": 1797842376.022381,
+    "seen": 1797842448.2425303,
+    "ast_hash": "d1a6151e2c6a8a20c1a3fd5550e3e91b",
+    "semantic_hash": "d1a6151e2c6a8a20c1a3fd5550e3e91b"
+  },
+  "desktop/VetNexus.Tests/VeterinarianServiceTests.cs": {
+    "mtime": 1797842376.0328946,
+    "seen": 1797842448.2425303,
+    "ast_hash": "2421710a405a3e6f90025f22b39299b1",
+    "semantic_hash": "2421710a405a3e6f90025f22b39299b1"
+  },
+  "desktop/VetNexus.UI/Modules/People/VeterinarianDialog.cs": {
+    "mtime": 1797842376.026862,
+    "seen": 1797842448.2425303,
+    "ast_hash": "c55a4f48202b48e10c40b1ab6035194e",
+    "semantic_hash": "c55a4f48202b48e10c40b1ab6035194e"
+  },
+  "desktop/VetNexus.UI/Modules/People/VeterinarianLeavesDialog.cs": {
+    "mtime": 1797842376.0308857,
+    "seen": 1797842448.2425303,
+    "ast_hash": "3ca7f7f4edfdb3ed3fbff9f6648f97f0",
+    "semantic_hash": "3ca7f7f4edfdb3ed3fbff9f6648f97f0"
+  },
+  "desktop/VetNexus.UI/Modules/People/VeterinariansPage.cs": {
+    "mtime": 1797842376.026862,
+    "seen": 1797842448.2425303,
+    "ast_hash": "91de20c9353cd4726f014c4195da8e99",
+    "semantic_hash": "91de20c9353cd4726f014c4195da8e99"
+  },
+  "desktop/VetNexus.UI/Modules/People/WorkScheduleDialog.cs": {
+    "mtime": 1797842376.0288758,
+    "seen": 1797842448.2425303,
+    "ast_hash": "a997f00fcfae131a269ca4fda89fdfe5",
+    "semantic_hash": "a997f00fcfae131a269ca4fda89fdfe5"
+  },
+  "desktop/README.md": {
+    "mtime": 1797842444.2539673,
+    "seen": 1797842448.2425303,
+    "ast_hash": "204ab2b7399eeb9e91a7406605ced77b",
+    "semantic_hash": "204ab2b7399eeb9e91a7406605ced77b"
   }
 }

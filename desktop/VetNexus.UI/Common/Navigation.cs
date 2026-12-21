@@ -1,3 +1,5 @@
+using VetNexus.UI.Modules.People;
+
 namespace VetNexus.UI.Common;
 
 /// <param name="Title">Menüde görünen ad.</param>
@@ -12,5 +14,6 @@ public static class Navigation
 {
     public static readonly IReadOnlyList<MenuGroup> Groups =
     [
+        new("Yönetim", new MenuEntry("Veterinerler", typeof(VeterinariansPage)))
     ];
 }

@@ -36,6 +36,7 @@ public class DataGrid : GridControl
 
         _view.CustomColumnDisplayText += (_, e) => e.DisplayText = e.Value switch
         {
+            string { Length: 7 } code when code[0] == '#' => "",
             Enum value => value.Text(),
             bool flag => flag ? "Evet" : "Hayır",
             _ => e.DisplayText
@@ -94,6 +95,24 @@ public class DataGrid : GridControl
     public DataGrid Date(string header, string property, int weight = 70) => Column(header, property, weight, "dd.MM.yyyy");
     public DataGrid Time(string header, string property, int weight = 95) => Column(header, property, weight, "dd.MM.yyyy HH:mm");
     public DataGrid Money(string header, string property, int weight = 75) => Column(header, property, weight, "N2");
+
+    /// <summary>"#RRGGBB" metnini yazmak yerine hücreyi o renge boyayan sütun.</summary>
+    public DataGrid Swatch(string header, string property, int weight = 30)
+    {
+        Column(header, property, weight);
+        var column = _view.Columns[property];
+        column.OptionsColumn.AllowSort = DefaultBoolean.False;
+        _view.CustomDrawCell += (_, e) =>
+        {
+            if (e.Column != column || e.CellValue is not string { Length: 7 } code) return;
+            e.DefaultDraw();
+            var size = Math.Min(e.Bounds.Width, e.Bounds.Height) - 12;
+            using var brush = new SolidBrush(ColorTranslator.FromHtml(code));
+            e.Cache.FillRectangle(brush, new Rectangle(e.Bounds.X + (e.Bounds.Width - size) / 2, e.Bounds.Y + 6, size, size));
+            e.Handled = true;
+        };
+        return this;
+    }
 
     /// <summary>Alt toplam satırında sütunun toplamını gösterir.</summary>
     public DataGrid Total(string property, string format = "{0:N2}")

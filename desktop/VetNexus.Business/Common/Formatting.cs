@@ -21,4 +21,10 @@ public static class Formatting
         if (months < 24) return $"{months} ay";
         return months % 12 == 0 ? $"{months / 12} yıl" : $"{months / 12} yıl {months % 12} ay";
     }
+
+    public static string ToText(this DayOfWeek day) => Turkish.TextInfo.ToTitleCase(Turkish.DateTimeFormat.GetDayName(day));
+
+    /// <summary>Türkçe büyük/küçük harf kurallarıyla arama; boş arama her metinle eşleşir.</summary>
+    public static bool Matches(this string? text, string? search) =>
+        string.IsNullOrWhiteSpace(search) || Turkish.CompareInfo.IndexOf(text ?? "", search.Trim(), CompareOptions.IgnoreCase) >= 0;
 }
