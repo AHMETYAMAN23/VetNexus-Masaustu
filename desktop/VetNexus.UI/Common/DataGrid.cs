@@ -125,10 +125,11 @@ public class DataGrid : GridControl
     /// <param name="weight">Genişlik payı.</param>
     /// <param name="max">En büyük değer.</param>
     /// <param name="decimals">Ondalık basamak.</param>
-    public DataGrid Editable(string header, string property, int weight, decimal max, int decimals = 0)
+    /// <param name="min">En küçük değer.</param>
+    public DataGrid Editable(string header, string property, int weight, decimal max, int decimals = 0, decimal min = 0)
     {
         Column(header, property, weight, right: true);
-        var editor = new RepositoryItemSpinEdit { MinValue = 0, MaxValue = max, AllowNullInput = DefaultBoolean.True, IsFloatValue = decimals > 0 };
+        var editor = new RepositoryItemSpinEdit { MinValue = min, MaxValue = max, AllowNullInput = DefaultBoolean.True, IsFloatValue = decimals > 0 };
         editor.MaskSettings.MaskExpression = "F" + decimals;
         editor.UseMaskAsDisplayFormat = true;
         RepositoryItems.Add(editor);

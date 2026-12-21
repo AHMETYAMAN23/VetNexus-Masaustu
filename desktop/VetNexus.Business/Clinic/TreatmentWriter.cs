@@ -1,4 +1,5 @@
 using VetNexus.Business.Finance;
+using VetNexus.Business.Laboratory;
 using VetNexus.Business.Preventive;
 using VetNexus.Business.Stock;
 
@@ -59,6 +60,7 @@ internal sealed class TreatmentWriter(IUnitOfWork uow, DateTime now, Guid? userI
 
         var warnings = new List<string>();
         if (item.IsAntibiotic) warnings.Add($"Antibiyotik ({item.AntibioticClass}): tam süre ve doza uyulmalıdır.");
+        warnings.AddRange(AntibiogramData.Warnings(uow, animal, item, form.Diagnosis, _today));
         if (animal is PoultryFlock { Purpose: PoultryPurpose.Egg } && withdrawal.Egg is { } egg) warnings.Add($"Yumurtacı parti: yumurtalar {egg.ToText()} tarihine kadar satılamaz.");
         if (uow.Query<Treatment>().AsNoTracking().Where(t => t.AnimalId == animal.Id).ToList().Merged().IsActive(_today))
             warnings.Add("Hayvan zaten arınmada; her ürün için en geç bitiş tarihi geçerli olur.");

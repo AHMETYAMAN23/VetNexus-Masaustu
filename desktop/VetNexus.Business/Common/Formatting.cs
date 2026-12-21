@@ -24,6 +24,13 @@ public static class Formatting
 
     public static string ToText(this DayOfWeek day) => Turkish.TextInfo.ToTitleCase(Turkish.DateTimeFormat.GetDayName(day));
 
+    /// <summary>Türkçe harfleri sadeleştirilmiş küçük harfli metin; "Pnömoni" ile "PNOMONI" aynı sayılsın diye.</summary>
+    public static string ToSearchKey(this string? text)
+    {
+        var decomposed = (text ?? "").Trim().ToLower(Turkish).Replace('ı', 'i').Normalize(System.Text.NormalizationForm.FormD);
+        return new string(decomposed.Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray());
+    }
+
     /// <summary>Türkçe büyük/küçük harf kurallarıyla arama; boş arama her metinle eşleşir.</summary>
     public static bool Matches(this string? text, string? search) =>
         string.IsNullOrWhiteSpace(search) || Turkish.CompareInfo.IndexOf(text ?? "", search.Trim(), CompareOptions.IgnoreCase) >= 0;

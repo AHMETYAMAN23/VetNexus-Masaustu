@@ -31,9 +31,24 @@ public sealed class TrendChart : ChartControl
         EmptyChartText.Text = "Gösterilecek ölçüm yok.";
     }
 
-    public void SetPoints(string title, IEnumerable<(DateOnly Day, decimal Value)> points)
+    /// <param name="title">Grafik başlığı.</param>
+    /// <param name="points">Gün ve değer çiftleri.</param>
+    /// <param name="low">Referans alt sınırı; kesikli çizgiyle gösterilir.</param>
+    /// <param name="high">Referans üst sınırı.</param>
+    public void SetPoints(string title, IEnumerable<(DateOnly Day, decimal Value)> points, decimal? low = null, decimal? high = null)
     {
         _title.Text = title;
+        var axis = ((XYDiagram)Diagram).AxisY;
+        axis.ConstantLines.Clear();
+        foreach (var (limit, name) in new[] { (low, "Alt sınır"), (high, "Üst sınır") })
+        {
+            if (limit is null) continue;
+            var line = new ConstantLine(name, (double)limit) { Color = Theme.Accent };
+            line.LineStyle.DashStyle = DashStyle.Dash;
+            line.Title.TextColor = Theme.MutedText;
+            axis.ConstantLines.Add(line);
+        }
+
         _series.Points.BeginUpdate();
         _series.Points.Clear();
         foreach (var (day, value) in points) _series.Points.Add(new SeriesPoint(day.ToDateTime(TimeOnly.MinValue), (double)value));

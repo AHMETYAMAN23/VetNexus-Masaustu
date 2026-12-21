@@ -1,6 +1,7 @@
 using VetNexus.UI.Modules.Animals;
 using VetNexus.UI.Modules.Clinic;
 using VetNexus.UI.Modules.Finance;
+using VetNexus.UI.Modules.Laboratory;
 using VetNexus.UI.Modules.People;
 using VetNexus.UI.Modules.Preventive;
 using VetNexus.UI.Modules.Reproduction;
@@ -32,7 +33,9 @@ public static class Navigation
             new MenuEntry("Toplu işlem", typeof(BulkApplicationPage)),
             new MenuEntry("Operasyon ve yatış", typeof(InpatientsPage)),
             new MenuEntry("Üreme ve tohumlama", typeof(ReproductionPage)),
-            new MenuEntry("Süt verimi", typeof(MilkPage))),
+            new MenuEntry("Süt verimi", typeof(MilkPage)),
+            new MenuEntry("Antibiyogram ve direnç", typeof(AntibiogramPage)),
+            new MenuEntry("Laboratuvar", typeof(LaboratoryPage))),
         new("Finans",
             new MenuEntry("Cari hesap", typeof(AccountsPage)),
             new MenuEntry("Hesap hareketleri", typeof(AccountEntriesPage)),
