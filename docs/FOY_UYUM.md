@@ -8,8 +8,8 @@ Föy ile `VETNEXUS_PROMPT.md` çelişirse **föy geçerlidir**.
 | 2.1 Visual Studio, C#, Windows Forms | .NET 8 WinForms, `desktop/VetNexus.sln` | Var |
 | 2.2 DevExpress zorunlu | DevExpress WinForms 26.1: `XtraForm`, `AccordionControl`, `GridControl`, editörler, `DXErrorProvider` | Var |
 | 2.3 Access dışında veritabanı, EF Core önerilir | SQL Server LocalDB, EF Core 8 Code First | Var |
-| 2.4 GitHub reposu, süreç içinde commit, README | Adım ve modül başına commit | Uzak repo yok; push için kullanıcı onayı gerekir |
-| 2.4 Bağlantı dizesi, parola, API anahtarı repoda olmaz | `appsettings.json` `.gitignore`'da, `appsettings.example.json` repoda | Var (geçmişle ilgili not aşağıda) |
+| 2.4 GitHub reposu, süreç içinde commit, README | Adım ve modül başına commit | Var: https://github.com/AHMETYAMAN23/VetNexus-Masaustu (özel; hocaya erişim verilmeli ya da herkese açılmalı) |
+| 2.4 Bağlantı dizesi, parola, API anahtarı repoda olmaz | `appsettings.json` `.gitignore`'da, `appsettings.example.json` repoda | Var; geçmiş de temizlendi |
 | 2.5 Yapay zeka zorunlu | Dört özellik, MIMARI.md bölüm 12 | Var |
 | 3 OOP kavramları | Aşağıdaki tablo | Var |
 | 5 CRUD, ilişkili tablolar, doğrulama, anlamlı mesaj | 69 tablo, `Validator`, `Result` | Var |
@@ -36,5 +36,4 @@ Föy ile `VETNEXUS_PROMPT.md` çelişirse **föy geçerlidir**.
   Lisans deneme lisansıdır; 30 gün 30.10.2026'da dolmuş görünüyor, bu yüzden ekranda ve raporlarda filigran çıkabilir.
   Uyarı bastırılmadı. Tek derleme uyarısı budur; lisans kaydedilince kalkar.
 - **Visual Studio:** föy 2026 diyor, bilgisayarda 2022 (17.14) var. DevExpress 26.1 ikisini de destekler.
-- **Git geçmişi:** `86ebf69` commit'inde parolasız LocalDB bağlantı dizesi, ilk commit'teki ANALIZ.md'de web demosunun örnek
-  parolaları durur. Push edilmeden önce geçmişin temizlenip temizlenmeyeceği kullanıcıya sorulacak.
+- **Git geçmişi:** ilk gönderimden önce eski commit'lerdeki `appsettings.json` ve örnek parolalar kullanıcının onayıyla silindi.

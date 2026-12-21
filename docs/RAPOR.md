@@ -177,7 +177,7 @@ commit mesajlarında ortak yazar olarak görünür. Uygulamanın içindeki yapay
 
 ### Repo bağlantısı
 
-**[DOLDURULACAK: GitHub adresi]**
+https://github.com/AHMETYAMAN23/VetNexus-Masaustu
 
 ### Kaynaklar
 

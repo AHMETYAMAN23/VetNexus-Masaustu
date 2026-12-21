@@ -6,3 +6,4 @@ CLAUDE.md
 desktop/VetNexus.DataAccess/Migrations/
 appsettings*.json
 *.docx
+/README.md
