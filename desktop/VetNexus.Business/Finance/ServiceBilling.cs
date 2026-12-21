@@ -25,10 +25,14 @@ internal sealed class ServiceBilling(IUnitOfWork uow, DateTime now)
     public ServiceCharge? Quote(RegisteredAnimal animal, params ServiceType[] services)
     {
         var price = services.Select(s => FindPrice(s, animal.Kind.Group())).FirstOrDefault(p => p is not null) ?? 0;
-        return price > 0 && (animal.OwnerCustomer ?? animal.Farm?.Customer) is { } customer
-            ? new ServiceCharge(customer, Math.Round(price * animal.HeadCount, 2), _today.AddDays(customer.DefaultDueDays))
-            : null;
+        return ChargeFor(animal, price * animal.HeadCount);
     }
+
+    /// <summary>Hayvanın sahibine, tutarı belli borç; tutar sıfırsa ya da müşterisi yoksa boş.</summary>
+    public ServiceCharge? ChargeFor(RegisteredAnimal animal, decimal amount) =>
+        Math.Round(amount, 2) is > 0 and var rounded && (animal.OwnerCustomer ?? animal.Farm?.Customer) is { } customer
+            ? new ServiceCharge(customer, rounded, _today.AddDays(customer.DefaultDueDays))
+            : null;
 
     public void Bill(ServiceCharge charge, string description, string sourceType, Guid sourceId, Guid? veterinarianId) => uow.Add(new AccountEntry
     {

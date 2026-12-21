@@ -13,21 +13,24 @@ public sealed class AppointmentsPage : ModulePage
     private readonly ICustomerService _customers;
     private readonly IAnimalService _animals;
     private readonly IVeterinarianService _veterinarians;
+    private readonly IExaminationService _examinations;
     private readonly bool _canEdit;
     private readonly WeekCalendar _calendar = new();
     private readonly DataGrid _grid = new(), _info = new();
     private readonly XtraTabControl _tabs = Tabs();
     private readonly Choice<Guid?> _veterinarian;
     private readonly LabelControl _range = Theme.Label("", Theme.BoldFont, Theme.Primary);
-    private readonly SimpleButton _edit, _postpone, _cancel;
+    private readonly SimpleButton _examine, _edit, _postpone, _cancel;
     private DateOnly _day = DateOnly.FromDateTime(DateTime.Today);
 
-    public AppointmentsPage(IAppointmentService service, ICustomerService customers, IAnimalService animals, IVeterinarianService veterinarians, ICurrentUser user)
+    public AppointmentsPage(IAppointmentService service, ICustomerService customers, IAnimalService animals, IVeterinarianService veterinarians,
+        IExaminationService examinations, ICurrentUser user)
         : base("Randevular")
     {
-        (_service, _customers, _animals, _veterinarians) = (service, customers, animals, veterinarians);
+        (_service, _customers, _animals, _veterinarians, _examinations) = (service, customers, animals, veterinarians, examinations);
         _canEdit = user.Can(Permission.EditRecords);
         Command("Yeni randevu", () => OpenNew(NextQuarter()), ButtonKind.Primary, _canEdit);
+        _examine = Command("Muayene et", Examine, visible: _canEdit);
         _edit = Command("Düzenle", () => Edit(0, "Randevuyu düzenle"), visible: _canEdit);
         _postpone = Command("Ertele", () => Edit(1, "Randevuyu ertele"), visible: _canEdit);
         _cancel = Command("İptal et", () =>
@@ -113,7 +116,7 @@ public sealed class AppointmentsPage : ModulePage
     private void ShowSelected()
     {
         var row = Selected;
-        _edit.Enabled = _postpone.Enabled = _cancel.Enabled = row is { IsPlanned: true };
+        _examine.Enabled = _edit.Enabled = _postpone.Enabled = _cancel.Enabled = row is { IsPlanned: true };
         if (_tabs.SelectedTabPageIndex == 0 && _calendar.SelectedRow is ProtocolTaskRow task)
         {
             _info.SetRows<DetailLine>([new("Protokol", task.Protocol), new("İş", task.Description), new("Hayvan", task.Animal), new("Tarih", task.Date.ToText()),
@@ -152,6 +155,16 @@ public sealed class AppointmentsPage : ModulePage
         var form = _service.GetForm(row.Id);
         if (form.IsSuccess) OpenForm(form.Value, title, postponeDays);
         else Dialogs.Error(FindForm(), form.Message);
+    }
+
+    /// <summary>Muayeneyi randevunun bilgileriyle açar; kaydedilince randevu tamamlanır.</summary>
+    private void Examine()
+    {
+        if (Selected is not { IsPlanned: true } row) return;
+        Open(new ExaminationDialog(_examinations, _animals, _veterinarians, new ExaminationForm
+        {
+            AppointmentId = row.Id, AnimalId = row.AnimalId, VeterinarianId = row.VeterinarianId, Complaint = row.Complaint, Date = DateTime.Now
+        }, customerId: row.CustomerId));
     }
 
     private void OpenForm(AppointmentForm form, string title, int postponeDays = 0) =>

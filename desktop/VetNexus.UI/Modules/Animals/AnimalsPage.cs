@@ -1,7 +1,10 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
+using VetNexus.Business.Clinic;
 using VetNexus.Business.People;
 using VetNexus.Business.Preventive;
+using VetNexus.Business.Stock;
+using VetNexus.UI.Modules.Clinic;
 using VetNexus.UI.Modules.Preventive;
 
 namespace VetNexus.UI.Modules.Animals;
@@ -17,19 +20,24 @@ public sealed class AnimalsPage : ModulePage
     private readonly ICustomerService _customers;
     private readonly IVeterinarianService _veterinarians;
     private readonly IPreventiveService _preventive;
+    private readonly IExaminationService _examinations;
+    private readonly ITreatmentService _treatments;
+    private readonly IStockService _stock;
     private readonly Guid? _currentVeterinarianId;
     private readonly DataGrid _grid = new(), _info = new(), _history = new(), _schedule = new();
     private readonly SearchControl _search;
     private readonly Choice<AnimalKind?> _kind;
     private readonly Choice<Guid?> _farm;
     private readonly CheckEdit _includeInactive;
-    private readonly SimpleButton _edit, _weight, _preventiveApply, _deaths, _exit;
+    private readonly SimpleButton _edit, _weight, _preventiveApply, _examine, _treat, _deaths, _exit;
 
     public AnimalsPage(IAnimalService service, IAnimalExitService exits, IAnimalSeriesService series, IAnimalMeasurementService measurements,
-        IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, IPreventiveService preventive, ICurrentUser user) : base("Hayvanlar")
+        IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, IPreventiveService preventive,
+        IExaminationService examinations, ITreatmentService treatments, IStockService stock, ICurrentUser user) : base("Hayvanlar")
     {
         (_service, _exits, _series, _measurements) = (service, exits, series, measurements);
         (_farms, _customers, _veterinarians, _preventive) = (farms, customers, veterinarians, preventive);
+        (_examinations, _treatments, _stock) = (examinations, treatments, stock);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
         var canEdit = user.Can(Permission.EditAnimals);
 
@@ -38,6 +46,10 @@ public sealed class AnimalsPage : ModulePage
         _edit = Command("Düzenle", Edit, visible: canEdit);
         _weight = Command("Kilo ekle", () => WithSelected<AnimalRow>(_grid, a => Open(new WeightDialog(_measurements, _veterinarians, a, _currentVeterinarianId))), visible: canEdit);
         _preventiveApply = Command("Koruyucu uygula", ApplyPreventive, visible: user.Can(Permission.EditRecords));
+        _examine = Command("Muayene", () => WithSelected<AnimalRow>(_grid, a => Open(new ExaminationDialog(_examinations, _service, _veterinarians,
+            new ExaminationForm { AnimalId = a.Id, Date = DateTime.Now, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
+        _treat = Command("Tedavi", () => WithSelected<AnimalRow>(_grid, a => Open(new TreatmentDialog(_treatments, _stock, _service, _veterinarians,
+            new TreatmentForm { AnimalId = a.Id, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
         _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: canEdit);
         _exit = Command("Kayıttan çıkar", () => WithSelected<AnimalRow>(_grid, a => Open(new AnimalExitDialog(_exits, _farms, a))), visible: user.Can(Permission.ExitAnimals));
         Command("Kalıcı sil", Delete, ButtonKind.Danger, user.Can(Permission.DeleteAnimals));
@@ -58,11 +70,12 @@ public sealed class AnimalsPage : ModulePage
             .Column("Adet", nameof(AnimalRow.HeadCount), 45, "N0")
             .Column("Üreme / süt", nameof(AnimalRow.Reproduction), 100)
             .Column("Kısır", nameof(AnimalRow.IsNeutered), 45)
-            .Column("Uyarı", nameof(AnimalRow.Warning), 95)
+            .Column("Uyarı", nameof(AnimalRow.Warning), 130)
             .Column("Durum", nameof(AnimalRow.Status), 80);
         _grid.RowColor = row => row switch
         {
             AnimalRow { IsActive: false } => Theme.Line,
+            AnimalRow { Withdrawal.Length: > 0 } => Theme.ErrorBack,
             AnimalRow { NeedsPetvet: true } => Theme.WarningBack,
             _ => null
         };
@@ -95,7 +108,7 @@ public sealed class AnimalsPage : ModulePage
     private void ShowSelected()
     {
         var row = _grid.Selected<AnimalRow>();
-        _edit.Enabled = _exit.Enabled = _preventiveApply.Enabled = row is { IsActive: true };
+        _edit.Enabled = _exit.Enabled = _preventiveApply.Enabled = _examine.Enabled = _treat.Enabled = row is { IsActive: true };
         _weight.Enabled = row is { IsActive: true, Kind: not AnimalKind.Chicken };
         _deaths.Enabled = row is { IsActive: true, Kind: AnimalKind.Chicken };
         if (row is null)

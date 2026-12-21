@@ -10,7 +10,7 @@ public interface IAnimalMeasurementService
 
 internal sealed class AnimalMeasurementService(ServiceContext context) : ServiceBase(context), IAnimalMeasurementService
 {
-    private const decimal MaxKilograms = 2000;
+    internal const decimal MaxKilograms = 2000;
 
     public Result AddWeight(Guid animalId, DateOnly date, decimal kilograms, Guid? veterinarianId) => Write(Permission.EditRecords, uow =>
     {

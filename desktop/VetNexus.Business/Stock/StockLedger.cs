@@ -15,6 +15,30 @@ internal sealed class StockLedger(IUnitOfWork uow, DateTime now, Guid? userId)
     private List<StockBatch> Usable(StockItem item) =>
         uow.Query<StockBatch>().Where(b => b.StockItemId == item.Id && b.Amount > 0 && b.ExpiresOn >= _today).ToList();
 
+    /// <summary>Miktarın hangi partilerden düşüleceği; hiçbir şeyi değiştirmez. Yetersizse başarısız döner.</summary>
+    /// <param name="item">Stok kalemi.</param>
+    /// <param name="amount">Kalemin biriminde gereken miktar.</param>
+    /// <param name="firstBatchId">Karekodla okunan parti; önce ondan düşülür.</param>
+    public Result<List<(StockBatch Batch, decimal Amount)>> Plan(StockItem item, decimal amount, Guid? firstBatchId = null)
+    {
+        if (amount <= 0) return Result<List<(StockBatch, decimal)>>.Fail("Gereken miktar sıfırdan büyük olmalıdır.");
+        var batches = Usable(item);
+        var available = batches.Sum(b => b.Amount);
+        if (available < amount)
+            return Result<List<(StockBatch, decimal)>>.Fail($"{item.Name} stokta yetersiz: gereken {amount.ToAmount(item.Unit)}, mevcut {available.ToAmount(item.Unit)}.");
+
+        var parts = new List<(StockBatch, decimal)>();
+        foreach (var batch in batches.OrderByDescending(b => b.Id == firstBatchId).ThenBy(b => b.ExpiresOn).ThenBy(b => b.ReceivedOn).ThenBy(b => b.Id))
+        {
+            if (amount == 0) break;
+            var part = Math.Min(amount, batch.Amount);
+            parts.Add((batch, part));
+            amount -= part;
+        }
+
+        return parts;
+    }
+
     /// <summary>Yetersizse hiçbir partiye dokunmaz. Kullanılan lot numaralarını döner.</summary>
     /// <param name="item">Stok kalemi.</param>
     /// <param name="amount">Kalemin biriminde düşülecek miktar.</param>
@@ -26,23 +50,10 @@ internal sealed class StockLedger(IUnitOfWork uow, DateTime now, Guid? userId)
     public Result<List<string>> Deduct(
         StockItem item, decimal amount, StockMovementType type, string sourceType, Guid sourceId, string? description = null, Guid? firstBatchId = null)
     {
-        if (amount <= 0) return Result<List<string>>.Fail("Gereken miktar sıfırdan büyük olmalıdır.");
-        var batches = Usable(item);
-        var available = batches.Sum(b => b.Amount);
-        if (available < amount)
-            return Result<List<string>>.Fail($"{item.Name} stokta yetersiz: gereken {amount.ToAmount(item.Unit)}, mevcut {available.ToAmount(item.Unit)}.");
-
-        var lots = new List<string>();
-        foreach (var batch in batches.OrderByDescending(b => b.Id == firstBatchId).ThenBy(b => b.ExpiresOn).ThenBy(b => b.ReceivedOn).ThenBy(b => b.Id))
-        {
-            if (amount == 0) break;
-            var part = Math.Min(amount, batch.Amount);
-            Move(batch, type, -part, sourceType, sourceId, description);
-            lots.Add(batch.LotNo);
-            amount -= part;
-        }
-
-        return lots;
+        var parts = Plan(item, amount, firstBatchId);
+        if (!parts.IsSuccess) return Result<List<string>>.Fail(parts.Message);
+        foreach (var (batch, part) in parts.Value) Move(batch, type, -part, sourceType, sourceId, description);
+        return parts.Value.Select(p => p.Batch.LotNo).ToList();
     }
 
     /// <summary>İşlemin net çıkışını düşüldüğü partilere geri verir; ikinci kez çağrılırsa bir şey yapmaz.</summary>

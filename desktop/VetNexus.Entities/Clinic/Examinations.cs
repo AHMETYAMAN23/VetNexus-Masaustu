@@ -89,6 +89,10 @@ public class FeastOfSacrificeDate : BaseEntity
 {
     public const int MinYear = 2000;
     public const int MaxYear = 2100;
+
+    /// <summary>Örnek ilk günler; hicri takvime bağlı olduğu için resmî takvimden doğrulanmalıdır.</summary>
+    public static readonly DateOnly[] DefaultDays = [new(2025, 6, 6), new(2026, 5, 27), new(2027, 5, 16), new(2028, 5, 5), new(2029, 4, 24), new(2030, 4, 13)];
+
     public int Year { get; set; }
     public DateOnly FirstDay { get; set; }
 }

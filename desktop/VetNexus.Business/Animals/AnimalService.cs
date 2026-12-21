@@ -1,3 +1,5 @@
+using VetNexus.Business.Clinic;
+
 namespace VetNexus.Business.Animals;
 
 public interface IAnimalService
@@ -25,8 +27,9 @@ internal sealed class AnimalService(ServiceContext context) : ServiceBase(contex
         if (filter.Kind is { } kind) query = query.Where(a => a.Kind == kind);
         if (filter.FarmId is { } farm) query = query.Where(a => a.FarmId == farm);
         if (filter.CustomerId is { } customer) query = query.Where(a => a.OwnerCustomerId == customer || a.Farm!.CustomerId == customer);
+        var withdrawals = uow.ActiveWithdrawals(Today);
         return WithRelations(query).OrderBy(a => a.IsDeleted).ThenBy(a => a.Kind).ThenBy(a => a.Identity).ToList()
-            .Where(a => MatchesSearch(a, filter.Search)).Select(ToRow).ToList();
+            .Where(a => MatchesSearch(a, filter.Search)).Select(a => ToRow(a, withdrawals.GetValueOrDefault(a.Id))).ToList();
     });
 
     private static IQueryable<RegisteredAnimal> WithRelations(IQueryable<RegisteredAnimal> query) =>
@@ -43,13 +46,13 @@ internal sealed class AnimalService(ServiceContext context) : ServiceBase(contex
             && (EarTagRules.Digits(a.EarTag).EndsWith(digits) || EarTagRules.Digits(a.MicrochipNo).EndsWith(digits));
     }
 
-    private AnimalRow ToRow(RegisteredAnimal a)
+    private AnimalRow ToRow(RegisteredAnimal a, Withdrawal? withdrawal)
     {
         var animal = a as Animal;
         var isFemaleFarmAnimal = animal?.Sex == Sex.Female && !a.Kind.HasOwner();
         return new AnimalRow(a.Id, a.Identity, a.Kind, BreedOrSpecies(a), animal?.Sex, a.AgeInDays(a.ExitedOn ?? Today), a.FarmId, OwnerName(a),
             isFemaleFarmAnimal ? animal!.ReproductiveStatus : null, (a as Cattle)?.GetMilkStatus(Today), (a as Pet)?.IsNeutered,
-            NeedsPetvet(a), a.HeadCount, a.ExitReason, a.ExitedOn, !a.IsDeleted);
+            NeedsPetvet(a), a.HeadCount, a.ExitReason, a.ExitedOn, !a.IsDeleted, withdrawal?.Describe(Today) ?? "");
     }
 
     private static string? BreedOrSpecies(RegisteredAnimal a) => a is ExoticAnimal e ? e.Species.Name : a.Breed?.Name;

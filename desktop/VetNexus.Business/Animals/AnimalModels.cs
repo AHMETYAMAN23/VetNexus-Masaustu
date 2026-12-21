@@ -14,11 +14,11 @@ public sealed record AnimalFilter
 public sealed record AnimalRow(
     Guid Id, string Identity, AnimalKind Kind, string? Breed, Sex? Sex, int AgeDays, Guid? FarmId, string Owner,
     ReproductiveStatus? ReproductiveStatus, MilkStatus? MilkStatus, bool? IsNeutered, bool NeedsPetvet, int HeadCount,
-    ExitReason? ExitReason, DateOnly? ExitedOn, bool IsActive)
+    ExitReason? ExitReason, DateOnly? ExitedOn, bool IsActive, string Withdrawal)
 {
     public string Age => AgeDays.ToAgeText();
     public string Reproduction => string.Join(" · ", new[] { ReproductiveStatus?.Text(), MilkStatus?.Text() }.OfType<string>());
-    public string Warning => NeedsPetvet ? "PETVET kaydı yok" : "";
+    public string Warning => string.Join(" · ", new[] { Withdrawal, NeedsPetvet ? "PETVET kaydı yok" : "" }.Where(w => w.Length > 0));
     public string Status => IsActive ? "Aktif" : $"{ExitReason?.Text() ?? "Pasif"} {ExitedOn:dd.MM.yyyy}".Trim();
 }
 

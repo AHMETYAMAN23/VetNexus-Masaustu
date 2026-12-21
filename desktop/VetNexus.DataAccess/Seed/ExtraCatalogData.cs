@@ -99,8 +99,7 @@ internal static class ExtraCatalogData
     }
 
     public static List<FeastOfSacrificeDate> FeastDates() =>
-        new DateOnly[] { new(2025, 6, 6), new(2026, 5, 27), new(2027, 5, 16), new(2028, 5, 5), new(2029, 4, 24), new(2030, 4, 13) }
-            .Select(d => new FeastOfSacrificeDate { Year = d.Year, FirstDay = d }).ToList();
+        FeastOfSacrificeDate.DefaultDays.Select(d => new FeastOfSacrificeDate { Year = d.Year, FirstDay = d }).ToList();
 
     public static List<CriticalAntibiotic> CriticalAntibiotics() =>
         new[] { "Florokinolon", "Seftiofur", "Sefkinom", "Seftriakson", "Kolistin" }

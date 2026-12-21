@@ -25,6 +25,8 @@ public static class Navigation
             new MenuEntry("Hayvanlar", typeof(AnimalsPage))),
         new("Klinik",
             new MenuEntry("Randevular", typeof(AppointmentsPage)),
+            new MenuEntry("Muayene ve tedavi", typeof(ExaminationsPage)),
+            new MenuEntry("Arınma takvimi", typeof(WithdrawalsPage)),
             new MenuEntry("Koruyucu hekimlik", typeof(PreventivePage))),
         new("Finans",
             new MenuEntry("Cari hesap", typeof(AccountsPage)),
