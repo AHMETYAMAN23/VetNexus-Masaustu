@@ -54,7 +54,7 @@ senaryosu ve hesap kuralları bununla doğrulanır.
 - **Result / Result<T>:** servisler iş hatasında exception fırlatmaz; Türkçe mesaj ve alan bazlı hata sözlüğü döner.
   Dialoglar alan hatalarını `DXErrorProvider` ile ilgili kontrolün yanında gösterir.
 - **Ortak iş yardımcıları** (aynı UnitOfWork içinde çalışır, böylece tek işlemde kaydolur): `StockLedger` (FEFO düşüm),
-  `AccountRules` (bakiye, FIFO kapama, ters kayıt), `PriceBook` (hizmet fiyatı), `ReproductionTimeline`.
+  `AccountRules` (bakiye, FIFO kapama, ters kayıt), `ServiceBilling` (hizmet fiyatı ve borç), `ReproductionTimeline`.
   Web'deki domain olaylarının (Observer) yerini bu doğrudan çağrılar alır: masaüstünde tek süreç vardır, sıra açıkça okunur.
 
 ## 4. Web → masaüstü eşleme
@@ -68,8 +68,8 @@ NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabCon
 | `/giris` | `LoginForm` | TextBox, CheckBox, Button | `IAuthService` |
 | `/` Komuta Merkezi | `DashboardPage` | Özet kartları, DataGridView, grafik | `IDashboardService` |
 | `/hayvanlar` | `AnimalsPage`, `AnimalDialog`, `AnimalCardForm` | TabControl, DataGridView, ComboBox, DateTimePicker | `IAnimalService` |
-| `/koruyucu` | `PreventivePage`, `PreventiveApplyDialog` | DataGridView, ComboBox | `IPreventiveService` |
-| `/randevular` | `AppointmentsPage`, `AppointmentDialog` | Haftalık DataGridView, DateTimePicker, ComboBox | `IAppointmentService` |
+| `/koruyucu` | `PreventivePage`, `PreventiveApplyDialog`, `SkipDialog`, `CampaignMonthsDialog` | GridControl, LookUpEdit | `IPreventiveService` |
+| `/randevular` | `AppointmentsPage`, `WeekCalendar`, `AppointmentDialog` | SchedulerControl, GridControl, DateEdit | `IAppointmentService` |
 | `/randevular` muayene, hayvan kartı | `ExaminationDialog`, `TreatmentDialog` | TextBox, NumericUpDown, ComboBox | `IExaminationService`, `ITreatmentService` |
 | `/ureme` | `ReproductionPage` ve dialogları | TabControl, DataGridView | `IReproductionService`, `IInseminationService`, `IMilkService` |
 | `/operasyon` | `SurgeryPage`, `ConsentDialog` (fareyle imza) | TabControl, DataGridView, Panel | `ISurgeryService`, `IHospitalizationService`, `IConsentService`, `IDischargeService` |

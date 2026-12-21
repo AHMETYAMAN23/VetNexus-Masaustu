@@ -1,173 +1,185 @@
 # Graph Report - desktop + docs  (2026-12-21)
 
 ## Corpus Check
-- 154 files · ~63,690 words
+- 170 files · ~73,245 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .props 1)
 
 ## Summary
-- 2811 nodes · 6818 edges · 148 communities (126 shown, 22 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 908 edges (avg confidence: 0.85)
+- 3064 nodes · 7955 edges · 160 communities (140 shown, 20 thin omitted)
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 1134 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- DataAccess/Seed: DemoDataBuilder
-- UI/Common: AnimalsPage
-- .: AnimalDialog
-- UI/Common: EditDialog
-- Tests: .Ok()
-- Business/People: FarmForm
-- Business/People: CustomerForm
-- Business/People: VeterinarianForm
-- Business/Animals: AnimalForm
-- Entities/Preventive: PreventiveApplication
-- DataAccess/Configurations: OOP kavramları nerede
-- Entities/Messaging: OutgoingMessage
-- DataAccess/Configurations: EntityConfiguration
-- docs: docs/ANALIZ.md
-- UI: VetNexus.UI
-- Business/Finance: AccountEntry
-- Entities/Enums: ReproductionEventType
-- Entities/Reproduction: ReproductionRecord
-- DataAccess/Configurations: ClinicConfigurations.cs
-- DataAccess/Configurations: .UsedBy()
-- DataAccess/Configurations: ReproductionConfigurations.cs
-- Business/Finance: AccountServiceTests
-- DataAccess/Configurations: VetNexus.DataAccess.Configurations
-- Business/Common: ServiceBase
-- Business/Stock: StockService
-- Entities/Clinic: TestResult
-- Entities/People: Customer
-- Entities/People: Veterinarian
+- .: AppointmentDialog
+- UI/Common: VeterinariansPage
+- Business/Stock: Guid
+- Business/Preventive: .Apply()
+- UI/Common: 4. Web → masaüstü eşleme
+- Tests: Fact
+- .: EditDialog
 - Entities/Preventive: PreventiveProcedure
-- DataAccess/Configurations: AnimalConfigurations.cs
-- Entities/Animals: DateOnly
-- Business/Finance: ServicePriceForm
-- Tests: IStockService
-- Business/Stock: StockItemRow
-- Entities/Animals: ExoticAnimal
-- Entities/Clinic: BaseEntity
-- Entities/Clinic: ConsentForm
-- Entities/Animals: RegisteredAnimal
-- Entities/Clinic: Treatment
-- Entities/Clinic: Hospitalization
+- DataAccess/Configurations: EntityConfiguration
+- Business/Animals: AnimalForm
+- Business/People: FarmForm
+- Entities/Preventive: PreventiveApplication
+- Business/People: CustomerForm
+- Entities/Clinic: DischargeInstruction
+- DataAccess/Configurations: OOP kavramları nerede
+- docs: docs/ANALIZ.md
+- Business/Animals: RegisteredAnimal
+- UI: VetNexus.UI
+- Business/Preventive: DateOnly
+- DataAccess/Configurations: LaboratoryConfigurations.cs
+- UI/Modules/People: VetNexus.Business.People
+- Business/People: IReadOnlyList
+- Business/People: VeterinarianService
+- DataAccess/Configurations: ReproductionConfigurations.cs
+- Entities/Enums: ReproductionEventType
 - Entities/Laboratory: DeviceProfile
-- Entities/Stock: StockMovement
-- Business/Common: Permission
-- Business/Finance: CashService
-- Tests: IVeterinarianService
+- Entities/Reproduction: ReproductionRecord
 - Entities/Clinic: Examination
-- Entities/Enums: AnimalEnums.cs
-- docs: docs/MIMARI.md
-- UI/Common: Inputs.cs
-- .: VetNexusDbContext
-- Business/Animals: Result
-- Business/Animals: AnimalService
+- DataAccess/Configurations: EntityTypeBuilder
+- Entities/People: Customer
+- DataAccess/Configurations: AnimalConfigurations.cs
+- Tests: ServiceTest
 - Entities/Animals: Animal
-- Entities/Reproduction: Reproduction.cs
-- Business/Finance: Guid
-- UI/Common: VetNexus.UI.Common
-- Business/Animals: .Check()
-- Business/Finance: AccountModels.cs
-- docs: docs/ILERLEME.md
-- Entities/Enums: StockMovementType
-- UI/Modules/People: devexpress_xtraeditors
-- DataAccess/Repositories: IRepository
-- Entities/Enums: LaboratoryEnums.cs
-- Entities/Laboratory: IncomingResult
-- Entities/Stock: StockItem
+- Entities/Animals: CareCondition
 - Entities/Clinic: Surgery
-- Entities/Enums: ClinicEnums.cs
+- Entities/Clinic: TestResult
+- Business/Common: .Check()
+- Entities/Enums: AnimalEnums.cs
+- Entities/Animals: WeightMeasurement
+- Entities/Animals: ExoticAnimal
+- Entities/Clinic: ConsentForm
+- Business/Finance: AccountService
+- Tests: AccountServiceTests
+- Business/Finance: ServicePriceForm
+- DataAccess/Repositories: IEnumerable
+- Entities/Animals: RegisteredAnimal
+- Entities/Animals: Pet
+- Entities/Clinic: Treatment
+- DataAccess/Configurations: ExtraCatalogData
+- Tests: VetNexus.Entities
+- Entities/People: BaseEntity
+- Business: VetNexus.DataAccess.Seed
+- UI/Common: VetNexus.UI.Common
+- Business/Animals: ServiceBase
+- Tests: .Ok()
+- Tests: AppointmentServiceTests
+- Entities/Enums: StockMovementType
+- Entities/Laboratory: LabParameter
+- Entities/People: Veterinarian
+- Entities/Stock: StockItem
+- DataAccess/Seed: DemoDataBuilder
+- Entities/Laboratory: IncomingResult
+- Entities/Reproduction: SyncProtocolRun
+- DataAccess: VetNexusDbContext
+- Business/Common: ServiceBase
+- Tests: .Db()
 - Entities/Reproduction: SyncProtocolStep
 - Entities/Field: FieldSettings
 - Entities/Finance: AccountEntry
 - Entities/Reproduction: SyncProtocolTask
 - Entities/Stock: StockBatch
+- Business/Finance: List
+- DataAccess/Configurations: VetNexus.DataAccess.Configurations
 - UI: .Main()
-- Tests: VetNexus.Entities
+- Business/Clinic: DateTime
+- Tests: StockServiceTests
+- UI/Common: Inputs.cs
+- Business/Stock: StockItemRow
 - Business/Common: Result
 - Business/Stock: StockItemForm
-- Tests/Infrastructure: ServiceTest
-- Entities/Animals: Pet
 - Entities/Animals: PoultryFlock
 - Entities/Enums: AnimalKind
 - Entities/Field: FieldTask
-- Business/Stock: ReceiveForm
-- DataAccess/Configurations: EntityTypeBuilder
-- DataAccess/Seed: List
+- Business/Finance: CashService
+- Entities/Enums: Cattle
+- Entities/Enums: LaboratoryEnums.cs
 - Entities/Laboratory: Sample
 - Entities/People: Farm
 - UI/Common: TurkishLocalizer.cs
-- Business/Animals: GeneratedRegex
-- Entities/Animals: MoltRecord
+- DataAccess/Repositories: UnitOfWork
+- Business/Finance: ChequeRow
+- Business/Finance: EntryRow
+- DataAccess/Configurations: StockConfigurations.cs
+- Entities/Clinic: Appointment
 - Entities/Clinic: LabValue
-- Entities/Enums: ServicePrice
-- Tests: Role
-- Entities/Reproduction: SyncProtocolRun
-- DataAccess/Configurations: PreventiveApplication
-- Business/Common: DateTime
-- Entities/Animals: ExoticAssessment
-- Entities/Clinic: DischargeInstruction
-- Entities/Enums: SampleType
-- UI/Forms: MainForm.cs
 - UI/Modules/Finance: VetNexus.Business.Finance
-- Entities/Animals: CareCondition
-- Entities/Finance: ChequeNote
-- UI/Common: DataGrid
-- Business/Common: Formatting
-- Business/Identity: AuthService
-- Business/Stock: .Sell()
-- Entities/Animals: Breed
+- Business/Common: Permission
+- Business/Stock: StockModels.cs
+- Business/Stock: ReceiveForm
+- Entities/Animals: ExoticAssessment
+- Entities/Enums: SampleType
+- Entities/Finance: Expense
 - Entities/Enums: system_componentmodel
+- Entities/Messaging: OutgoingMessage
+- Entities/Stock: StockMovement
+- UI/Modules/Clinic: WeekCalendar
+- UI/Forms: MainForm.cs
+- Entities/People: VeterinarianWorkingHour
+- Business/Preventive: PreventiveForm
+- Entities/Enums: ClinicEnums.cs
+- Entities/Enums: MessageTemplateType
+- Entities/Finance: ChequeNote
+- Business/Clinic: AppointmentForm
+- Business/People: VeterinarianForm
 - Entities/Enums: ProcedureType
-- Business/Animals: AnimalRow
-- Business/Finance: AccountEntryKind
+- docs: docs/ILERLEME.md
+- Business/Clinic: AppointmentRow
+- Business/Common: Formatting
 - Business/Stock: Gs1Barcode
+- DataAccess/Configurations: FieldConfigurations.cs
 - DataAccess/Repositories: IUnitOfWork
+- DataAccess/Seed: .SeedCatalog()
+- DataAccess/Seed: .ExoticProcedures()
 - Entities/Clinic: AntibioticSusceptibility
 - Entities/Enums: TestType
 - Entities/Enums: ServiceType
-- Entities/Laboratory: LabParameter
-- Entities/Laboratory: LabReferenceRange
+- Entities/Enums: MessageStatus
 - UI/Modules/Stock: VetNexus.Business.Stock
-- Business/Animals: .Required()
-- DataAccess/Seed: LabCatalogData
+- Entities/Enums: FieldEnums.cs
 - Entities/Enums: FinanceEnums.cs
 - Entities/Field: FieldPlan
 - .: EnumText.cs
-- Business/Stock: StockBatchRow
-- Business/People: CustomerService
-- Entities/Enums: SurgeryType
+- Business/Animals: Validator
+- Business/Stock: StockSaleService
+- docs: docs/MIMARI.md
 - Entities/Finance: PaymentAllocation
-- DataAccess/Configurations: PeopleConfigurations.cs
-- Entities/Enums: LabFlag
+- Entities/Reproduction: InseminationSettings
+- Entities/Reproduction: ReproductionParameter
+- Business/Animals: EarTagRules
+- Business/Finance: EntryFilter
+- Business/Identity: AuthService
+- Business/Stock: IStockService
+- Entities/Enums: AnimalGroup
 - Entities/Enums: RuleType
-- Entities/Finance: Expense
+- Entities/Finance: ServicePrice
 - Entities/Reproduction: Bull
 - Entities/Stock: StockWithdrawalPeriod
-- UI/Common: .Info()
-- .: WorkScheduleDialog
-- Business/Finance: Period
+- Entities/Enums: AppointmentStatus
 - Entities/Enums: FieldTaskType
-- Entities/Enums: ExpenseCategory
 - Entities/Enums: PaymentMethod
-- Entities/Enums: FarmType
-- Business/People: Customer
-- Business/Finance: Adım 6: Cari hesap
+- Entities/Enums: MatchConfidence
 - Entities/Common: SequentialGuid.cs
+- Entities/Enums: PanelType
 - desktop: desktop/README.md
+- Business/Animals: AnimalModels.cs
+- Business/Finance: AccountListFilter
+- docs: CurrentUser
 
 ## God Nodes (most connected - your core abstractions)
 1. `BaseEntity` - 77 edges
 2. `EntityConfiguration` - 74 edges
-3. `AnimalForm` - 65 edges
-4. `PreventiveProcedure` - 50 edges
-5. `ReproductionRecord` - 49 edges
-6. `Animal` - 45 edges
-7. `DemoDataBuilder` - 43 edges
-8. `AnimalsPage` - 43 edges
-9. `TestResult` - 42 edges
-10. `VetNexus.Entities` - 41 edges
+3. `AnimalForm` - 66 edges
+4. `PreventiveProcedure` - 59 edges
+5. `4. Web → masaüstü eşleme` - 50 edges
+6. `ReproductionRecord` - 49 edges
+7. `PreventivePage` - 48 edges
+8. `Animal` - 46 edges
+9. `AnimalsPage` - 46 edges
+10. `VetNexus.Entities` - 44 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `11. Şema sapmaları` --references--> `Kind`  [EXTRACTED]
@@ -176,539 +188,595 @@
   docs/MIMARI.md → desktop/VetNexus.UI/Common/GlobalExceptionHandler.cs
 - `4. Web → masaüstü eşleme` --references--> `AnimalService`  [EXTRACTED]
   docs/MIMARI.md → desktop/VetNexus.Business/Animals/AnimalService.cs
-- `Adım 5` --references--> `Permissions`  [EXTRACTED]
-  docs/ILERLEME.md → desktop/VetNexus.Business/Common/Permission.cs
-- `OOP kavramları nerede` --references--> `CurrentUser`  [EXTRACTED]
-  docs/FOY_UYUM.md → desktop/VetNexus.Business/Common/Session.cs
+- `Adım 6: Randevular` --references--> `AppointmentService`  [EXTRACTED]
+  docs/ILERLEME.md → desktop/VetNexus.Business/Clinic/AppointmentService.cs
+- `4. Web → masaüstü eşleme` --references--> `AppointmentService`  [EXTRACTED]
+  docs/MIMARI.md → desktop/VetNexus.Business/Clinic/AppointmentService.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (148 total, 22 thin omitted)
+## Communities (160 total, 20 thin omitted)
 
-### Community 0 - "DataAccess/Seed: DemoDataBuilder"
+### Community 0 - ".: AppointmentDialog"
+Cohesion: 0.07
+Nodes (33): Choice, Value, Choices, Item, ChangePasswordDialog, AnimalDialog, Kind, AnimalExitDialog (+25 more)
+
+### Community 1 - "UI/Common: VeterinariansPage"
 Cohesion: 0.05
-Nodes (26): VetNexus.DataAccess.Seed, VetNexus.Business, DatabaseInitializer, IDatabaseInitializer, ServiceRegistration, DatabaseSeeder, DemoDataBuilder, SeedPasswords (+18 more)
+Nodes (24): AnimalRow, Age, Reproduction, Status, Warning, CustomerAccountRow, CustomerRow, Consent (+16 more)
 
-### Community 1 - "UI/Common: AnimalsPage"
-Cohesion: 0.12
-Nodes (15): ModulePage, Body, Toolbar, AnimalsPage, AccountEntriesPage, AccountsPage, CashPage, ChequesPage (+7 more)
+### Community 2 - "Business/Stock: Guid"
+Cohesion: 0.09
+Nodes (6): DebtForm, StockLedger, BarcodeMatch, WithdrawalForm, SaleForm, StockService
 
-### Community 2 - ".: AnimalDialog"
-Cohesion: 0.12
-Nodes (25): Choices, ChangePasswordDialog, AnimalDialog, Kind, AnimalExitDialog, AnimalSeriesDialog, FlockDeathDialog, WeightDialog (+17 more)
-
-### Community 3 - "UI/Common: EditDialog"
+### Community 3 - "Business/Preventive: .Apply()"
 Cohesion: 0.06
-Nodes (12): EditDialog, FullWidth, SuccessMessage, StatCards, Theme, LoginForm, MainForm, IsLogout (+4 more)
+Nodes (29): LookupItem, ServiceBilling, ServiceCharge, Last, PreventiveCalendar, ApplicationRow, ApplyOptions, CampaignFarm (+21 more)
 
-### Community 4 - "Tests: .Ok()"
+### Community 4 - "UI/Common: 4. Web → masaüstü eşleme"
+Cohesion: 0.15
+Nodes (19): IVeterinarianService, DataGrid, RowColor, RowCount, AnimalsPage, AppointmentsPage, Selected, AccountEntriesPage (+11 more)
+
+### Community 5 - "Tests: Fact"
 Cohesion: 0.13
 Nodes (15): AnimalExitForm, IAnimalExitService, AnimalFilter, CustomerId, FarmId, IncludeInactive, Kind, Search (+7 more)
 
-### Community 5 - "Business/People: FarmForm"
+### Community 6 - ".: EditDialog"
 Cohesion: 0.08
-Nodes (23): District, DistrictCatalog, FarmForm, CustomerId, District, FarmNo, Id, Latitude (+15 more)
+Nodes (12): EditDialog, FullWidth, SuccessMessage, StatCards, Theme, LoginForm, MainForm, IsLogout (+4 more)
 
-### Community 6 - "Business/People: CustomerForm"
-Cohesion: 0.09
-Nodes (25): CustomerForm, Address, AllowsSms, AllowsWhatsApp, ContactPerson, DefaultDueDays, Email, FirstName (+17 more)
-
-### Community 7 - "Business/People: VeterinarianForm"
+### Community 7 - "Entities/Preventive: PreventiveProcedure"
 Cohesion: 0.08
-Nodes (20): LeaveRow, VeterinarianForm, CalendarColor, DiplomaNo, Email, FirstName, Id, LastName (+12 more)
+Nodes (27): PreventiveProcedure, DairyCondition, DayOffset, DaysBetweenDoses, DefaultProduct, DefaultProductId, DoseNo, EndMonth (+19 more)
 
-### Community 8 - "Business/Animals: AnimalForm"
+### Community 8 - "DataAccess/Configurations: EntityConfiguration"
+Cohesion: 0.08
+Nodes (13): AntibioticSusceptibilityConfiguration, AppointmentConfiguration, ConsentFormConfiguration, DischargeInstructionConfiguration, ExaminationConfiguration, ExaminationPrescriptionConfiguration, HospitalizationConfiguration, HospitalizationNoteConfiguration (+5 more)
+
+### Community 9 - "Business/Animals: AnimalForm"
 Cohesion: 0.05
 Nodes (36): AnimalForm, Allergies, BatchNo, BehaviourNote, BirthDate, BreedId, CattleUse, CitesDocumentNo (+28 more)
 
-### Community 9 - "Entities/Preventive: PreventiveApplication"
+### Community 10 - "Business/People: FarmForm"
+Cohesion: 0.09
+Nodes (21): District, DistrictCatalog, FarmForm, CustomerId, District, FarmNo, Id, Latitude (+13 more)
+
+### Community 11 - "Entities/Preventive: PreventiveApplication"
 Cohesion: 0.06
 Nodes (36): BulkApplication, AnimalCount, Date, Farm, FarmId, IsUndone, Procedure, ProcedureId (+28 more)
 
-### Community 10 - "DataAccess/Configurations: OOP kavramları nerede"
-Cohesion: 0.09
-Nodes (16): AnimalConfiguration, CattleConfiguration, ExoticAnimalConfiguration, HorseConfiguration, PetConfiguration, PoultryFlockConfiguration, RegisteredAnimalConfiguration, CompanyCustomerConfiguration (+8 more)
+### Community 12 - "Business/People: CustomerForm"
+Cohesion: 0.10
+Nodes (21): CustomerForm, Address, AllowsSms, AllowsWhatsApp, ContactPerson, DefaultDueDays, Email, FirstName (+13 more)
 
-### Community 11 - "Entities/Messaging: OutgoingMessage"
+### Community 13 - "Entities/Clinic: DischargeInstruction"
 Cohesion: 0.06
-Nodes (32): MessageChannel, Sms, WhatsApp, MessageStatus, Failed, NoConsent, Queued, Sent (+24 more)
+Nodes (35): ConsentTemplate, RiskText, SurgeryType, Type, DischargeInstruction, Animal, AnimalId, ApprovedAt (+27 more)
 
-### Community 12 - "DataAccess/Configurations: EntityConfiguration"
+### Community 14 - "DataAccess/Configurations: OOP kavramları nerede"
 Cohesion: 0.09
-Nodes (11): EntityConfiguration, DeviceColumnMappingConfiguration, DeviceProfileConfiguration, IncomingResultConfiguration, LabFileConfiguration, LabPanelConfiguration, LabParameterConfiguration, LabReferenceRangeConfiguration (+3 more)
+Nodes (16): CattleConfiguration, ExoticAnimalConfiguration, HorseConfiguration, PetConfiguration, PoultryFlockConfiguration, RegisteredAnimalConfiguration, CompanyCustomerConfiguration, CustomerConfiguration (+8 more)
 
-### Community 13 - "docs: docs/ANALIZ.md"
+### Community 15 - "docs: docs/ANALIZ.md"
 Cohesion: 0.06
-Nodes (32): 1. Uygulamanın amacı, 2. Kullanıcı rolleri ve yetkileri, 3.10 Mesajlaşma, 3.11 Laboratuvar, 3.12 Ortak / sistem, 3.13 Enum listesi, 3.1 Kişiler, 3.2 İşletme (+24 more)
+Nodes (33): 1. Uygulamanın amacı, 2. Kullanıcı rolleri ve yetkileri, 3.10 Mesajlaşma, 3.11 Laboratuvar, 3.12 Ortak / sistem, 3.13 Enum listesi, 3.1 Kişiler, 3.2 İşletme (+25 more)
 
-### Community 14 - "UI: VetNexus.UI"
+### Community 17 - "Business/Animals: RegisteredAnimal"
+Cohesion: 0.15
+Nodes (3): AnimalExitService, AnimalService, AnimalConfiguration
+
+### Community 18 - "UI: VetNexus.UI"
 Cohesion: 0.08
-Nodes (30): VetNexus.Business, net8.0, Microsoft.NET.Sdk, VetNexus.DataAccess, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.22), Microsoft.NET.Sdk, VetNexus.Entities (+22 more)
+Nodes (31): VetNexus.Business, net8.0, Microsoft.NET.Sdk, VetNexus.DataAccess, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.22), Microsoft.NET.Sdk, VetNexus.Entities (+23 more)
 
-### Community 16 - "Entities/Enums: ReproductionEventType"
+### Community 19 - "Business/Preventive: DateOnly"
+Cohesion: 0.17
+Nodes (9): AgeBasedRule, CampaignRule, EventBasedRule, ManualRule, PeriodicRule, ScheduleContext, ScheduleRule, SeasonalRule (+1 more)
+
+### Community 20 - "DataAccess/Configurations: LaboratoryConfigurations.cs"
+Cohesion: 0.09
+Nodes (10): DeviceColumnMappingConfiguration, DeviceProfileConfiguration, IncomingResultConfiguration, LabFileConfiguration, LabPanelConfiguration, LabParameterConfiguration, LabReferenceRangeConfiguration, LabSettingsConfiguration (+2 more)
+
+### Community 21 - "UI/Modules/People: VetNexus.Business.People"
+Cohesion: 0.16
+Nodes (9): VetNexus.UI.Modules.People, VetNexus.UI.Modules.Animals, VetNexus.Business.Animals, VetNexus.Business.Clinic, VetNexus.Business.People, VetNexus.UI.Modules.Preventive, VetNexus.UI.Modules.Clinic, MenuGroup (+1 more)
+
+### Community 22 - "Business/People: IReadOnlyList"
+Cohesion: 0.14
+Nodes (3): CustomerService, FarmService, Adım 6: Müşteriler, İşletmeler, Hayvanlar
+
+### Community 23 - "Business/People: VeterinarianService"
+Cohesion: 0.14
+Nodes (5): SuitableVeterinarian, AppointmentService, WorkingHours, WorkSchedule, VeterinarianService
+
+### Community 24 - "DataAccess/Configurations: ReproductionConfigurations.cs"
+Cohesion: 0.09
+Nodes (9): BullConfiguration, InseminationSettingsConfiguration, InseminatorConfiguration, ReproductionParameterConfiguration, ReproductionRecordConfiguration, SyncProtocolConfiguration, SyncProtocolRunConfiguration, SyncProtocolStepConfiguration (+1 more)
+
+### Community 25 - "Entities/Enums: ReproductionEventType"
 Cohesion: 0.07
 Nodes (28): BirthEase, Assisted, Difficult, Easy, EstrusDetectionMethod, Observation, Pedometer, TailPaint (+20 more)
 
-### Community 17 - "Entities/Reproduction: ReproductionRecord"
+### Community 26 - "Entities/Laboratory: DeviceProfile"
+Cohesion: 0.07
+Nodes (28): DeviceColumnMapping, Column, ParameterCode, Profile, ProfileId, DeviceProfile, DateColumn, DeviceName (+20 more)
+
+### Community 27 - "Entities/Reproduction: ReproductionRecord"
 Cohesion: 0.07
 Nodes (29): ReproductionRecord, Animal, AnimalId, BirthEase, Bull, BullId, Date, EstrusAt (+21 more)
 
-### Community 18 - "DataAccess/Configurations: ClinicConfigurations.cs"
-Cohesion: 0.10
-Nodes (9): AntibioticSusceptibilityConfiguration, ConsentFormConfiguration, ConsentTemplateConfiguration, CriticalAntibioticConfiguration, DischargeInstructionConfiguration, ExaminationPrescriptionConfiguration, FeastOfSacrificeDateConfiguration, HospitalizationNoteConfiguration (+1 more)
+### Community 28 - "Entities/Clinic: Examination"
+Cohesion: 0.07
+Nodes (27): CriticalAntibiotic, Name, Examination, Animal, AnimalId, Appointment, AppointmentId, Complaint (+19 more)
 
-### Community 19 - "DataAccess/Configurations: .UsedBy()"
-Cohesion: 0.10
-Nodes (9): AnimalExitService, MilkMeasurementConfiguration, AppointmentConfiguration, ExaminationConfiguration, HospitalizationConfiguration, SurgeryConfiguration, TestResultConfiguration, TreatmentConfiguration (+1 more)
+### Community 29 - "DataAccess/Configurations: EntityTypeBuilder"
+Cohesion: 0.11
+Nodes (10): AccountEntryConfiguration, ChequeNoteConfiguration, ExpenseConfiguration, PaymentAllocationConfiguration, ServicePriceConfiguration, FarmConfiguration, UserConfiguration, VeterinarianConfiguration (+2 more)
 
-### Community 20 - "DataAccess/Configurations: ReproductionConfigurations.cs"
-Cohesion: 0.10
-Nodes (9): BullConfiguration, InseminationSettingsConfiguration, InseminatorConfiguration, ReproductionParameterConfiguration, ReproductionRecordConfiguration, SyncProtocolConfiguration, SyncProtocolRunConfiguration, SyncProtocolStepConfiguration (+1 more)
-
-### Community 21 - "Business/Finance: AccountServiceTests"
-Cohesion: 0.18
-Nodes (9): DebtForm, EntryFilter, PaymentForm, IAccountService, AccountServiceTests, Accounts, Cash, Cheques (+1 more)
-
-### Community 23 - "DataAccess/Configurations: VetNexus.DataAccess.Configurations"
-Cohesion: 0.10
-Nodes (8): VetNexus.DataAccess.Configurations, FieldPlanConfiguration, FieldSettingsConfiguration, AccountEntryConfiguration, ExpenseConfiguration, PaymentAllocationConfiguration, MessageTemplateConfiguration, OutgoingMessageConfiguration
-
-### Community 24 - "Business/Common: ServiceBase"
-Cohesion: 0.10
-Nodes (10): ServiceBase, CurrentUserId, Now, Today, Units, User, ServiceContext, ConcurrencyException (+2 more)
-
-### Community 25 - "Business/Stock: StockService"
-Cohesion: 0.19
-Nodes (3): StockLedger, WithdrawalForm, StockService
-
-### Community 26 - "Entities/Clinic: TestResult"
-Cohesion: 0.08
-Nodes (26): TestResult, Animal, AnimalId, AttachmentPath, CollectedAt, Date, DeviceName, Examination (+18 more)
-
-### Community 27 - "Entities/People: Customer"
+### Community 30 - "Entities/People: Customer"
 Cohesion: 0.08
 Nodes (25): CompanyCustomer, ContactPerson, DisplayName, IdentityNo, TaxNo, TaxOffice, Title, Customer (+17 more)
 
-### Community 28 - "Entities/People: Veterinarian"
-Cohesion: 0.08
-Nodes (25): Veterinarian, CalendarColor, DailyWorkMinutes, DiplomaNo, Email, FirstName, FullName, LastName (+17 more)
+### Community 31 - "DataAccess/Configurations: AnimalConfigurations.cs"
+Cohesion: 0.10
+Nodes (8): BreedConfiguration, CareConditionConfiguration, ExoticAssessmentConfiguration, ExoticSettingsConfiguration, MilkMeasurementConfiguration, MoltRecordConfiguration, PoultryDeathConfiguration, WeightMeasurementConfiguration
 
-### Community 29 - "Entities/Preventive: PreventiveProcedure"
-Cohesion: 0.08
-Nodes (26): PreventiveProcedure, DairyCondition, DayOffset, DaysBetweenDoses, DefaultProduct, DefaultProductId, DoseNo, EndMonth (+18 more)
-
-### Community 30 - "DataAccess/Configurations: AnimalConfigurations.cs"
-Cohesion: 0.11
-Nodes (8): BreedConfiguration, CareConditionConfiguration, ExoticAssessmentConfiguration, ExoticSettingsConfiguration, ExoticSpeciesConfiguration, MoltRecordConfiguration, PoultryDeathConfiguration, WeightMeasurementConfiguration
-
-### Community 31 - "Entities/Animals: DateOnly"
+### Community 32 - "Tests: ServiceTest"
 Cohesion: 0.13
-Nodes (12): Cattle, IsDairy, LactationNo, Use, Horse, Use, SmallRuminant, HorseUse (+4 more)
+Nodes (12): ICurrentUser, CurrentUser, Session, SessionUser, IUnitOfWorkFactory, AuthServiceTests, Auth, ServiceTest (+4 more)
 
-### Community 32 - "Business/Finance: ServicePriceForm"
-Cohesion: 0.14
-Nodes (11): IServicePriceService, ServicePriceForm, AnimalGroup, Id, RowVersion, Service, UnitPrice, ServicePriceRow (+3 more)
+### Community 33 - "Entities/Animals: Animal"
+Cohesion: 0.08
+Nodes (23): Horse, Use, SmallRuminant, Animal, BirthDate, Color, DeathCause, EarTag (+15 more)
 
-### Community 33 - "Tests: IStockService"
-Cohesion: 0.22
-Nodes (3): IStockService, StockServiceTests, Service
+### Community 34 - "Entities/Animals: CareCondition"
+Cohesion: 0.08
+Nodes (25): CareCondition, Animal, AnimalId, CoolZoneCelsius, Date, Diet, EnclosureSize, HasUvbLamp (+17 more)
 
-### Community 35 - "Business/Stock: StockItemRow"
-Cohesion: 0.12
-Nodes (14): MovementFilter, ReceivableItem, StockItemRow, AvailableText, CriticalText, ExpiredText, TypeText, StockMovementRow (+6 more)
+### Community 35 - "Entities/Clinic: Surgery"
+Cohesion: 0.08
+Nodes (26): Surgery, AnaesthesiaMethod, Animal, AnimalId, AsaClass, Complications, Date, DischargeNote (+18 more)
 
-### Community 36 - "Entities/Animals: ExoticAnimal"
+### Community 36 - "Entities/Clinic: TestResult"
+Cohesion: 0.08
+Nodes (26): TestResult, Animal, AnimalId, AttachmentPath, CollectedAt, Date, DeviceName, Examination (+18 more)
+
+### Community 38 - "Entities/Enums: AnimalEnums.cs"
+Cohesion: 0.08
+Nodes (24): ExitReason, Death, Lost, Sale, Slaughter, Transfer, ExoticTracking, DentalCheck (+16 more)
+
+### Community 39 - "Entities/Animals: WeightMeasurement"
+Cohesion: 0.09
+Nodes (18): MilkMeasurement, Animal, AnimalId, Date, Litres, Session, PoultryDeath, Count (+10 more)
+
+### Community 40 - "Entities/Animals: ExoticAnimal"
 Cohesion: 0.09
 Nodes (23): ExoticAnimal, CitesDocumentNo, Class, IsBirthDateEstimated, IsFoodAnimal, IsForFood, IsPetvetRegistered, PetvetRegisteredOn (+15 more)
 
-### Community 37 - "Entities/Clinic: BaseEntity"
-Cohesion: 0.09
-Nodes (22): Appointment, Animal, AnimalId, CancelReason, Complaint, Customer, CustomerId, EndsAt (+14 more)
-
-### Community 38 - "Entities/Clinic: ConsentForm"
+### Community 41 - "Entities/Clinic: ConsentForm"
 Cohesion: 0.08
 Nodes (24): ConsentForm, AnaesthesiaApproved, Animal, AnimalId, Customer, CustomerId, EstimatedFeeMax, EstimatedFeeMin (+16 more)
 
-### Community 39 - "Entities/Animals: RegisteredAnimal"
-Cohesion: 0.09
-Nodes (19): RegisteredAnimal, Breed, BreedId, ExitedOn, ExitReason, Farm, FarmId, HeadCount (+11 more)
+### Community 42 - "Business/Finance: AccountService"
+Cohesion: 0.19
+Nodes (10): AccountSummary, MonthNet, AgingBucket, CustomerAccount, EntryList, PeriodTotals, Receipt, ReceiptLine (+2 more)
 
-### Community 40 - "Entities/Clinic: Treatment"
+### Community 43 - "Tests: AccountServiceTests"
+Cohesion: 0.23
+Nodes (7): PaymentForm, IAccountService, AccountServiceTests, Accounts, Cash, Cheques, Sales
+
+### Community 44 - "Business/Finance: ServicePriceForm"
+Cohesion: 0.15
+Nodes (10): IServicePriceService, ServicePriceForm, AnimalGroup, Id, RowVersion, Service, UnitPrice, ServicePriceRow (+2 more)
+
+### Community 45 - "DataAccess/Repositories: IEnumerable"
+Cohesion: 0.15
+Nodes (3): VaccineExportRow, IRepository, Repository
+
+### Community 46 - "Entities/Animals: RegisteredAnimal"
+Cohesion: 0.09
+Nodes (19): Breed, CautionNote, IsLocalBreed, Kind, Name, Size, RegisteredAnimal, Breed (+11 more)
+
+### Community 47 - "Entities/Animals: Pet"
+Cohesion: 0.09
+Nodes (21): Pet, Allergies, BehaviourNote, ChronicDiseases, Diet, IsNeutered, IsPetvetRegistered, LivingArea (+13 more)
+
+### Community 48 - "Entities/Clinic: Treatment"
 Cohesion: 0.09
 Nodes (23): Treatment, Animal, AnimalId, Days, Diagnosis, Dose, DoseUnit, EggWithdrawalEnd (+15 more)
 
-### Community 41 - "Entities/Clinic: Hospitalization"
-Cohesion: 0.09
-Nodes (22): ConsentTemplate, RiskText, SurgeryType, Type, Hospitalization, AdmittedAt, Animal, AnimalId (+14 more)
+### Community 49 - "DataAccess/Configurations: ExtraCatalogData"
+Cohesion: 0.11
+Nodes (6): ExoticSpeciesConfiguration, ConsentTemplateConfiguration, CriticalAntibioticConfiguration, FeastOfSacrificeDateConfiguration, MessageTemplateConfiguration, ExtraCatalogData
 
-### Community 42 - "Entities/Laboratory: DeviceProfile"
-Cohesion: 0.09
-Nodes (22): DeviceColumnMapping, Column, ParameterCode, Profile, ProfileId, DeviceProfile, DateColumn, DeviceName (+14 more)
-
-### Community 43 - "Entities/Stock: StockMovement"
-Cohesion: 0.09
-Nodes (22): User, Customer, CustomerId, LastLoginAt, PasswordHash, Role, UserName, Veterinarian (+14 more)
-
-### Community 44 - "Business/Common: Permission"
-Cohesion: 0.12
-Nodes (16): Permission, DeleteAnimals, EditAnimals, EditCustomers, EditRecords, EditVeterinarians, ExitAnimals, ManageSettings (+8 more)
-
-### Community 45 - "Business/Finance: CashService"
-Cohesion: 0.21
-Nodes (8): CashReport, Closing, CashService, ExpenseForm, ExpenseRow, ICashService, PaymentMethodTotal, VeterinarianRevenue
-
-### Community 46 - "Tests: IVeterinarianService"
+### Community 50 - "Tests: VetNexus.Entities"
 Cohesion: 0.23
-Nodes (3): IVeterinarianService, VeterinarianServiceTests, Service
+Nodes (6): VetNexus.DataAccess.Repositories, VetNexus.Business.Common, VetNexus.Entities, VetNexus.Business.Preventive, VetNexus.Tests, VetNexus.Tests.Infrastructure
 
-### Community 47 - "Entities/Clinic: Examination"
-Cohesion: 0.09
-Nodes (22): Examination, Animal, AnimalId, Appointment, AppointmentId, Complaint, Date, Diagnosis (+14 more)
-
-### Community 48 - "Entities/Enums: AnimalEnums.cs"
-Cohesion: 0.09
-Nodes (21): CattleUse, Beef, Combined, Dairy, ExoticTracking, DentalCheck, FeatherBeakNail, Hibernation (+13 more)
-
-### Community 49 - "docs: docs/MIMARI.md"
+### Community 51 - "Entities/People: BaseEntity"
 Cohesion: 0.13
-Nodes (14): CreatedAt, Id, IsDeleted, RowVersion, UpdatedAt, 10. Belirsizlikler, 3. Varlıklar, 5. Veritabanı şeması (tablo tablo) (+6 more)
+Nodes (20): BaseEntity, CreatedAt, Id, IsDeleted, RowVersion, UpdatedAt, ISoftDelete, IsDeleted (+12 more)
 
-### Community 50 - "UI/Common: Inputs.cs"
+### Community 52 - "Business: VetNexus.DataAccess.Seed"
+Cohesion: 0.13
+Nodes (6): VetNexus.DataAccess.Seed, VetNexus.Business, DatabaseInitializer, IDatabaseInitializer, ServiceRegistration, SeedPasswords
+
+### Community 53 - "UI/Common: VetNexus.UI.Common"
 Cohesion: 0.10
-Nodes (15): CheckList, CheckedValues, Choice, Value, DateInput, Date, Required, DateTimeInput (+7 more)
-
-### Community 51 - ".: VetNexusDbContext"
-Cohesion: 0.11
-Nodes (5): VetNexus.DataAccess, DesignTimeDbContextFactory, UnitOfWorkFactory, VetNexusDbContext, 7. Bağımlılık yönetimi
-
-### Community 52 - "Business/Animals: Result"
-Cohesion: 0.21
-Nodes (5): AnimalSeriesForm, AnimalSeriesService, IAnimalSeriesService, SeriesRow, Status
-
-### Community 54 - "Entities/Animals: Animal"
-Cohesion: 0.10
-Nodes (20): Animal, BirthDate, Color, DeathCause, EarTag, ExpectedBirthDate, HasActiveCycle, IsPregnant (+12 more)
-
-### Community 55 - "Entities/Reproduction: Reproduction.cs"
-Cohesion: 0.10
-Nodes (20): InseminationSettings, CheckMaxDay, CheckMinDay, EstrusRecheckDay, NitrogenRefillIntervalDays, NitrogenWarningDays, WindowMaxHours, WindowMinHours (+12 more)
-
-### Community 56 - "Business/Finance: Guid"
-Cohesion: 0.19
-Nodes (6): ChequeRow, Receipt, Remaining, ChequeService, IChequeService, ChequeNoteConfiguration
-
-### Community 57 - "UI/Common: VetNexus.UI.Common"
-Cohesion: 0.11
 Nodes (5): VetNexus.UI.Common, ButtonKind, Danger, Primary, Secondary
 
-### Community 58 - "Business/Animals: .Check()"
-Cohesion: 0.17
-Nodes (4): AnimalMeasurementService, IAnimalMeasurementService, Validator, IsValid
+### Community 54 - "Business/Animals: ServiceBase"
+Cohesion: 0.19
+Nodes (10): AnimalMeasurementService, IAnimalMeasurementService, AnimalSeriesForm, AnimalSeriesService, IAnimalSeriesService, SeriesRow, Status, IVaccineExportService (+2 more)
 
-### Community 59 - "Business/Finance: AccountModels.cs"
-Cohesion: 0.14
-Nodes (18): AccountListFilter, All, Overdue, WithBalance, AccountSummary, MonthNet, AgingBucket, CustomerAccount (+10 more)
+### Community 56 - "Tests: AppointmentServiceTests"
+Cohesion: 0.26
+Nodes (3): IAppointmentService, AppointmentServiceTests, Service
 
-### Community 60 - "docs: docs/ILERLEME.md"
-Cohesion: 0.12
-Nodes (15): IVaccineExportService, VaccineExportRow, VaccineExportService, Adım 1, Adım 2, Adım 3, Adım 4, Adım 6: Depo (+7 more)
-
-### Community 61 - "Entities/Enums: StockMovementType"
+### Community 57 - "Entities/Enums: StockMovementType"
 Cohesion: 0.10
 Nodes (19): StockMovementType, Application, CountAdjustment, Disposal, Entry, Return, Sale, Waste (+11 more)
 
-### Community 62 - "UI/Modules/People: devexpress_xtraeditors"
-Cohesion: 0.26
-Nodes (4): VetNexus.UI.Modules.People, VetNexus.UI.Modules.Animals, VetNexus.Business.Animals, VetNexus.Business.People
+### Community 58 - "Entities/Laboratory: LabParameter"
+Cohesion: 0.10
+Nodes (20): LabParameter, Code, Decimals, Name, Panel, PanelId, ReferenceRanges, SortOrder (+12 more)
 
-### Community 64 - "Entities/Enums: LaboratoryEnums.cs"
+### Community 59 - "Entities/People: Veterinarian"
 Cohesion: 0.11
-Nodes (18): LabAgeGroup, Adult, Young, LabSource, ExternalLab, InHouseDevice, ManualEntry, MatchConfidence (+10 more)
+Nodes (19): Veterinarian, CalendarColor, DailyWorkMinutes, DiplomaNo, Email, FirstName, FullName, LastName (+11 more)
 
-### Community 65 - "Entities/Laboratory: IncomingResult"
+### Community 60 - "Entities/Stock: StockItem"
+Cohesion: 0.10
+Nodes (19): StockItem, ActiveIngredient, AmountPerPackage, AntibioticClass, Batches, Bull, BullId, CriticalLevel (+11 more)
+
+### Community 62 - "Entities/Laboratory: IncomingResult"
 Cohesion: 0.11
 Nodes (19): IncomingResultStatus, Approved, Pending, Rejected, IncomingResult, DeviceProfileName, FileName, LabFile (+11 more)
 
-### Community 66 - "Entities/Stock: StockItem"
+### Community 63 - "Entities/Reproduction: SyncProtocolRun"
 Cohesion: 0.11
-Nodes (19): StockItem, ActiveIngredient, AmountPerPackage, AntibioticClass, Batches, Bull, BullId, CriticalLevel (+11 more)
+Nodes (18): Inseminator, CertificateNo, FullName, Phone, SyncProtocol, Description, Name, Steps (+10 more)
 
-### Community 67 - "Entities/Clinic: Surgery"
-Cohesion: 0.11
-Nodes (18): Surgery, AnaesthesiaMethod, Animal, AnimalId, AsaClass, Complications, Date, DischargeNote (+10 more)
+### Community 64 - "DataAccess: VetNexusDbContext"
+Cohesion: 0.12
+Nodes (3): VetNexus.DataAccess, DesignTimeDbContextFactory, VetNexusDbContext
 
-### Community 68 - "Entities/Enums: ClinicEnums.cs"
-Cohesion: 0.11
-Nodes (17): AppointmentStatus, Arrived, Cancelled, Completed, NoShow, Planned, DischargeInstructionStatus, Approved (+9 more)
+### Community 65 - "Business/Common: ServiceBase"
+Cohesion: 0.16
+Nodes (7): ServiceBase, CurrentUserId, Now, Today, Units, User, ServiceContext
 
-### Community 69 - "Entities/Reproduction: SyncProtocolStep"
+### Community 67 - "Entities/Reproduction: SyncProtocolStep"
 Cohesion: 0.11
 Nodes (18): AdministrationRoute, DrinkingWater, IM, Intramammary, IV, Oral, SC, SyncProtocolStep (+10 more)
 
-### Community 70 - "Entities/Field: FieldSettings"
+### Community 68 - "Entities/Field: FieldSettings"
 Cohesion: 0.11
 Nodes (18): FieldSettings, AverageSpeedKmh, BiosecurityExtraMinutes, CareMinutes, CheckupMinutes, ClinicLatitude, ClinicLongitude, CollectionMinutes (+10 more)
 
-### Community 71 - "Entities/Finance: AccountEntry"
+### Community 69 - "Entities/Finance: AccountEntry"
 Cohesion: 0.11
 Nodes (18): AccountEntry, Amount, CollectedByUser, CollectedByUserId, Customer, CustomerId, Date, Description (+10 more)
 
-### Community 72 - "Entities/Reproduction: SyncProtocolTask"
+### Community 70 - "Entities/Reproduction: SyncProtocolTask"
 Cohesion: 0.11
 Nodes (18): SyncProtocolTask, CompletedOn, Date, Day, Description, Dose, IsCompleted, IsInsemination (+10 more)
 
-### Community 73 - "Entities/Stock: StockBatch"
+### Community 71 - "Entities/Stock: StockBatch"
 Cohesion: 0.12
 Nodes (17): NitrogenTank, CanisterCount, LastFilledOn, Location, Name, StockBatch, Amount, Canister (+9 more)
+
+### Community 73 - "DataAccess/Configurations: VetNexus.DataAccess.Configurations"
+Cohesion: 0.15
+Nodes (6): VetNexus.DataAccess.Configurations, OutgoingMessageConfiguration, BulkApplicationConfiguration, PreventiveApplicationConfiguration, PreventiveProcedureConfiguration, ProductConfiguration
 
 ### Community 74 - "UI: .Main()"
 Cohesion: 0.19
 Nodes (4): VetNexus.UI, GlobalExceptionHandler, MissingSettingException, Program
 
-### Community 75 - "Tests: VetNexus.Entities"
-Cohesion: 0.27
-Nodes (6): VetNexus.DataAccess.Repositories, VetNexus.Business.Common, VetNexus.Entities, VetNexus.Tests, VetNexus.Tests.Infrastructure, LookupItem
+### Community 75 - "Business/Clinic: DateTime"
+Cohesion: 0.25
+Nodes (7): Availability, VeterinarianAgenda, IClock, Now, Today, SystemClock, Now
 
-### Community 76 - "Business/Common: Result"
+### Community 77 - "UI/Common: Inputs.cs"
+Cohesion: 0.14
+Nodes (12): CheckList, CheckedValues, DateInput, Date, Required, DateTimeInput, Value, NumberInput (+4 more)
+
+### Community 78 - "Business/Stock: StockItemRow"
+Cohesion: 0.17
+Nodes (11): ReceivableItem, StockItemRow, AvailableText, CriticalText, ExpiredText, TypeText, StockStatus, Critical (+3 more)
+
+### Community 79 - "Business/Common: Result"
 Cohesion: 0.19
 Nodes (6): Result, Result, Value, FieldErrors, IsSuccess, Message
 
-### Community 77 - "Business/Stock: StockItemForm"
+### Community 80 - "Business/Stock: StockItemForm"
 Cohesion: 0.12
 Nodes (16): StockItemForm, ActiveIngredient, AmountPerPackage, AntibioticClass, CriticalLevel, ForbiddenInLactation, Id, IsAntibiotic (+8 more)
 
-### Community 78 - "Tests/Infrastructure: ServiceTest"
-Cohesion: 0.20
-Nodes (6): IUnitOfWorkFactory, ServiceTest, Today, TestDatabase, Services, SeedTests
-
-### Community 79 - "Entities/Animals: Pet"
-Cohesion: 0.12
-Nodes (16): Pet, Allergies, BehaviourNote, ChronicDiseases, Diet, IsNeutered, IsPetvetRegistered, LivingArea (+8 more)
-
-### Community 80 - "Entities/Animals: PoultryFlock"
+### Community 81 - "Entities/Animals: PoultryFlock"
 Cohesion: 0.12
 Nodes (14): PoultryFlock, BatchNo, CurrentCount, EnteredOn, EntryAgeDays, HeadCount, House, InitialCount (+6 more)
 
-### Community 81 - "Entities/Enums: AnimalKind"
+### Community 82 - "Entities/Enums: AnimalKind"
 Cohesion: 0.15
 Nodes (10): AnimalKind, Cat, Cattle, Chicken, Dog, Exotic, Goat, Horse (+2 more)
 
-### Community 82 - "Entities/Field: FieldTask"
+### Community 83 - "Entities/Field: FieldTask"
 Cohesion: 0.12
 Nodes (16): FieldTask, Animal, Biosecurity, Description, EstimatedMinutes, Farm, FarmId, FieldPlan (+8 more)
 
-### Community 83 - "Business/Stock: ReceiveForm"
+### Community 84 - "Business/Finance: CashService"
+Cohesion: 0.30
+Nodes (8): CashReport, Closing, CashService, ExpenseForm, ExpenseRow, ICashService, PaymentMethodTotal, VeterinarianRevenue
+
+### Community 85 - "Entities/Enums: Cattle"
+Cohesion: 0.15
+Nodes (12): Cattle, IsDairy, LactationNo, Use, CattleUse, Beef, Combined, Dairy (+4 more)
+
+### Community 86 - "Entities/Enums: LaboratoryEnums.cs"
 Cohesion: 0.13
-Nodes (12): BarcodeMatch, ReceiveForm, Amount, Canister, ExpiresOn, Gtin, LotNo, NitrogenTankId (+4 more)
+Nodes (14): LabAgeGroup, Adult, Young, LabFlag, CriticalHigh, CriticalLow, High, Low (+6 more)
 
-### Community 84 - "DataAccess/Configurations: EntityTypeBuilder"
-Cohesion: 0.20
-Nodes (5): NitrogenTankConfiguration, StockBatchConfiguration, StockItemConfiguration, StockMovementConfiguration, StockWithdrawalPeriodConfiguration
-
-### Community 86 - "Entities/Laboratory: Sample"
+### Community 87 - "Entities/Laboratory: Sample"
 Cohesion: 0.13
 Nodes (15): LabPanel, Name, Parameters, SortOrder, Type, Sample, Animal, AnimalId (+7 more)
 
-### Community 87 - "Entities/People: Farm"
+### Community 88 - "Entities/People: Farm"
 Cohesion: 0.13
 Nodes (14): Farm, Animals, Customer, CustomerId, District, FarmNo, Latitude, Longitude (+6 more)
 
-### Community 88 - "UI/Common: TurkishLocalizer.cs"
+### Community 89 - "UI/Common: TurkishLocalizer.cs"
 Cohesion: 0.14
 Nodes (4): TurkishGridLocalizer, Language, TurkishLocalizer, Language
 
-### Community 90 - "Entities/Animals: MoltRecord"
-Cohesion: 0.14
-Nodes (13): ExoticSettings, SmallVolumeThresholdMl, UvbChangeIntervalDays, WeightLossThresholdPercent, MoltRecord, Animal, AnimalId, Date (+5 more)
+### Community 90 - "DataAccess/Repositories: UnitOfWork"
+Cohesion: 0.18
+Nodes (4): ConcurrencyException, UnitOfWork, MenuEntry, 2. Solution yapısı
 
-### Community 91 - "Entities/Clinic: LabValue"
+### Community 91 - "Business/Finance: ChequeRow"
+Cohesion: 0.26
+Nodes (5): ChequeRow, Receipt, Remaining, ChequeService, IChequeService
+
+### Community 92 - "Business/Finance: EntryRow"
+Cohesion: 0.14
+Nodes (14): AccountEntryKind, Cancellation, Examination, Hospitalization, Other, Payment, Preventive, ProductSale (+6 more)
+
+### Community 93 - "DataAccess/Configurations: StockConfigurations.cs"
+Cohesion: 0.18
+Nodes (5): NitrogenTankConfiguration, StockBatchConfiguration, StockItemConfiguration, StockMovementConfiguration, StockWithdrawalPeriodConfiguration
+
+### Community 94 - "Entities/Clinic: Appointment"
+Cohesion: 0.14
+Nodes (14): Appointment, Animal, AnimalId, CancelReason, Complaint, Customer, CustomerId, EndsAt (+6 more)
+
+### Community 95 - "Entities/Clinic: LabValue"
 Cohesion: 0.14
 Nodes (14): LabValue, Code, CriticalHigh, CriticalLow, Decimals, Flag, IsCalculated, ParameterName (+6 more)
 
-### Community 92 - "Entities/Enums: ServicePrice"
-Cohesion: 0.14
-Nodes (14): AnimalGroup, Cattle, Exotic, Horse, Pet, Poultry, SmallRuminant, ServicePrice (+6 more)
+### Community 96 - "UI/Modules/Finance: VetNexus.Business.Finance"
+Cohesion: 0.22
+Nodes (4): VetNexus.Business.Finance, VetNexus.UI.Modules.Finance, AmountInWords, EntryGrid
 
-### Community 93 - "Tests: Role"
-Cohesion: 0.20
-Nodes (7): Role, Administrator, Farmer, Secretary, Veterinarian, AuthServiceTests, Auth
+### Community 97 - "Business/Common: Permission"
+Cohesion: 0.17
+Nodes (9): Permission, DeleteAnimals, EditAnimals, EditCustomers, EditRecords, EditVeterinarians, ExitAnimals, ManageSettings (+1 more)
 
-### Community 94 - "Entities/Reproduction: SyncProtocolRun"
-Cohesion: 0.14
-Nodes (14): SyncProtocol, Description, Name, Steps, SyncProtocolRun, Animal, AnimalId, Protocol (+6 more)
+### Community 98 - "Business/Stock: StockModels.cs"
+Cohesion: 0.22
+Nodes (8): MovementFilter, StockBatchRow, AmountText, IsExpired, Remaining, StockItemDetails, StockMovementRow, AmountText
 
-### Community 95 - "DataAccess/Configurations: PreventiveApplication"
-Cohesion: 0.21
-Nodes (4): BulkApplicationConfiguration, PreventiveApplicationConfiguration, PreventiveProcedureConfiguration, ProductConfiguration
+### Community 99 - "Business/Stock: ReceiveForm"
+Cohesion: 0.15
+Nodes (11): ReceiveForm, Amount, Canister, ExpiresOn, Gtin, LotNo, NitrogenTankId, Packages (+3 more)
 
-### Community 96 - "Business/Common: DateTime"
-Cohesion: 0.18
-Nodes (11): IClock, Now, Today, SystemClock, Now, LabFile, Content, ContentHash (+3 more)
-
-### Community 97 - "Entities/Animals: ExoticAssessment"
+### Community 100 - "Entities/Animals: ExoticAssessment"
 Cohesion: 0.15
 Nodes (13): ExoticAssessment, Animal, AnimalId, BeakCondition, Date, DentalCondition, FeatherCondition, NailCondition (+5 more)
 
-### Community 98 - "Entities/Clinic: DischargeInstruction"
-Cohesion: 0.15
-Nodes (13): DischargeInstruction, Animal, AnimalId, ApprovedAt, ApprovedByVeterinarian, ApprovedByVeterinarianId, CheckupDate, Customer (+5 more)
-
-### Community 99 - "Entities/Enums: SampleType"
+### Community 101 - "Entities/Enums: SampleType"
 Cohesion: 0.15
 Nodes (13): SampleType, ArterialBlood, Blood, Feces, Milk, NasalSwab, Other, Plasma (+5 more)
 
-### Community 100 - "UI/Forms: MainForm.cs"
+### Community 102 - "Entities/Finance: Expense"
+Cohesion: 0.15
+Nodes (13): ExpenseCategory, Fuel, Medicine, Other, Rent, Staff, Expense, Amount (+5 more)
+
+### Community 103 - "Entities/Enums: system_componentmodel"
+Cohesion: 0.15
+Nodes (11): FarmType, Cattle, HorseFarm, Mixed, Poultry, SmallRuminant, Role, Administrator (+3 more)
+
+### Community 104 - "Entities/Messaging: OutgoingMessage"
+Cohesion: 0.15
+Nodes (13): OutgoingMessage, Channel, Customer, CustomerId, Date, FailureReason, IsAutomatic, Recipient (+5 more)
+
+### Community 105 - "Entities/Stock: StockMovement"
+Cohesion: 0.15
+Nodes (13): StockMovement, Amount, Date, Description, SourceId, SourceType, StockBatch, StockBatchId (+5 more)
+
+### Community 106 - "UI/Modules/Clinic: WeekCalendar"
+Cohesion: 0.21
+Nodes (5): CalendarEntry, WeekCalendar, Monday, SelectedRow, Adım 6: Randevular
+
+### Community 107 - "UI/Forms: MainForm.cs"
 Cohesion: 0.20
 Nodes (4): VetNexus.UI.Forms, VetNexus.Business.Identity, DataAccessRegistration, DatabaseCollection
 
-### Community 101 - "UI/Modules/Finance: VetNexus.Business.Finance"
-Cohesion: 0.24
-Nodes (5): VetNexus.Business.Finance, VetNexus.UI.Modules.Finance, MenuGroup, Navigation, EntryGrid
+### Community 108 - "Entities/People: VeterinarianWorkingHour"
+Cohesion: 0.18
+Nodes (6): VeterinarianWorkingHour, Day, EndsAt, StartsAt, Veterinarian, VeterinarianId
 
-### Community 102 - "Entities/Animals: CareCondition"
+### Community 109 - "Business/Preventive: PreventiveForm"
 Cohesion: 0.17
-Nodes (12): CareCondition, Animal, AnimalId, CoolZoneCelsius, Date, Diet, EnclosureSize, HasUvbLamp (+4 more)
+Nodes (11): PreventiveForm, AcceptsPregnancyRisk, Amount, AnimalId, Date, Dose, Note, ProcedureId (+3 more)
 
-### Community 103 - "Entities/Finance: ChequeNote"
+### Community 110 - "Entities/Enums: ClinicEnums.cs"
+Cohesion: 0.17
+Nodes (11): DischargeInstructionStatus, Approved, Draft, SurgeryStatus, Completed, Planned, Started, Urgency (+3 more)
+
+### Community 111 - "Entities/Enums: MessageTemplateType"
+Cohesion: 0.17
+Nodes (11): MessageTemplateType, AppointmentConfirmation, DebtReminder, DischargeInstruction, TestResultReady, VaccineReminder, WithdrawalEnded, MessageTemplate (+3 more)
+
+### Community 112 - "Entities/Finance: ChequeNote"
 Cohesion: 0.17
 Nodes (12): ChequeNote, Amount, BankOrDebtor, Customer, CustomerId, DueDate, PaymentEntry, PaymentEntryId (+4 more)
 
-### Community 104 - "UI/Common: DataGrid"
-Cohesion: 0.24
-Nodes (3): DataGrid, RowColor, RowCount
-
-### Community 107 - "Business/Stock: .Sell()"
-Cohesion: 0.33
-Nodes (5): IStockSaleService, SaleForm, SellableItem, Text, StockSaleService
-
-### Community 108 - "Entities/Animals: Breed"
+### Community 113 - "Business/Clinic: AppointmentForm"
 Cohesion: 0.18
-Nodes (11): Breed, CautionNote, IsLocalBreed, Kind, Name, Size, BreedSize, Giant (+3 more)
+Nodes (11): AppointmentForm, AnimalId, Complaint, CustomerId, Id, IsFieldVisit, Minutes, RowVersion (+3 more)
 
-### Community 109 - "Entities/Enums: system_componentmodel"
+### Community 114 - "Business/People: VeterinarianForm"
 Cohesion: 0.18
-Nodes (8): BiosecurityClass, Clean, Monitored, Suspicious, FieldTaskStatus, Completed, Pending, Postponed
+Nodes (11): VeterinarianForm, CalendarColor, DiplomaNo, Email, FirstName, Id, LastName, Phone (+3 more)
 
-### Community 110 - "Entities/Enums: ProcedureType"
+### Community 115 - "Entities/Enums: ProcedureType"
 Cohesion: 0.18
 Nodes (10): ProcedureType, Care, Checkup, Parasite, Screening, Vaccine, ProductType, Antiparasitic (+2 more)
 
-### Community 111 - "Business/Animals: AnimalRow"
-Cohesion: 0.22
-Nodes (7): AnimalDetails, AnimalEvent, AnimalRow, Age, Reproduction, Status, Warning
+### Community 116 - "docs: docs/ILERLEME.md"
+Cohesion: 0.18
+Nodes (10): Adım 1, Adım 2, Adım 3, Adım 4, Adım kayıtları, Bilinen sorunlar / açık konular, Durum, Hazırlık (+2 more)
 
-### Community 112 - "Business/Finance: AccountEntryKind"
+### Community 117 - "Business/Clinic: AppointmentRow"
+Cohesion: 0.24
+Nodes (7): AppointmentRow, Badge, IsPlanned, Place, Time, ProtocolTaskRow, WeekSchedule
+
+### Community 121 - "DataAccess/Configurations: FieldConfigurations.cs"
+Cohesion: 0.27
+Nodes (3): FieldPlanConfiguration, FieldSettingsConfiguration, FieldTaskConfiguration
+
+### Community 124 - "DataAccess/Seed: .ExoticProcedures()"
 Cohesion: 0.20
-Nodes (10): AccountEntryKind, Cancellation, Examination, Hospitalization, Other, Payment, Preventive, ProductSale (+2 more)
+Nodes (3): LabCatalogData, P, R
 
-### Community 115 - "Entities/Clinic: AntibioticSusceptibility"
+### Community 125 - "Entities/Clinic: AntibioticSusceptibility"
 Cohesion: 0.20
 Nodes (9): AntibioticSusceptibility, Antibiotic, Result, TestResult, TestResultId, SusceptibilityResult, Intermediate, Resistant (+1 more)
 
-### Community 116 - "Entities/Enums: TestType"
+### Community 126 - "Entities/Enums: TestType"
 Cohesion: 0.20
 Nodes (10): TestType, Antibiogram, Biochemistry, BloodGas, Hemogram, Other, RapidTest, Ultrasound (+2 more)
 
-### Community 117 - "Entities/Enums: ServiceType"
+### Community 127 - "Entities/Enums: ServiceType"
 Cohesion: 0.20
 Nodes (10): ServiceType, Examination, Hospitalization, Insemination, LabTest, Other, Parasite, Preventive (+2 more)
 
-### Community 118 - "Entities/Laboratory: LabParameter"
+### Community 128 - "Entities/Enums: MessageStatus"
 Cohesion: 0.20
-Nodes (10): LabParameter, Code, Decimals, Name, Panel, PanelId, ReferenceRanges, SortOrder (+2 more)
+Nodes (8): MessageChannel, Sms, WhatsApp, MessageStatus, Failed, NoConsent, Queued, Sent
 
-### Community 119 - "Entities/Laboratory: LabReferenceRange"
-Cohesion: 0.20
-Nodes (10): LabReferenceRange, AgeGroup, CriticalHigh, CriticalLow, High, Kind, Low, Parameter (+2 more)
-
-### Community 122 - "DataAccess/Seed: LabCatalogData"
+### Community 130 - "Entities/Enums: FieldEnums.cs"
 Cohesion: 0.22
-Nodes (3): LabCatalogData, P, R
+Nodes (8): BiosecurityClass, Clean, Monitored, Suspicious, FieldTaskStatus, Completed, Pending, Postponed
 
-### Community 123 - "Entities/Enums: FinanceEnums.cs"
+### Community 131 - "Entities/Enums: FinanceEnums.cs"
 Cohesion: 0.22
 Nodes (8): ChequeStatus, Bounced, Collected, InPortfolio, EntryType, Debt, Payment, Reversal
 
-### Community 124 - "Entities/Field: FieldPlan"
+### Community 132 - "Entities/Field: FieldPlan"
 Cohesion: 0.22
 Nodes (8): FieldPlan, Date, SeparateSuspiciousTour, Tasks, TotalKm, TotalMinutes, Veterinarian, VeterinarianId
 
-### Community 126 - "Business/Stock: StockBatchRow"
-Cohesion: 0.32
-Nodes (6): DetailLine, StockBatchRow, AmountText, IsExpired, Remaining, StockItemDetails
+### Community 135 - "Business/Stock: StockSaleService"
+Cohesion: 0.39
+Nodes (5): IStockSaleService, SellableItem, Text, StockSaleService, Adım 6: Cari hesap
 
-### Community 128 - "Entities/Enums: SurgeryType"
+### Community 136 - "docs: docs/MIMARI.md"
 Cohesion: 0.25
-Nodes (8): SurgeryType, Caesarean, DentalScaling, ForeignBody, Neutering, Other, SoftTissue, ToothExtraction
+Nodes (6): UnitOfWorkFactory, 10. Bilinçli farklar, 12. Yapay zeka, 7. Bağımlılık yönetimi, 8. Hata yönetimi, 9. Modül uygulama sırası
 
-### Community 129 - "Entities/Finance: PaymentAllocation"
+### Community 137 - "Entities/Finance: PaymentAllocation"
 Cohesion: 0.25
 Nodes (7): PaymentAllocation, Amount, DebtEntry, DebtEntryId, PaymentEntry, PaymentEntryId, SourceTypes
 
-### Community 132 - "Entities/Enums: LabFlag"
-Cohesion: 0.29
-Nodes (7): LabFlag, CriticalHigh, CriticalLow, High, Low, NoReference, Normal
+### Community 138 - "Entities/Reproduction: InseminationSettings"
+Cohesion: 0.25
+Nodes (8): InseminationSettings, CheckMaxDay, CheckMinDay, EstrusRecheckDay, NitrogenRefillIntervalDays, NitrogenWarningDays, WindowMaxHours, WindowMinHours
 
-### Community 133 - "Entities/Enums: RuleType"
+### Community 139 - "Entities/Reproduction: ReproductionParameter"
+Cohesion: 0.25
+Nodes (8): ReproductionParameter, CheckMaxDays, CheckMinDays, DryOffDays, EstrusCycleDays, GestationDays, Kind, PostpartumWaitDays
+
+### Community 142 - "Business/Finance: EntryFilter"
+Cohesion: 0.29
+Nodes (6): EntryFilter, Period, Custom, ThisMonth, ThisWeek, Today
+
+### Community 145 - "Entities/Enums: AnimalGroup"
+Cohesion: 0.29
+Nodes (7): AnimalGroup, Cattle, Exotic, Horse, Pet, Poultry, SmallRuminant
+
+### Community 146 - "Entities/Enums: RuleType"
 Cohesion: 0.29
 Nodes (7): RuleType, AgeBased, Campaign, EventBased, Manual, Periodic, Seasonal
 
-### Community 134 - "Entities/Finance: Expense"
+### Community 147 - "Entities/Finance: ServicePrice"
 Cohesion: 0.29
-Nodes (7): Expense, Amount, Category, Date, Description, DocumentNo, PaymentMethod
+Nodes (7): ServicePrice, AnimalGroup, Procedure, ProcedureId, Service, UnitPrice, ValidFrom
 
-### Community 135 - "Entities/Reproduction: Bull"
+### Community 148 - "Entities/Reproduction: Bull"
 Cohesion: 0.29
 Nodes (7): Bull, BreedName, Kind, Name, Note, ProductionCentre, RegistryNo
 
-### Community 136 - "Entities/Stock: StockWithdrawalPeriod"
+### Community 149 - "Entities/Stock: StockWithdrawalPeriod"
 Cohesion: 0.29
 Nodes (7): StockWithdrawalPeriod, EggDays, Kind, MeatDays, MilkDays, StockItem, StockItemId
 
-### Community 139 - "Business/Finance: Period"
+### Community 150 - "Entities/Enums: AppointmentStatus"
 Cohesion: 0.33
-Nodes (5): Period, Custom, ThisMonth, ThisWeek, Today
+Nodes (6): AppointmentStatus, Arrived, Cancelled, Completed, NoShow, Planned
 
-### Community 140 - "Entities/Enums: FieldTaskType"
+### Community 151 - "Entities/Enums: FieldTaskType"
 Cohesion: 0.33
 Nodes (6): FieldTaskType, Appointment, Collection, Preventive, Reproduction, Surveillance
 
-### Community 141 - "Entities/Enums: ExpenseCategory"
-Cohesion: 0.33
-Nodes (6): ExpenseCategory, Fuel, Medicine, Other, Rent, Staff
-
-### Community 142 - "Entities/Enums: PaymentMethod"
+### Community 152 - "Entities/Enums: PaymentMethod"
 Cohesion: 0.33
 Nodes (6): PaymentMethod, Card, Cash, Cheque, PromissoryNote, Transfer
 
-### Community 143 - "Entities/Enums: FarmType"
+### Community 153 - "Entities/Enums: MatchConfidence"
 Cohesion: 0.33
-Nodes (6): FarmType, Cattle, HorseFarm, Mixed, Poultry, SmallRuminant
+Nodes (6): MatchConfidence, Exact, High, Low, Medium, None
 
-### Community 147 - "desktop: desktop/README.md"
+### Community 155 - "Entities/Enums: PanelType"
+Cohesion: 0.40
+Nodes (5): PanelType, Biochemistry, BloodGasElectrolyte, Custom, Hemogram
+
+### Community 156 - "desktop: desktop/README.md"
 Cohesion: 0.50
 Nodes (3): Gerekenler, Testler, Çalıştırma
 
+### Community 157 - "Business/Animals: AnimalModels.cs"
+Cohesion: 0.83
+Nodes (3): AnimalDetails, AnimalEvent, DetailLine
+
+### Community 158 - "Business/Finance: AccountListFilter"
+Cohesion: 0.50
+Nodes (4): AccountListFilter, All, Overdue, WithBalance
+
+### Community 159 - "docs: CurrentUser"
+Cohesion: 0.67
+Nodes (3): CurrentUser, 9. Web'e özgü kısımlar ve masaüstü karşılıkları, 6. Giriş ve yetki
+
 ## Knowledge Gaps
-- **1252 isolated node(s):** `Search`, `Kind`, `FarmId`, `CustomerId`, `IncludeInactive` (+1247 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1322 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1299 isolated node(s):** `Search`, `Kind`, `FarmId`, `CustomerId`, `IncludeInactive` (+1294 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1373 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BaseEntity` connect `Entities/Clinic: BaseEntity` to `DataAccess/Seed: DemoDataBuilder`, `Entities/Finance: PaymentAllocation`, `Entities/Finance: Expense`, `Entities/Reproduction: Bull`, `Entities/Stock: StockWithdrawalPeriod`, `Entities/Preventive: PreventiveApplication`, `Entities/Messaging: OutgoingMessage`, `Entities/Reproduction: ReproductionRecord`, `Entities/Clinic: TestResult`, `Entities/People: Customer`, `Entities/People: Veterinarian`, `Entities/Preventive: PreventiveProcedure`, `Entities/Animals: ExoticAnimal`, `Entities/Clinic: ConsentForm`, `Entities/Animals: RegisteredAnimal`, `Entities/Clinic: Treatment`, `Entities/Clinic: Hospitalization`, `Entities/Laboratory: DeviceProfile`, `Entities/Stock: StockMovement`, `Entities/Clinic: Examination`, `docs: docs/MIMARI.md`, `Entities/Reproduction: Reproduction.cs`, `Business/Finance: Guid`, `Entities/Laboratory: IncomingResult`, `Entities/Stock: StockItem`, `Entities/Clinic: Surgery`, `Entities/Reproduction: SyncProtocolStep`, `Entities/Field: FieldSettings`, `Entities/Finance: AccountEntry`, `Entities/Reproduction: SyncProtocolTask`, `Entities/Stock: StockBatch`, `Entities/Field: FieldTask`, `Entities/Laboratory: Sample`, `Entities/People: Farm`, `Entities/Animals: MoltRecord`, `Entities/Clinic: LabValue`, `Entities/Enums: ServicePrice`, `Entities/Reproduction: SyncProtocolRun`, `Business/Common: DateTime`, `Entities/Animals: ExoticAssessment`, `Entities/Clinic: DischargeInstruction`, `Entities/Animals: CareCondition`, `Entities/Finance: ChequeNote`, `Entities/Animals: Breed`, `Entities/Clinic: AntibioticSusceptibility`, `Entities/Laboratory: LabParameter`, `Entities/Laboratory: LabReferenceRange`, `Entities/Field: FieldPlan`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
+- **Why does `BaseEntity` connect `Entities/People: BaseEntity` to `Business/Stock: Guid`, `Entities/Field: FieldPlan`, `Entities/Preventive: PreventiveProcedure`, `Entities/Finance: PaymentAllocation`, `Entities/Reproduction: InseminationSettings`, `Entities/Preventive: PreventiveApplication`, `Entities/Reproduction: ReproductionParameter`, `Entities/Clinic: DischargeInstruction`, `Entities/Finance: ServicePrice`, `Entities/Reproduction: Bull`, `Entities/Stock: StockWithdrawalPeriod`, `Entities/Laboratory: DeviceProfile`, `Entities/Reproduction: ReproductionRecord`, `Entities/Clinic: Examination`, `Entities/People: Customer`, `Entities/Animals: CareCondition`, `Entities/Clinic: Surgery`, `Entities/Clinic: TestResult`, `Entities/Animals: WeightMeasurement`, `Entities/Animals: ExoticAnimal`, `Entities/Clinic: ConsentForm`, `Entities/Animals: RegisteredAnimal`, `Entities/Clinic: Treatment`, `Entities/Laboratory: LabParameter`, `Entities/People: Veterinarian`, `Entities/Stock: StockItem`, `Entities/Laboratory: IncomingResult`, `Entities/Reproduction: SyncProtocolRun`, `Entities/Reproduction: SyncProtocolStep`, `Entities/Field: FieldSettings`, `Entities/Finance: AccountEntry`, `Entities/Reproduction: SyncProtocolTask`, `Entities/Stock: StockBatch`, `Business/Clinic: DateTime`, `Entities/Field: FieldTask`, `Entities/Laboratory: Sample`, `Entities/People: Farm`, `Entities/Clinic: Appointment`, `Entities/Clinic: LabValue`, `Entities/Animals: ExoticAssessment`, `Entities/Finance: Expense`, `Entities/Messaging: OutgoingMessage`, `Entities/Stock: StockMovement`, `Entities/People: VeterinarianWorkingHour`, `Entities/Enums: MessageTemplateType`, `Entities/Finance: ChequeNote`, `Entities/Clinic: AntibioticSusceptibility`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **What connects `Search`, `Kind`, `FarmId` to the rest of the system?**
-  _1252 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `DataAccess/Seed: DemoDataBuilder` be split into smaller, more focused modules?**
-  _Cohesion score 0.05352112676056338 - nodes in this community are weakly interconnected._
-- **Why does `EntityConfiguration` connect `DataAccess/Configurations: EntityConfiguration` to `Business/Finance: ServicePriceForm`, `DataAccess/Configurations: PeopleConfigurations.cs`, `Business/People: FarmForm`, `Business/People: VeterinarianForm`, `DataAccess/Configurations: OOP kavramları nerede`, `Business/People: Customer`, `DataAccess/Configurations: ClinicConfigurations.cs`, `DataAccess/Configurations: .UsedBy()`, `DataAccess/Configurations: ReproductionConfigurations.cs`, `DataAccess/Configurations: EntityTypeBuilder`, `DataAccess/Configurations: VetNexus.DataAccess.Configurations`, `Business/Finance: Guid`, `DataAccess/Configurations: AnimalConfigurations.cs`, `DataAccess/Configurations: PreventiveApplication`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
-- **Should `UI/Common: AnimalsPage` be split into smaller, more focused modules?**
-  _Cohesion score 0.12442396313364056 - nodes in this community are weakly interconnected._
-- **Why does `OOP kavramları nerede` connect `DataAccess/Configurations: OOP kavramları nerede` to `UI/Common: AnimalsPage`, `.: AnimalDialog`, `UI/Common: EditDialog`, `Business/Identity: AuthService`, `UI: .Main()`, `Business/Common: Permission`, `DataAccess/Configurations: EntityConfiguration`, `Business/People: Customer`, `docs: docs/MIMARI.md`, `Business/Animals: Result`, `Business/Animals: AnimalService`, `Business/Common: ServiceBase`, `Business/Finance: Guid`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
-- **Should `.: AnimalDialog` be split into smaller, more focused modules?**
-  _Cohesion score 0.12220205686630368 - nodes in this community are weakly interconnected._
+  _1299 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `.: AppointmentDialog` be split into smaller, more focused modules?**
+  _Cohesion score 0.06858826004628656 - nodes in this community are weakly interconnected._
+- **Why does `OOP kavramları nerede` connect `DataAccess/Configurations: OOP kavramları nerede` to `.: AppointmentDialog`, `Tests: ServiceTest`, `Business/Stock: Guid`, `UI/Common: 4. Web → masaüstü eşleme`, `.: EditDialog`, `DataAccess/Configurations: EntityConfiguration`, `UI: .Main()`, `Business/Identity: AuthService`, `Business/Animals: RegisteredAnimal`, `Business/People: IReadOnlyList`, `Business/Animals: ServiceBase`, `DataAccess/Repositories: UnitOfWork`, `docs: CurrentUser`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Should `UI/Common: VeterinariansPage` be split into smaller, more focused modules?**
+  _Cohesion score 0.051106639839034206 - nodes in this community are weakly interconnected._
+- **Why does `EntityConfiguration` connect `DataAccess/Configurations: EntityConfiguration` to `DataAccess/Configurations: VetNexus.DataAccess.Configurations`, `DataAccess/Configurations: OOP kavramları nerede`, `DataAccess/Configurations: ExtraCatalogData`, `DataAccess/Configurations: LaboratoryConfigurations.cs`, `DataAccess/Configurations: StockConfigurations.cs`, `DataAccess/Configurations: ReproductionConfigurations.cs`, `DataAccess/Configurations: FieldConfigurations.cs`, `DataAccess/Configurations: EntityTypeBuilder`, `DataAccess/Configurations: AnimalConfigurations.cs`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Should `Business/Stock: Guid` be split into smaller, more focused modules?**
+  _Cohesion score 0.08831306187202538 - nodes in this community are weakly interconnected._

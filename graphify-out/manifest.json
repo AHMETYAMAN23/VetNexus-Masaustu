@@ -498,10 +498,10 @@
     "semantic_hash": "f39fc76daffe1ed819cd703161a7fde6"
   },
   "desktop/VetNexus.UI/Common/Navigation.cs": {
-    "mtime": 1797844309.40411,
-    "seen": 1797844418.6197937,
-    "ast_hash": "cab29301c9c970340588c5aa9eed08d2",
-    "semantic_hash": "cab29301c9c970340588c5aa9eed08d2"
+    "mtime": 1797845227.9403033,
+    "seen": 1797845312.2050037,
+    "ast_hash": "2433ce7193ea95f7426d1fde86ee7cac",
+    "semantic_hash": "2433ce7193ea95f7426d1fde86ee7cac"
   },
   "desktop/VetNexus.UI/Common/Theme.cs": {
     "mtime": 1797840649.2790053,
@@ -534,10 +534,10 @@
     "semantic_hash": "5239a7586b7a9b9bc851978b3cebaa86"
   },
   "desktop/VetNexus.UI/VetNexus.UI.csproj": {
-    "mtime": 1797840662.9613194,
-    "seen": 1797840739.5598366,
-    "ast_hash": "e67a1cc5161c2e5bd828c8ea74a2aa6a",
-    "semantic_hash": "e67a1cc5161c2e5bd828c8ea74a2aa6a"
+    "mtime": 1797845037.1152692,
+    "seen": 1797845312.2050037,
+    "ast_hash": "e02cc4e83b3f94b204f2846d06e5a0b0",
+    "semantic_hash": "e02cc4e83b3f94b204f2846d06e5a0b0"
   },
   "desktop/VetNexus.sln": {
     "mtime": 1797838281.2499993,
@@ -558,16 +558,16 @@
     "semantic_hash": "c895d542ed91d5cc591c0e38845e658a"
   },
   "docs/ILERLEME.md": {
-    "mtime": 1797844414.384037,
-    "seen": 1797844418.6197937,
-    "ast_hash": "007d3c00251039e788a4e720a024158a",
-    "semantic_hash": "007d3c00251039e788a4e720a024158a"
+    "mtime": 1797845308.645443,
+    "seen": 1797845312.2050037,
+    "ast_hash": "b2535546655b3f9a02e9e96d7b91fd99",
+    "semantic_hash": "b2535546655b3f9a02e9e96d7b91fd99"
   },
   "docs/MIMARI.md": {
-    "mtime": 1797844414.384037,
-    "seen": 1797844418.6197937,
-    "ast_hash": "a597bf813bd94b625a624fe2d462618b",
-    "semantic_hash": "a597bf813bd94b625a624fe2d462618b"
+    "mtime": 1797845308.645443,
+    "seen": 1797845312.2050037,
+    "ast_hash": "82649a8ed0ef2a78a2600f4638f8ac73",
+    "semantic_hash": "82649a8ed0ef2a78a2600f4638f8ac73"
   },
   "desktop/VetNexus.UI/Common/TurkishLocalizer.cs": {
     "mtime": 1797840649.2817442,
@@ -822,10 +822,10 @@
     "semantic_hash": "3d8cfb00d762f8d448c1a2ea19edb07c"
   },
   "desktop/VetNexus.UI/Modules/Animals/AnimalsPage.cs": {
-    "mtime": 1797843613.1577158,
-    "seen": 1797844418.6197937,
-    "ast_hash": "40a386c6ab41baf64543048544ed1c2b",
-    "semantic_hash": "40a386c6ab41baf64543048544ed1c2b"
+    "mtime": 1797844960.2384927,
+    "seen": 1797845312.2050037,
+    "ast_hash": "40f594aa864c42560b58ef1e60f88e4a",
+    "semantic_hash": "40f594aa864c42560b58ef1e60f88e4a"
   },
   "desktop/VetNexus.UI/Modules/Animals/MeasurementDialogs.cs": {
     "mtime": 1797843613.1567135,
@@ -922,5 +922,101 @@
     "seen": 1797844418.6197937,
     "ast_hash": "5c0c0f73aa560c19b808fffccaeac5d5",
     "semantic_hash": "5c0c0f73aa560c19b808fffccaeac5d5"
+  },
+  "desktop/VetNexus.Business/Clinic/AppointmentModels.cs": {
+    "mtime": 1797845227.8675296,
+    "seen": 1797845312.2050037,
+    "ast_hash": "033a4e98634b5faf5ac10d0019c0abc9",
+    "semantic_hash": "033a4e98634b5faf5ac10d0019c0abc9"
+  },
+  "desktop/VetNexus.Business/Clinic/AppointmentService.cs": {
+    "mtime": 1797845227.8708422,
+    "seen": 1797845312.2050037,
+    "ast_hash": "493b621682d29f51ca59800f1b5b504a",
+    "semantic_hash": "493b621682d29f51ca59800f1b5b504a"
+  },
+  "desktop/VetNexus.Business/Clinic/VeterinarianAgenda.cs": {
+    "mtime": 1797845227.8675296,
+    "seen": 1797845312.2050037,
+    "ast_hash": "8323ed1e074780dd6bd1250a3b9fc7fa",
+    "semantic_hash": "8323ed1e074780dd6bd1250a3b9fc7fa"
+  },
+  "desktop/VetNexus.Business/Finance/ServiceBilling.cs": {
+    "mtime": 1797844960.1611583,
+    "seen": 1797845312.2050037,
+    "ast_hash": "452b735c7c062b95ca963b5c41309432",
+    "semantic_hash": "452b735c7c062b95ca963b5c41309432"
+  },
+  "desktop/VetNexus.Business/Preventive/PreventiveCalendar.cs": {
+    "mtime": 1797844960.165153,
+    "seen": 1797845312.2050037,
+    "ast_hash": "101e514af582d596a9bcf7449d74d984",
+    "semantic_hash": "101e514af582d596a9bcf7449d74d984"
+  },
+  "desktop/VetNexus.Business/Preventive/PreventiveModels.cs": {
+    "mtime": 1797844960.1611583,
+    "seen": 1797845312.2050037,
+    "ast_hash": "6e9b359ad3c734da3edf3fe75062ddaf",
+    "semantic_hash": "6e9b359ad3c734da3edf3fe75062ddaf"
+  },
+  "desktop/VetNexus.Business/Preventive/PreventiveService.cs": {
+    "mtime": 1797844960.165153,
+    "seen": 1797845312.2050037,
+    "ast_hash": "56886e4c6c55bc3722fa3d617101cb9b",
+    "semantic_hash": "56886e4c6c55bc3722fa3d617101cb9b"
+  },
+  "desktop/VetNexus.Business/Preventive/ScheduleRules.cs": {
+    "mtime": 1797844960.1611583,
+    "seen": 1797845312.2050037,
+    "ast_hash": "9d4ce45d229abbcf9ee023a3f36375b2",
+    "semantic_hash": "9d4ce45d229abbcf9ee023a3f36375b2"
+  },
+  "desktop/VetNexus.Tests/AppointmentServiceTests.cs": {
+    "mtime": 1797845269.3136556,
+    "seen": 1797845312.2050037,
+    "ast_hash": "cad2676eff989a7c5f464bbfd0c60fce",
+    "semantic_hash": "cad2676eff989a7c5f464bbfd0c60fce"
+  },
+  "desktop/VetNexus.Tests/PreventiveServiceTests.cs": {
+    "mtime": 1797845006.7218354,
+    "seen": 1797845312.2050037,
+    "ast_hash": "5c3c2a15c0c00d477fe5604c422ecd73",
+    "semantic_hash": "5c3c2a15c0c00d477fe5604c422ecd73"
+  },
+  "desktop/VetNexus.Tests/ScheduleRuleTests.cs": {
+    "mtime": 1797844960.165153,
+    "seen": 1797845312.2050037,
+    "ast_hash": "ff962aeb468dbc74bbcd660763ca308a",
+    "semantic_hash": "ff962aeb468dbc74bbcd660763ca308a"
+  },
+  "desktop/VetNexus.UI/Modules/Clinic/AppointmentDialogs.cs": {
+    "mtime": 1797845227.872746,
+    "seen": 1797845312.2050037,
+    "ast_hash": "13318fcd8e335f838084dc58b7715830",
+    "semantic_hash": "13318fcd8e335f838084dc58b7715830"
+  },
+  "desktop/VetNexus.UI/Modules/Clinic/AppointmentsPage.cs": {
+    "mtime": 1797845227.872746,
+    "seen": 1797845312.2050037,
+    "ast_hash": "781ba6d5843b5a81de62aa011b0baa3a",
+    "semantic_hash": "781ba6d5843b5a81de62aa011b0baa3a"
+  },
+  "desktop/VetNexus.UI/Modules/Clinic/WeekCalendar.cs": {
+    "mtime": 1797845227.8708422,
+    "seen": 1797845312.2050037,
+    "ast_hash": "9484dc34abc2c237f8fa4acb28616ee9",
+    "semantic_hash": "9484dc34abc2c237f8fa4acb28616ee9"
+  },
+  "desktop/VetNexus.UI/Modules/Preventive/PreventiveDialogs.cs": {
+    "mtime": 1797844960.165153,
+    "seen": 1797845312.2050037,
+    "ast_hash": "d971acaeaaf48d8192ede565fdc2b91f",
+    "semantic_hash": "d971acaeaaf48d8192ede565fdc2b91f"
+  },
+  "desktop/VetNexus.UI/Modules/Preventive/PreventivePage.cs": {
+    "mtime": 1797844960.165153,
+    "seen": 1797845312.2050037,
+    "ast_hash": "cd4603d6b0be3f296caa61f250bb7085",
+    "semantic_hash": "cd4603d6b0be3f296caa61f250bb7085"
   }
 }
