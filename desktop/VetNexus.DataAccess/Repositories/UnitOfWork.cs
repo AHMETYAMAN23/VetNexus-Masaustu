@@ -13,8 +13,11 @@ public sealed class UnitOfWork(VetNexusDbContext context) : IUnitOfWork
 
     public void ExpectVersion(BaseEntity entity, byte[]? rowVersion)
     {
-        if (rowVersion is { Length: > 0 })
-            context.Entry(entity).Property(e => e.RowVersion).OriginalValue = rowVersion;
+        if (rowVersion is not { Length: > 0 }) return;
+        var entry = context.Entry(entity);
+        entry.Property(e => e.RowVersion).OriginalValue = rowVersion;
+        // Yalnız alt kayıtlar değişse de (örneğin arınma süreleri) ana kaydın sürümü denetlensin ve artsın.
+        entry.Property(e => e.UpdatedAt).IsModified = true;
     }
 
     public void SaveChanges()
