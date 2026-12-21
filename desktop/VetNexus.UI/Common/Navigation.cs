@@ -1,6 +1,7 @@
 using VetNexus.UI.Modules.Animals;
 using VetNexus.UI.Modules.Finance;
 using VetNexus.UI.Modules.People;
+using VetNexus.UI.Modules.Preventive;
 using VetNexus.UI.Modules.Stock;
 
 namespace VetNexus.UI.Common;
@@ -21,6 +22,8 @@ public static class Navigation
             new MenuEntry("Müşteriler", typeof(CustomersPage)),
             new MenuEntry("İşletmeler", typeof(FarmsPage)),
             new MenuEntry("Hayvanlar", typeof(AnimalsPage))),
+        new("Klinik",
+            new MenuEntry("Koruyucu hekimlik", typeof(PreventivePage))),
         new("Finans",
             new MenuEntry("Cari hesap", typeof(AccountsPage)),
             new MenuEntry("Hesap hareketleri", typeof(AccountEntriesPage)),

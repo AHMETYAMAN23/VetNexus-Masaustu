@@ -1,6 +1,8 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
 using VetNexus.Business.People;
+using VetNexus.Business.Preventive;
+using VetNexus.UI.Modules.Preventive;
 
 namespace VetNexus.UI.Modules.Animals;
 
@@ -14,19 +16,20 @@ public sealed class AnimalsPage : ModulePage
     private readonly IFarmService _farms;
     private readonly ICustomerService _customers;
     private readonly IVeterinarianService _veterinarians;
+    private readonly IPreventiveService _preventive;
     private readonly Guid? _currentVeterinarianId;
-    private readonly DataGrid _grid = new(), _info = new(), _history = new();
+    private readonly DataGrid _grid = new(), _info = new(), _history = new(), _schedule = new();
     private readonly SearchControl _search;
     private readonly Choice<AnimalKind?> _kind;
     private readonly Choice<Guid?> _farm;
     private readonly CheckEdit _includeInactive;
-    private readonly SimpleButton _edit, _weight, _deaths, _exit;
+    private readonly SimpleButton _edit, _weight, _preventiveApply, _deaths, _exit;
 
     public AnimalsPage(IAnimalService service, IAnimalExitService exits, IAnimalSeriesService series, IAnimalMeasurementService measurements,
-        IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, ICurrentUser user) : base("Hayvanlar")
+        IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, IPreventiveService preventive, ICurrentUser user) : base("Hayvanlar")
     {
         (_service, _exits, _series, _measurements) = (service, exits, series, measurements);
-        (_farms, _customers, _veterinarians) = (farms, customers, veterinarians);
+        (_farms, _customers, _veterinarians, _preventive) = (farms, customers, veterinarians, preventive);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
         var canEdit = user.Can(Permission.EditAnimals);
 
@@ -34,6 +37,7 @@ public sealed class AnimalsPage : ModulePage
         Command("Seri ekle", () => Open(new AnimalSeriesDialog(_series, _service, _farms, _farm!.Value)), visible: canEdit);
         _edit = Command("Düzenle", Edit, visible: canEdit);
         _weight = Command("Kilo ekle", () => WithSelected<AnimalRow>(_grid, a => Open(new WeightDialog(_measurements, _veterinarians, a, _currentVeterinarianId))), visible: canEdit);
+        _preventiveApply = Command("Koruyucu uygula", ApplyPreventive, visible: user.Can(Permission.EditRecords));
         _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: canEdit);
         _exit = Command("Kayıttan çıkar", () => WithSelected<AnimalRow>(_grid, a => Open(new AnimalExitDialog(_exits, _farms, a))), visible: user.Can(Permission.ExitAnimals));
         Command("Kalıcı sil", Delete, ButtonKind.Danger, user.Can(Permission.DeleteAnimals));
@@ -71,6 +75,8 @@ public sealed class AnimalsPage : ModulePage
         var tabs = Tabs();
         Tab(tabs, "Künye", _info);
         Tab(tabs, "Geçmiş", _history);
+        Tab(tabs, "Koruyucu takvim", _schedule);
+        PreventivePage.ScheduleColumns(_schedule, withAnimal: false);
         Body.Controls.Add(Split(_grid, tabs, 420));
         Body.Controls.Add(filters);
     }
@@ -89,22 +95,32 @@ public sealed class AnimalsPage : ModulePage
     private void ShowSelected()
     {
         var row = _grid.Selected<AnimalRow>();
-        _edit.Enabled = _exit.Enabled = row is { IsActive: true };
+        _edit.Enabled = _exit.Enabled = _preventiveApply.Enabled = row is { IsActive: true };
         _weight.Enabled = row is { IsActive: true, Kind: not AnimalKind.Chicken };
         _deaths.Enabled = row is { IsActive: true, Kind: AnimalKind.Chicken };
         if (row is null)
         {
             _info.SetRows<DetailLine>([]);
             _history.SetRows<AnimalEvent>([]);
+            _schedule.SetRows<PreventiveRow>([]);
             return;
         }
 
-        Fetch(() => _service.GetDetails(row.Id), details =>
+        Fetch(() => (_service.GetDetails(row.Id), _preventive.AnimalSchedule(row.Id)), data =>
         {
+            var (details, schedule) = data;
             _info.SetRows(details.IsSuccess ? details.Value.Info : []);
             _history.SetRows(details.IsSuccess ? details.Value.History : []);
+            _schedule.SetRows(schedule);
         });
     }
+
+    private void ApplyPreventive() => WithSelected<AnimalRow>(_grid, row =>
+    {
+        var options = _preventive.GetApplyOptions(row.Id);
+        if (options.IsSuccess) Open(new PreventiveApplyDialog(_preventive, row.Id, options.Value, _schedule.Selected<PreventiveRow>()?.ProcedureId, _currentVeterinarianId));
+        else Dialogs.Error(FindForm(), options.Message);
+    });
 
     private void AddAnimal() => Open(new AnimalDialog(_service, _farms, _customers, new AnimalForm { Kind = _kind.Value ?? AnimalKind.Cattle, FarmId = _farm.Value }));
 
