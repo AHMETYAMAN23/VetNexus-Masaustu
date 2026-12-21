@@ -28,8 +28,8 @@ Roller (`Core/Enums/Rol.cs`): **Yönetici, Veteriner, Sekreter, Çiftçi**.
 
 Giriş: `KimlikServisi.GirisYapAsync` `Kullanicilar` tablosunda kullanıcı adını arar, PBKDF2-SHA256 (310.000 tur,
 32 bayt tuz) ile parolayı doğrular; hatalıysa "Kullanıcı adı veya parola hatalı." döner. Demo kullanıcılar
-(`DemoKullanicilar`): `yonetici`/`<parola>` (Yönetici), `dr.ayse`/`<parola>` ve `dr.mehmet`/`<parola>`
-(Veteriner, bir veteriner kaydına bağlı), `sekreter`/`<parola>` (Sekreter). Çiftçi rolünde demo kullanıcı yoktur.
+(`DemoKullanicilar`): `yonetici` (Yönetici), `dr.ayse` ve `dr.mehmet`
+(Veteriner, bir veteriner kaydına bağlı), `sekreter` (Sekreter). Çiftçi rolünde demo kullanıcı yoktur.
 
 Parola değiştirme servisi vardır (`SifreDegistirAsync`: mevcut parola doğrulanır, yeni parola en az 6 karakter);
 **web arayüzünde bu ekranı açan bir sayfa yoktur**.
@@ -493,7 +493,7 @@ skorları; bölgesel risk haritası; ATS CSV dışa aktarımı.
 - VARSAYIM: Web'de parola değiştirme servisi var ama arayüzü yok; masaüstünde görev dosyası gereği ekran eklenecek.
 - VARSAYIM: Web'de kullanıcı yönetimi ekranı yok; demo kullanıcılar koddan gelir. Masaüstünde ayrı kullanıcı yönetimi
   ekranı eklenmeyecek.
-- VARSAYIM: Görev dosyası seed için `admin` / `<parola>` ister; web'in demo kullanıcıları (`yonetici`, `dr.ayse`,
+- VARSAYIM: Görev dosyası seed için `admin` hesabı ister; web'in demo kullanıcıları (`yonetici`, `dr.ayse`,
   `dr.mehmet`, `sekreter`) da korunacak.
 - VARSAYIM: Görev dosyası şifre için BCrypt ister; web PBKDF2 kullanır. Masaüstünde BCrypt kullanılacak (bilinçli fark).
 - VARSAYIM: Görev dosyası `BaseEntity` alanlarını İngilizce (`CreatedAt`, `UpdatedAt`, `IsDeleted`) ister; web'de

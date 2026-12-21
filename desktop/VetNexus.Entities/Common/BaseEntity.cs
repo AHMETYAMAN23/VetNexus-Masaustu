@@ -1,4 +1,4 @@
-namespace VetNexus.Entities.Common;
+namespace VetNexus.Entities;
 
 /// <summary>Bütün varlıkların ortak alanları.</summary>
 public abstract class BaseEntity

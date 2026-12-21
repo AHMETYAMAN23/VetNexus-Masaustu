@@ -11,4 +11,10 @@
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="QuestPDF" Version="2025.7.4" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Include="Microsoft.EntityFrameworkCore" />
+    <Using Include="VetNexus.Business.Common" />
+    <Using Include="VetNexus.DataAccess.Repositories" />
+    <Using Include="VetNexus.Entities" />
+  </ItemGroup>
 </Project>

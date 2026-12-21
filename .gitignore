@@ -5,3 +5,13 @@ obj/
 *.user
 graphify-out/cache/
 TestResults/
+
+# Bağlantı dizesi, parola ve API anahtarı içeren yerel ayarlar
+appsettings.json
+
+# graphify yerel dosyaları
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+
+# Bu bilgisayara özgü Claude Code ayarları
+.claude/

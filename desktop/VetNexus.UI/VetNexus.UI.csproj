@@ -10,7 +10,6 @@
   <ItemGroup>
     <ProjectReference Include="..\VetNexus.Business\VetNexus.Business.csproj" />
     <ProjectReference Include="..\VetNexus.Entities\VetNexus.Entities.csproj" />
-    <InternalsVisibleTo Include="VetNexus.Tests" />
   </ItemGroup>
   <ItemGroup>
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
@@ -22,5 +21,10 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="VetNexus.Business.Common" />
+    <Using Include="VetNexus.Entities" />
+    <Using Include="VetNexus.UI.Common" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,8 @@
 # VetNexus Masaüstü: Mimari
 
 Kaynak: `docs/ANALIZ.md`. Kapsam kararı (kullanıcı, 21.12.2026): **tam kapsam**. Saha planı, laboratuvar, antibiyogram ve
-egzotik dahil bütün modüller taşınır; yapay zeka (LLM, ML.NET) ve ses kapsam dışıdır (bkz. bölüm 10).
+egzotik dahil bütün modüller taşınır; ses kapsam dışıdır. Proje dönem projesi föyüne uyar (`docs/FOY_UYUM.md`): föy
+**DevExpress** ve **yapay zeka** desteğini zorunlu tuttuğu için ikisi de kapsamdadır (bölüm 12).
 
 ## 1. Teknolojiler
 
@@ -12,8 +13,10 @@ egzotik dahil bütün modüller taşınır; yapay zeka (LLM, ML.NET) ve ses kaps
 | Veritabanı | SQL Server LocalDB (`(localdb)\MSSQLLocalDB`, veritabanı `VetNexusDesktop`) |
 | Parola | BCrypt.Net-Next |
 | Bağımlılık yönetimi | Microsoft.Extensions.DependencyInjection |
-| PDF | QuestPDF (web'de de kullanılıyor) |
-| Grafik | LiveChartsCore.SkiaSharpView.WinForms |
+| Arayüz | DevExpress WinForms 26.1 (`XtraForm`, `GridControl`, `LayoutControl`, `XtraEditors`) |
+| Rapor, PDF, Excel | DevExpress XtraReports |
+| Grafik | DevExpress `ChartControl` |
+| Yapay zeka | `HttpClient` ile Ollama (yerel) ya da Gemini (bulut) |
 
 ## 2. Solution yapısı
 
@@ -22,8 +25,8 @@ desktop/
 ├── VetNexus.sln
 ├── VetNexus.Entities/     entity sınıfları, enum'lar (Türkçe görünen adlarıyla), saf değer tipleri
 ├── VetNexus.DataAccess/   VetNexusDbContext, Fluent API konfigürasyonları, migration'lar, Repository, UnitOfWork, seed
-├── VetNexus.Business/     servisler, iş kuralları, DTO'lar, Result, PDF raporları, DI kaydı
-├── VetNexus.UI/           giriş formu, ana form, modül sayfaları (UserControl), dialoglar, Theme
+├── VetNexus.Business/     servisler, iş kuralları, DTO'lar, Result, yapay zeka, DI kaydı
+├── VetNexus.UI/           giriş formu, ana form, modül sayfaları, dialoglar, XtraReport raporları, Theme
 └── VetNexus.Tests/        xUnit: iş kuralı ve LocalDB senaryo testleri, ekran açılış testleri
 ```
 
@@ -35,7 +38,7 @@ görür; `DataAccess` projesini **göremez**. Bu kural yalnız sözleşme değil
 |---|---|---|
 | Entities | Veri şekli, enum, `BaseEntity` | Veritabanı, iş akışı |
 | DataAccess | Eşleme, sorgu altyapısı, kayıt zaman damgası, yumuşak silme süzgeci, seed | İş kuralı |
-| Business | Doğrulama, hesap, durum geçişi, yetki, rapor üretimi | Kontrol, mesaj kutusu |
+| Business | Doğrulama, hesap, durum geçişi, yetki, rapor verisi, yapay zeka istemcileri | Kontrol, mesaj kutusu |
 | UI | Gösterim, veri girişi, servis çağrısı | Sorgu, kural |
 
 `VetNexus.Tests` görev dosyasındaki dört projeye ek olarak konmuştur: her modülün "ekle → listele → düzenle → sil"
@@ -49,12 +52,16 @@ senaryosu ve hesap kuralları bununla doğrulanır.
   tek context bayat veri ve başarısız kayıttan sonra kirli izleme üretir; bu yüzden context form ömrüne bağlanmaz.
 - **Repository<T>:** `Query()`, `Find()`, `Add()`, `Remove()`. Varlığa özel depo gerekmedikçe eklenmez.
 - **Result / Result<T>:** servisler iş hatasında exception fırlatmaz; Türkçe mesaj ve alan bazlı hata sözlüğü döner.
-  Dialoglar alan hatalarını `ErrorProvider` ile ilgili kontrolün yanında gösterir.
+  Dialoglar alan hatalarını `DXErrorProvider` ile ilgili kontrolün yanında gösterir.
 - **Ortak iş yardımcıları** (aynı UnitOfWork içinde çalışır, böylece tek işlemde kaydolur): `StockLedger` (FEFO düşüm),
   `AccountLedger` (borç, FIFO kapama, ters kayıt), `PriceBook` (hizmet fiyatı), `ReproductionTimeline`.
   Web'deki domain olaylarının (Observer) yerini bu doğrudan çağrılar alır: masaüstünde tek süreç vardır, sıra açıkça okunur.
 
 ## 4. Web → masaüstü eşleme
+
+Tabloda standart adla geçen kontroller DevExpress karşılıklarıyla yazılır: DataGridView → `GridControl`/`GridView`,
+TextBox → `TextEdit`/`MemoEdit`, ComboBox → `LookUpEdit`/`ImageComboBoxEdit`, DateTimePicker → `DateEdit`,
+NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabControl → `XtraTabControl`, Button → `SimpleButton`.
 
 | Web sayfası | Masaüstü formu | Kontroller | Business servisi |
 |---|---|---|---|
@@ -148,10 +155,11 @@ klinik modüllerden önce gelir.
 
 | Konu | Web | Masaüstü | Gerekçe |
 |---|---|---|---|
-| Yapay zeka (triyaj, SOAP, akıllı arama, sağlık raporu metni), sesli asistan | Gemini/Ollama/Whisper | Yok | Kullanıcı kararı |
+| Yapay zeka | Triyaj, SOAP, akıllı arama, sağlık raporu metni | SOAP taslağı, taburcu talimatı, klinik asistanı (bölüm 12) | Föy zorunlu tutar; sunumda gösterilecek üç özellik seçildi |
+| Sesli asistan | Whisper | Yok | Kullanıcı kararı |
 | ML.NET hayvan risk skoru | Model | Yok | Kullanıcı kararı; bu skora dayanan sütunlar da yoktur |
-| Taburcu talimatı | LLM, olmazsa kural tabanlı | Yalnız kural tabanlı üretici | Web'deki yedek yol taşınır |
-| Lab sonucu fotoğraf/PDF okuma (OCR, görüntü modeli) | Var | CSV aktarımı ve elle giriş | Yapay zeka kapsam dışı |
+| Taburcu talimatı | LLM, olmazsa kural tabanlı | Aynı | – |
+| Lab sonucu fotoğraf/PDF okuma (OCR, görüntü modeli) | Var | CSV aktarımı ve elle giriş | Görüntü modeli seçilen üç özelliğin dışında |
 | Risk haritası | Leaflet harita | Aynı hesabın tablosu | Harita bileşeni web'e özgü |
 | Müşteri portalı | Anahtarlı bağlantı | Yok | Masaüstü uygulaması dışarıya sayfa sunmaz |
 | Kamera ile karekod | ZXing | USB okuyucu/elle giriş kutusu, aynı GS1 ayrıştırıcı | Klavye gibi yazan okuyucu yeterli |
@@ -163,4 +171,28 @@ klinik modüllerden önce gelir.
 
 ## 11. Şema sapmaları
 
-ADIM 4'te doldurulur.
+Webdeki tablolara göre bilinçli farklar (69 tablo):
+
+- **Hayvanlar** tek tabloda (TPH): `RegisteredAnimal` altında `Cattle`, `SmallRuminant`, `Horse`, `Pet`, `ExoticAnimal`,
+  `PoultryFlock`. Web'de klinik kayıtlar `HayvanId`/`KanatliPartiId` çifti taşır; burada tek `AnimalId` yabancı anahtarı vardır.
+  `Kind` ve `Identity` arama için saklanır.
+- **Müşteriler** tek tabloda: `PersonCustomer`, `CompanyCustomer`; `DisplayName` ve `IdentityNo` saklanır.
+- Küpe, ad, mikroçip ve pasaport numarası `Animal` sınıfına taşındı.
+- Para alanları `decimal(18,2)` ve yalnız TL; web'deki para birimi alanı yok.
+- Tarih-saatler yerel saattir (web UTC tutar).
+- Kullanıcı–veteriner bağı tek yönlü: `User.VeterinarianId`.
+- Koruyucu uygulamada "UYGULANMAYACAK" metni yerine `IsSkipped` alanı.
+- Yabancı anahtarlar varsayılan `Restrict`; yalnız üst kaydı olmadan anlamsız 13 alt ilişki `Cascade`.
+- Portal erişimi, sesli asistan ve model kayıtlarının tabloları yok.
+
+## 12. Yapay zeka
+
+Föy 2.5'in "bulut API" ve "yerel LLM" yaklaşımları birlikte kullanılır.
+
+- `IAiClient` arayüzü ve ortak `HttpClient`, zaman aşımı ve hata işlemesini taşıyan soyut `AiClientBase`; ondan türeyen
+  `OllamaClient` ve `GeminiClient`. Sağlayıcı `appsettings.json` ile seçilir; anahtar repoya girmez.
+- **SOAP taslağı:** muayene notundan öznel/nesnel/değerlendirme/plan metni.
+- **Taburcu talimatı:** hasta sahibine sade Türkçe metin; model yoksa kural tabanlı üretici.
+- **Klinik asistanı:** kullanıcının sorusunu, uygulamanın kendi sorgularından gelen verilerle yanıtlar.
+- Buluta giden metinden kişi adı, telefon, TC/vergi no ve adres çıkarılır (web'deki `Anonimlestirici`).
+- Yanıt kayda kendiliğinden yazılmaz: hekim düzenleyip onaylar. Ekranda "Yapay zeka taslağı" ibaresi durur.

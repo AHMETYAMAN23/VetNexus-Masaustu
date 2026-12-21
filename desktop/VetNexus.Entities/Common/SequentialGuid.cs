@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 
-namespace VetNexus.Entities.Common;
+namespace VetNexus.Entities;
 
 /// <summary>
 /// SQL Server'ın uniqueidentifier sıralamasına göre artan kimlik üretir. Böylece kimlik kayıt öncesinde bilinir,
