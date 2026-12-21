@@ -144,6 +144,19 @@ public abstract class ModulePage : XtraUserControl
         return page;
     }
 
+    /// <summary>Alanı ayraçla böler; ayrıntı bölümü sağda ya da altta sabit boyutta kalır.</summary>
+    protected static SplitContainerControl Split(Control main, Control detail, int detailSize, bool below = false)
+    {
+        var split = new SplitContainerControl
+        {
+            Dock = DockStyle.Fill, Horizontal = !below, FixedPanel = SplitFixedPanel.Panel2, SplitterPosition = detailSize
+        };
+        main.Dock = detail.Dock = DockStyle.Fill;
+        split.Panel1.Controls.Add(main);
+        split.Panel2.Controls.Add(detail);
+        return split;
+    }
+
     // --- Veri ve işlemler ---
 
     /// <summary>Sorguyu arka planda çalıştırır; bu arada gelen daha yeni bir istek varsa eski sonuç gösterilmez.</summary>

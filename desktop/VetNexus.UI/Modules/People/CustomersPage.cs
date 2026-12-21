@@ -1,24 +1,27 @@
 using DevExpress.XtraEditors;
+using VetNexus.Business.Animals;
 using VetNexus.Business.People;
 
 namespace VetNexus.UI.Modules.People;
 
-/// <summary>Müşteri listesi. Değişiklikler yalnız yönetici ve sekretere açıktır.</summary>
+/// <summary>Müşteri listesi; altta seçili müşterinin işletme ve hayvanları. Değişiklikler yalnız yönetici ve sekretere açıktır.</summary>
 public sealed class CustomersPage : ModulePage
 {
     private readonly ICustomerService _service;
     private readonly IFarmService _farms;
+    private readonly IAnimalService _animals;
     private readonly IVeterinarianService _veterinarians;
-    private readonly DataGrid _grid = new();
+    private readonly DataGrid _grid = new(), _farmGrid = new(), _animalGrid = new();
     private readonly SearchControl _search;
     private readonly Choice<bool?> _type;
     private readonly CheckEdit _includeInactive;
     private readonly SimpleButton _edit, _addFarm, _toggle;
 
-    public CustomersPage(ICustomerService service, IFarmService farms, IVeterinarianService veterinarians, ICurrentUser user) : base("Müşteriler")
+    public CustomersPage(ICustomerService service, IFarmService farms, IAnimalService animals, IVeterinarianService veterinarians, ICurrentUser user) : base("Müşteriler")
     {
         _service = service;
         _farms = farms;
+        _animals = animals;
         _veterinarians = veterinarians;
         var canEdit = user.Can(Permission.EditCustomers);
 
@@ -45,7 +48,16 @@ public sealed class CustomersPage : ModulePage
         _grid.RowColor = row => row is CustomerRow { IsActive: false } ? Theme.Line : null;
         _grid.SelectionChanged += (_, _) => UpdateCommands();
         if (canEdit) _grid.RowActivated += (_, _) => Edit();
-        Body.Controls.Add(_grid);
+
+        _farmGrid.Column("İşletme", nameof(FarmRow.Name), 130).Column("Tür", nameof(FarmRow.Type), 70).Column("İşletme no", nameof(FarmRow.FarmNo), 90)
+            .Column("İlçe", nameof(FarmRow.District), 80).Column("Köy / mahalle", nameof(FarmRow.Village), 100)
+            .Column("Sorumlu veteriner", nameof(FarmRow.ResponsibleVeterinarian), 110).Column("Hayvan / parti", nameof(FarmRow.AnimalCount), 70, "N0");
+        _animalGrid.Column("Kimlik", nameof(AnimalRow.Identity), 110).Column("Tür", nameof(AnimalRow.Kind), 60).Column("Irk / tür", nameof(AnimalRow.Breed), 90)
+            .Column("Yaş", nameof(AnimalRow.Age), 80).Column("İşletme / sahip", nameof(AnimalRow.Owner), 130).Column("Uyarı", nameof(AnimalRow.Warning), 100);
+        var tabs = Tabs();
+        Tab(tabs, "İşletmeleri", _farmGrid);
+        Tab(tabs, "Hayvanları", _animalGrid);
+        Body.Controls.Add(Split(_grid, tabs, 240, below: true));
         Body.Controls.Add(filters);
     }
 
@@ -55,7 +67,7 @@ public sealed class CustomersPage : ModulePage
         Fetch(() => _service.List(search, type, includeInactive), rows =>
         {
             _grid.SetRows(rows);
-            UpdateCommands();
+            if (rows.Count == 0) UpdateCommands();
             Idle($"{rows.Count} müşteri");
         });
     }
@@ -66,6 +78,18 @@ public sealed class CustomersPage : ModulePage
         _edit.Enabled = _addFarm.Enabled = row is { IsActive: true };
         _toggle.Enabled = row is not null;
         _toggle.Text = row is { IsActive: false } ? "Aktifleştir" : "Pasifleştir";
+        if (row is null)
+        {
+            _farmGrid.SetRows<FarmRow>([]);
+            _animalGrid.SetRows<AnimalRow>([]);
+            return;
+        }
+
+        Fetch(() => (Farms: _farms.List(customerId: row.Id), Animals: _animals.List(new AnimalFilter { CustomerId = row.Id })), details =>
+        {
+            _farmGrid.SetRows(details.Farms);
+            _animalGrid.SetRows(details.Animals);
+        });
     }
 
     private void Edit() => WithSelected<CustomerRow>(_grid, row =>

@@ -1,3 +1,4 @@
+using VetNexus.UI.Modules.Animals;
 using VetNexus.UI.Modules.People;
 
 namespace VetNexus.UI.Common;
@@ -16,7 +17,8 @@ public static class Navigation
     [
         new("Kayıtlar",
             new MenuEntry("Müşteriler", typeof(CustomersPage)),
-            new MenuEntry("İşletmeler", typeof(FarmsPage))),
+            new MenuEntry("İşletmeler", typeof(FarmsPage)),
+            new MenuEntry("Hayvanlar", typeof(AnimalsPage))),
         new("Yönetim", new MenuEntry("Veterinerler", typeof(VeterinariansPage)))
     ];
 }
