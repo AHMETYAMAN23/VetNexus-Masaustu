@@ -69,8 +69,6 @@ public class InseminationSettings : BaseEntity
     public int WindowMinHours { get; set; } = 4;
     public int WindowMaxHours { get; set; } = 24;
     public int EstrusRecheckDay { get; set; } = 21;
-    public int CheckMinDay { get; set; } = 30;
-    public int CheckMaxDay { get; set; } = 35;
     public int NitrogenRefillIntervalDays { get; set; } = 90;
     public int NitrogenWarningDays { get; set; } = 14;
 }

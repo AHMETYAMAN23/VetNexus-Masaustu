@@ -151,8 +151,8 @@ internal sealed partial class DemoDataBuilder
             new MoltRecord { Animal = iguana, Date = today.AddDays(-12), Result = MoltResult.Partial, Note = "Kuyruk ucunda kalıntı var" },
             new ExoticAssessment
             {
-                Animal = parrot, Veterinarian = _mehmet, Date = today.AddDays(-5), SuitableSubstances = "Meloksikam (oral)",
-                UnsuitableSubstances = "Prokain penisilin", FeatherCondition = "Göğüste tüy yolma", BeakCondition = "Normal", NailCondition = "Uzamış"
+                Animal = parrot, Veterinarian = _mehmet, Date = today.AddDays(-5), PassedItems = "Barınak boyutu yeterli;Hijyen yeterli",
+                FailedItems = "Oyuncak / uğraş var", FeatherCondition = "Göğüste tüy yolma", BeakCondition = "Normal", NailCondition = "Uzamış"
             });
     }
 }

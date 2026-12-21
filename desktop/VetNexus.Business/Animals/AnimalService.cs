@@ -58,10 +58,12 @@ internal sealed class AnimalService(ServiceContext context) : ServiceBase(contex
     private static string? BreedOrSpecies(RegisteredAnimal a) => a is ExoticAnimal e ? e.Species.Name : a.Breed?.Name;
     private static string OwnerName(RegisteredAnimal a) => a.Farm?.Name ?? a.OwnerCustomer?.DisplayName ?? "";
 
-    private bool NeedsPetvet(RegisteredAnimal a) => !a.IsDeleted && a switch
+    private bool NeedsPetvet(RegisteredAnimal a) => !a.IsDeleted && NeedsPetvetRegistration(a, Today);
+
+    internal static bool NeedsPetvetRegistration(RegisteredAnimal animal, DateOnly today) => animal switch
     {
-        Pet p => !p.IsPetvetRegistered && p.BirthDate.AddMonths(PetvetRequiredAfterMonths) <= Today,
-        ExoticAnimal e => e.Species.RequiresPetvet && !e.IsPetvetRegistered && e.BirthDate.AddMonths(PetvetRequiredAfterMonths) <= Today,
+        Pet p => !p.IsPetvetRegistered && p.BirthDate.AddMonths(PetvetRequiredAfterMonths) <= today,
+        ExoticAnimal e => e.Species.RequiresPetvet && !e.IsPetvetRegistered && e.BirthDate.AddMonths(PetvetRequiredAfterMonths) <= today,
         _ => false
     };
 

@@ -44,7 +44,7 @@ public class MoltRecord : BaseEntity
     public string? Note { get; set; }
 }
 
-/// <summary>Veterinerin egzotik hayvan için yazdığı değerlendirme.</summary>
+/// <summary>Bakım kontrol listesi sonucu; maddeler noktalı virgülle ayrılır.</summary>
 public class ExoticAssessment : BaseEntity
 {
     public Guid AnimalId { get; set; }
@@ -52,8 +52,8 @@ public class ExoticAssessment : BaseEntity
     public Guid VeterinarianId { get; set; }
     public Veterinarian Veterinarian { get; set; } = null!;
     public DateOnly Date { get; set; }
-    public string SuitableSubstances { get; set; } = "";
-    public string? UnsuitableSubstances { get; set; }
+    public string PassedItems { get; set; } = "";
+    public string FailedItems { get; set; } = "";
     public string? FeatherCondition { get; set; }
     public string? BeakCondition { get; set; }
     public string? NailCondition { get; set; }

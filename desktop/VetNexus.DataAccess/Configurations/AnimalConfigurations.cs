@@ -149,8 +149,8 @@ public class ExoticAssessmentConfiguration() : EntityConfiguration<ExoticAssessm
 {
     protected override void Map(EntityTypeBuilder<ExoticAssessment> b)
     {
-        b.Property(e => e.SuitableSubstances).HasMaxLength(1000);
-        b.Property(e => e.UnsuitableSubstances).HasMaxLength(1000);
+        b.Property(e => e.PassedItems).HasMaxLength(1000);
+        b.Property(e => e.FailedItems).HasMaxLength(1000);
         b.Property(e => e.Note).HasMaxLength(500);
     }
 }

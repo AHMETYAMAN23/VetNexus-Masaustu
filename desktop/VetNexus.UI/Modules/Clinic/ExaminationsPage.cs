@@ -15,6 +15,7 @@ public sealed class ExaminationsPage : ModulePage
     private readonly IStockService _stock;
     private readonly IAnimalService _animals;
     private readonly IVeterinarianService _veterinarians;
+    private readonly IExoticService _exotics;
     private readonly Guid? _currentVeterinarianId;
     private readonly DataGrid _grid = new(), _info = new(), _treatmentGrid = new();
     private readonly XtraTabControl _tabs = Tabs();
@@ -24,9 +25,9 @@ public sealed class ExaminationsPage : ModulePage
     private readonly SimpleButton _edit, _treat, _delete, _deleteTreatment;
 
     public ExaminationsPage(IExaminationService examinations, ITreatmentService treatments, IStockService stock, IAnimalService animals,
-        IVeterinarianService veterinarians, ICurrentUser user) : base("Muayene ve tedavi")
+        IVeterinarianService veterinarians, IExoticService exotics, ICurrentUser user) : base("Muayene ve tedavi")
     {
-        (_examinations, _treatments, _stock, _animals, _veterinarians) = (examinations, treatments, stock, animals, veterinarians);
+        (_examinations, _treatments, _stock, _animals, _veterinarians, _exotics) = (examinations, treatments, stock, animals, veterinarians, exotics);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
         var canEdit = user.Can(Permission.EditRecords);
         Command("Yeni muayene", () => Open(new ExaminationDialog(_examinations, _animals, _veterinarians,
@@ -111,5 +112,5 @@ public sealed class ExaminationsPage : ModulePage
         else Dialogs.Error(FindForm(), form.Message);
     });
 
-    private void OpenTreatment(TreatmentForm form) => Open(new TreatmentDialog(_treatments, _stock, _animals, _veterinarians, form));
+    private void OpenTreatment(TreatmentForm form) => Open(new TreatmentDialog(_treatments, _stock, _animals, _veterinarians, _exotics, form));
 }

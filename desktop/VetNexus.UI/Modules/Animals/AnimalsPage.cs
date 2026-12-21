@@ -23,6 +23,7 @@ public sealed class AnimalsPage : ModulePage
     private readonly IExaminationService _examinations;
     private readonly ITreatmentService _treatments;
     private readonly IStockService _stock;
+    private readonly IExoticService _exotics;
     private readonly Guid? _currentVeterinarianId;
     private readonly DataGrid _grid = new(), _info = new(), _history = new(), _schedule = new();
     private readonly SearchControl _search;
@@ -33,11 +34,11 @@ public sealed class AnimalsPage : ModulePage
 
     public AnimalsPage(IAnimalService service, IAnimalExitService exits, IAnimalSeriesService series, IAnimalMeasurementService measurements,
         IFarmService farms, ICustomerService customers, IVeterinarianService veterinarians, IPreventiveService preventive,
-        IExaminationService examinations, ITreatmentService treatments, IStockService stock, ICurrentUser user) : base("Hayvanlar")
+        IExaminationService examinations, ITreatmentService treatments, IStockService stock, IExoticService exotics, ICurrentUser user) : base("Hayvanlar")
     {
         (_service, _exits, _series, _measurements) = (service, exits, series, measurements);
         (_farms, _customers, _veterinarians, _preventive) = (farms, customers, veterinarians, preventive);
-        (_examinations, _treatments, _stock) = (examinations, treatments, stock);
+        (_examinations, _treatments, _stock, _exotics) = (examinations, treatments, stock, exotics);
         _currentVeterinarianId = user.CurrentUser?.VeterinarianId;
         var canEdit = user.Can(Permission.EditAnimals);
 
@@ -48,7 +49,7 @@ public sealed class AnimalsPage : ModulePage
         _preventiveApply = Command("Koruyucu uygula", ApplyPreventive, visible: user.Can(Permission.EditRecords));
         _examine = Command("Muayene", () => WithSelected<AnimalRow>(_grid, a => Open(new ExaminationDialog(_examinations, _service, _veterinarians,
             new ExaminationForm { AnimalId = a.Id, Date = DateTime.Now, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
-        _treat = Command("Tedavi", () => WithSelected<AnimalRow>(_grid, a => Open(new TreatmentDialog(_treatments, _stock, _service, _veterinarians,
+        _treat = Command("Tedavi", () => WithSelected<AnimalRow>(_grid, a => Open(new TreatmentDialog(_treatments, _stock, _service, _veterinarians, _exotics,
             new TreatmentForm { AnimalId = a.Id, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
         _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: canEdit);
         _exit = Command("Kayıttan çıkar", () => WithSelected<AnimalRow>(_grid, a => Open(new AnimalExitDialog(_exits, _farms, a))), visible: user.Can(Permission.ExitAnimals));

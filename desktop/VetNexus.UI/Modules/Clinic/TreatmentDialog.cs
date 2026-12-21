@@ -3,6 +3,7 @@ using VetNexus.Business.Animals;
 using VetNexus.Business.Clinic;
 using VetNexus.Business.People;
 using VetNexus.Business.Stock;
+using VetNexus.UI.Modules.Animals;
 
 namespace VetNexus.UI.Modules.Clinic;
 
@@ -11,6 +12,8 @@ public sealed class TreatmentDialog : EditDialog
 {
     private readonly ITreatmentService _service;
     private readonly IStockService _stock;
+    private readonly IExoticService _exotics;
+    private readonly SimpleButton _calculate;
     private readonly Dictionary<Guid, AnimalKind> _kinds;
     private readonly Choice<Guid?> _animal, _medicine, _veterinarian;
     private readonly TextEdit _diagnosis, _barcode;
@@ -22,9 +25,10 @@ public sealed class TreatmentDialog : EditDialog
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 300 };
     private string _readBarcode = "";
 
-    public TreatmentDialog(ITreatmentService service, IStockService stock, IAnimalService animals, IVeterinarianService veterinarians, TreatmentForm form) : base("Yeni tedavi")
+    public TreatmentDialog(ITreatmentService service, IStockService stock, IAnimalService animals, IVeterinarianService veterinarians, IExoticService exotics, TreatmentForm form)
+        : base("Yeni tedavi")
     {
-        (_service, _stock) = (service, stock);
+        (_service, _stock, _exotics) = (service, stock, exotics);
         var rows = animals.List(new AnimalFilter());
         _kinds = rows.ToDictionary(a => a.Id, a => a.Kind);
         _animal = Add(nameof(TreatmentForm.AnimalId), "Hayvan", new Choice<Guid?>().FillAnimals(rows), true, wide: true);
@@ -34,7 +38,7 @@ public sealed class TreatmentDialog : EditDialog
         _barcode.EnterMoveNextControl = true;
         _barcode.Leave += (_, _) => ReadBarcode();
         _medicine = Add(nameof(TreatmentForm.StockItemId), "İlaç", new Choice<Guid?>(), true, wide: true);
-        _dose = Add(nameof(TreatmentForm.Dose), "Doz (bir uygulamada)", new NumberInput(0, 0, 1_000_000, 2), true);
+        _dose = Add(nameof(TreatmentForm.Dose), "Doz (bir uygulamada)", new NumberInput(0, 0, 1_000_000, 3), true);
         _route = Add(nameof(TreatmentForm.Route), "Uygulama yolu", Choices.OfEnum<AdministrationRoute>(), true);
         _days = Add(nameof(TreatmentForm.Days), "Gün sayısı", new NumberInput(1, 1, Treatment.MaxDays), true);
         _times = Add(nameof(TreatmentForm.TimesPerDay), "Günlük tekrar", new NumberInput(1, 1, Treatment.MaxTimesPerDay), true);
@@ -47,6 +51,7 @@ public sealed class TreatmentDialog : EditDialog
         _note = MemoField(nameof(TreatmentForm.Note), "Not", height: 50);
         Note(IWithdrawalService.Footnote, Theme.Surface);
 
+        _calculate = FooterButton("mg/kg ile hesapla", CalculateDose);
         _animal.EditValueChanged += (_, _) => FillMedicines();
         foreach (var control in new BaseEdit[] { _animal, _diagnosis, _medicine, _dose, _days, _times, _startsOn, _veterinarian })
             control.EditValueChanged += (_, _) => Restart();
@@ -65,7 +70,15 @@ public sealed class TreatmentDialog : EditDialog
         var medicines = _animal.Value is { } id ? _service.Medicines(id) : [];
         _medicine.Fill(medicines.Select(m => ((Guid?)m.Id, m.Text)), "Seçin");
         var isFlock = _animal.Value is { } animal && _kinds[animal] == AnimalKind.Chicken;
+        _calculate.Visible = _animal.Value is { } selected && _kinds[selected] == AnimalKind.Exotic;
         _route.Value = isFlock ? AdministrationRoute.DrinkingWater : AdministrationRoute.IM;
+    }
+
+    /// <summary>Gram üzerinden hesaplanan hacmi doz alanına yazar.</summary>
+    private void CalculateDose()
+    {
+        using var dialog = new DoseDialog(_exotics, _exotics.LastGrams(_animal.Value!.Value), "Doza yaz");
+        if (dialog.ShowDialog(this) == DialogResult.OK) _dose.Value = dialog.Millilitres;
     }
 
     private void ReadBarcode()
