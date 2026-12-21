@@ -1,3 +1,4 @@
+using VetNexus.Business.Ai;
 namespace VetNexus.Business.Clinic;
 
 /// <summary>Randevular: haftalık takvim, müsaitlik denetimi ve boş saat önerisi.</summary>
@@ -16,10 +17,23 @@ public interface IAppointmentService
 
     /// <summary>O gün boş saati olan ve hayvanın türüne bakan veterinerler; hayvan seçilmemişse hepsi.</summary>
     IReadOnlyList<SuitableVeterinarian> SuitableVeterinarians(Guid? animalId, DateOnly day, int minutes);
+
+    /// <summary>Şikayetten aciliyet ve süre önerir; kayıt yazmaz.</summary>
+    Task<Result<TriageAdvice>> AdviseAsync(string? complaint, Guid? animalId);
 }
 
-internal sealed class AppointmentService(ServiceContext context) : ServiceBase(context), IAppointmentService
+internal sealed class AppointmentService(ServiceContext context, TriageAdviser adviser) : ServiceBase(context), IAppointmentService
 {
+    public async Task<Result<TriageAdvice>> AdviseAsync(string? complaint, Guid? animalId)
+    {
+        if (!User.Can(Permission.EditRecords)) return Result<TriageAdvice>.Fail("Bu işlem için yetkiniz yok.");
+        var text = Clean(complaint);
+        var validator = new Validator().Required(text, nameof(AppointmentForm.Complaint), "Şikayet", 500);
+        if (!validator.IsValid) return validator.Fail<TriageAdvice>();
+        var kind = animalId is { } id ? Read(uow => uow.Find<RegisteredAnimal>(id))?.Kind.Text() : null;
+        return Result<TriageAdvice>.Ok(await adviser.AdviseAsync(text!, kind ?? "belirtilmedi"));
+    }
+
     public WeekSchedule Week(DateOnly day, Guid? veterinarianId) => Read(uow =>
     {
         var monday = day.AddDays(-(((int)day.DayOfWeek + 6) % 7));

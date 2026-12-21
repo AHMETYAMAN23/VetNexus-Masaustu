@@ -19,7 +19,7 @@ public sealed class AppointmentDialog : EditDialog
     private readonly Choice<Urgency?> _urgency;
     private readonly CheckEdit _isFieldVisit;
     private readonly MemoEdit _complaint;
-    private readonly LabelControl _availability;
+    private readonly LabelControl _availability, _advice;
     private readonly SimpleButton[] _suggestions;
     private readonly DataGrid _suitable = new();
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 300 };
@@ -45,6 +45,8 @@ public sealed class AppointmentDialog : EditDialog
         _suggestions = [.. Enumerable.Range(0, 3).Select(_ => Theme.Button("", onClick: (sender, _) => UseSuggestion(sender)))];
         ButtonRow(_suggestions);
         _complaint = MemoField(nameof(AppointmentForm.Complaint), "Şikayet", form.Complaint, required: true);
+        ButtonRow(Theme.Button("Aciliyet öner", onClick: (_, _) => Advise()));
+        _advice = Note("");
         _isFieldVisit = CheckField(nameof(AppointmentForm.IsFieldVisit), "Saha ziyareti", form.IsFieldVisit);
         Section("O gün uygun veterinerler (seçmek için çift tıklayın)");
         _suitable.Column("Veteriner", nameof(SuitableVeterinarian.FullName), 160).Time("İlk boş saat", nameof(SuitableVeterinarian.FirstFree));
@@ -83,6 +85,23 @@ public sealed class AppointmentDialog : EditDialog
             _suggestions[i].Text = suggestion?.ToString("dd MMM ddd HH:mm", Formatting.Turkish) ?? "";
             _suggestions[i].Visible = suggestion is not null;
         }
+    }
+
+    private async void Advise()
+    {
+        var (complaint, animalId) = (_complaint.Text, _animal.Value);
+        var (done, result) = await Waiting.RunAsync(this, () => _service.AdviseAsync(complaint, animalId));
+        if (!done) return;
+        if (!result!.IsSuccess)
+        {
+            Dialogs.Error(this, result.Message);
+            return;
+        }
+
+        var advice = result.Value;
+        _urgency.Value = advice.Urgency;
+        if (Durations.Contains(advice.Minutes)) _minutes.Value = advice.Minutes;
+        _advice.Text = $"Yapay zeka önerisi ({advice.Source}): {advice.Urgency.Text()}, {advice.Category}, {advice.Minutes} dakika. {advice.Reason} Veteriner hekim değerlendirmesinin yerine geçmez.";
     }
 
     private void UseSuggestion(object? sender)

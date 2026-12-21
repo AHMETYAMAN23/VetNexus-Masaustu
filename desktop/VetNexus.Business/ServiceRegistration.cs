@@ -45,6 +45,7 @@ public static class ServiceRegistration
         services.AddSingleton<AiReader>();
         services.AddSingleton<ExaminationDrafter>();
         services.AddSingleton<DischargeAdviser>();
+        services.AddSingleton<TriageAdviser>();
         foreach (var query in typeof(AssistantQuery).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(AssistantQuery)))) services.AddSingleton(typeof(AssistantQuery), query);
     }
 }

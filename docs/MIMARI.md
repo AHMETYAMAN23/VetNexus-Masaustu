@@ -155,11 +155,11 @@ klinik modüllerden önce gelir.
 
 | Konu | Web | Masaüstü | Gerekçe |
 |---|---|---|---|
-| Yapay zeka | Triyaj, SOAP, akıllı arama, sağlık raporu metni | SOAP taslağı, taburcu talimatı, klinik asistanı (bölüm 12) | Föy zorunlu tutar; sunumda gösterilecek üç özellik seçildi |
+| Yapay zeka | Triyaj, SOAP, taburcu talimatı, akıllı arama, sağlık raporu metni, asistan | Triyaj, SOAP taslağı, taburcu talimatı, klinik asistanı (bölüm 12) | Akıllı aramanın işini asistan görür |
 | Sesli asistan | Whisper | Yok | Kullanıcı kararı |
 | ML.NET hayvan risk skoru | Model | Yok | Kullanıcı kararı; bu skora dayanan sütunlar da yoktur |
 | Taburcu talimatı | LLM, olmazsa kural tabanlı | Aynı | – |
-| Lab sonucu fotoğraf/PDF okuma (OCR, görüntü modeli) | Var | CSV aktarımı ve elle giriş | Görüntü modeli seçilen üç özelliğin dışında |
+| Lab sonucu fotoğraf/PDF okuma (OCR, görüntü modeli) | Var | CSV aktarımı ve elle giriş | Görüntü modeli gerektirir |
 | Risk haritası | Leaflet harita | Aynı hesabın tablosu | Harita bileşeni web'e özgü |
 | Müşteri portalı | Anahtarlı bağlantı | Yok | Masaüstü uygulaması dışarıya sayfa sunmaz |
 | Kamera ile karekod | ZXing | USB okuyucu/elle giriş kutusu, aynı GS1 ayrıştırıcı | Klavye gibi yazan okuyucu yeterli |
@@ -169,7 +169,7 @@ klinik modüllerden önce gelir.
 | Yabancı anahtarlar | Çoğu ilişki FK'siz Guid | Gerçek FK, `Restrict` | Bütünlüğü veritabanı da korur |
 | PDF'ler | QuestPDF, her belge ayrı çizim kodu | Tek `ReportDocument` modeli, XtraReports ile çizim | Görünüm bir yerde; içerik arayüzsüz test edilir |
 | Veteriner performans raporu | Sayılar sıfır, "memnuniyet" sütunu | Kayıtlardan gerçek sayılar, memnuniyet yok | Memnuniyet verisi hiçbir yerde toplanmıyor |
-| İşletme sağlık raporu metni | LLM | Yok | Seçilen üç yapay zeka özelliğinin dışında |
+| İşletme sağlık raporu | Modelin yazdığı metin | Kayıtlardan sayılar, tanılar, geciken işler | Web modele yalnız iki sayı veriyor; metnin geri kalanı kayda dayanmıyor |
 | Taburcu formu ve talimatı | İki ayrı PDF | Tek belge | Aynı bilgiyi tekrar ediyordu |
 | Numune etiketi | PDF | Yok | Etiket yazıcısı gerektirir; numune numarası listededir |
 | Laboratuvar klasörü izleme | Arka plan servisi | Sayfa açılınca okunur | Uygulama her zaman açık değildir |
@@ -202,7 +202,8 @@ Föy 2.5'in "bulut API" ve "yerel LLM" yaklaşımları birlikte kullanılır.
   sayı ve atlanan bölüm uyarı olarak gösterilir.
 - **Taburcu talimatı:** beslenme, belirti ve bakım bölümlerinin hazır metnini hastaya uyarlar. İlaç, kontrol günü ve arınma bölümleri
   modele yazdırılmaz.
+- **Triyaj:** randevu yazılırken şikayetten aciliyet ve süre önerir. Hayati tehlike sözcüğü geçen şikayetin aciliyetini model düşüremez.
 - **Klinik asistanı:** model soruyu 11 konudan birine bağlar; yanıtı o konunun sınıfı uygulamanın servislerinden üretir.
-- Model kapalıysa ya da yanıt vermezse üç özellik de kural tabanlı çalışır.
+- Model kapalıysa ya da yanıt vermezse dört özellik de kural tabanlı çalışır.
 - Buluta giden metinden kişi adı, telefon, TC/vergi no ve adres çıkarılır (web'deki `Anonimlestirici`).
 - Yanıt kayda kendiliğinden yazılmaz: hekim düzenleyip onaylar. Ekranda "Yapay zeka taslağı" ibaresi durur.

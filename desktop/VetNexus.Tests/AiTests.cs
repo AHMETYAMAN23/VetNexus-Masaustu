@@ -145,4 +145,34 @@ public class AiTests(TestDatabase database) : ServiceTest(database)
         var chosen = new AssistantService(Get<ServiceContext>(), Reader(new FakeClient("""{"topic":"Stock"}""")), Get<IEnumerable<AssistantQuery>>());
         Assert.Equal((AssistantTopic.Stock, "Sahte"), Ok(await chosen.AskAsync("Elimizde ne az?")) is var a ? (a.Topic, a.Source) : default);
     }
+
+    [Theory]
+    [InlineData("Köpek fare zehiri yuttu", Urgency.Emergency)]
+    [InlineData("Sabahtan beri kusuyor", Urgency.Today)]
+    [InlineData("Yıllık karma aşı", Urgency.Normal)]
+    public async Task Triage_works_without_a_model(string complaint, Urgency expected)
+    {
+        var advice = await new TriageAdviser(Reader(new DisabledAiClient())).AdviseAsync(complaint, "Köpek");
+        Assert.Equal(expected, advice.Urgency);
+        Assert.Equal("Kural tabanlı", advice.Source);
+    }
+
+    [Fact]
+    public async Task Triage_uses_the_model_but_never_lowers_a_life_threatening_complaint()
+    {
+        const string normal = """{"urgency":"normal","category":"Kontrol","minutes":20,"reason":"Rutin."}""";
+        var advice = await new TriageAdviser(Reader(new FakeClient(normal))).AdviseAsync("Tırnak kesimi", "Kedi");
+        Assert.Equal((Urgency.Normal, "Kontrol", 30, "Sahte"), (advice.Urgency, advice.Category, advice.Minutes, advice.Source));
+        Assert.Equal(Urgency.Emergency, (await new TriageAdviser(Reader(new FakeClient(normal))).AdviseAsync("Nefes alamıyor", "Kedi")).Urgency);
+        Assert.Equal(Urgency.Emergency, (await new TriageAdviser(Reader(new FakeClient())).AdviseAsync("Nefes alamıyor", "Kedi")).Urgency);
+    }
+
+    [Fact]
+    public async Task Triage_needs_a_complaint_and_permission()
+    {
+        LoginAs(Role.Secretary);
+        Assert.False((await Get<IAppointmentService>().AdviseAsync(" ", null)).IsSuccess);
+        Get<Session>().End();
+        Assert.False((await Get<IAppointmentService>().AdviseAsync("Öksürük", null)).IsSuccess);
+    }
 }

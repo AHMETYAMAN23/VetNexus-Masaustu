@@ -15,6 +15,7 @@ public interface IReportService
     Result<ReportDocument> DayEnd(DateOnly day);
     Result<ReportDocument> Performance(DateOnly from, DateOnly to);
     Result<ReportDocument> Stewardship();
+    Result<ReportDocument> FarmHealth(Guid farmId, DateOnly from, DateOnly to);
     Result<ReportDocument> MilkBan(Guid? farmId = null);
     Result<ReportDocument> Slaughter(DateOnly day, Guid? farmId = null);
     Result<ReportDocument> FieldList(Guid planId);
@@ -30,7 +31,8 @@ public interface IReportService
 }
 
 internal sealed class ReportService(
-    ServiceContext context, IAccountService accounts, ICashService cash, IWithdrawalService withdrawals, IConsentService consents, IDischargeService discharges, IAntibiogramService antibiograms)
+    ServiceContext context, IAccountService accounts, ICashService cash, IWithdrawalService withdrawals, IConsentService consents, IDischargeService discharges, IAntibiogramService antibiograms,
+    IPreventiveService preventive)
     : ServiceBase(context), IReportService
 {
     private const string InvalidRange = "Bitiş tarihi başlangıçtan önce olamaz.", AllFarms = "Bütün işletmeler";
@@ -74,6 +76,35 @@ internal sealed class ReportService(
     private string FarmName(Guid? farmId) => Read(uow => uow.Find<Farm>(farmId)?.Name) ?? AllFarms;
 
     public Result<ReportDocument> Stewardship() => Build(new StewardshipReport(antibiograms.Scores(), Today));
+
+    public Result<ReportDocument> FarmHealth(Guid farmId, DateOnly from, DateOnly to)
+    {
+        if (to < from) return Fail(InvalidRange);
+        var health = Read(uow => HealthOf(uow, farmId, from, to));
+        if (health is null) return Fail(NotFound);
+        var overdue = preventive.List(new PreventiveFilter { FarmId = farmId, Status = PreventiveStatus.Overdue }).Rows;
+        return Build(new FarmHealthReport(health, overdue, withdrawals.Calendar(farmId).Active, antibiograms.Scores().FirstOrDefault(s => s.FarmId == farmId), from, to));
+    }
+
+    private static FarmHealth? HealthOf(IUnitOfWork uow, Guid farmId, DateOnly from, DateOnly to)
+    {
+        var farm = uow.Query<Farm>().AsNoTracking().Include(f => f.Customer).Include(f => f.ResponsibleVeterinarian).FirstOrDefault(f => f.Id == farmId);
+        if (farm is null) return null;
+        var (start, end) = (from.ToDateTime(TimeOnly.MinValue), to.AddDays(1).ToDateTime(TimeOnly.MinValue));
+        // Dönem içinde satılan ya da ölen hayvanların kayıtları da sayılır.
+        var animals = uow.QueryAll<RegisteredAnimal>().AsNoTracking().Where(a => a.FarmId == farmId).ToList();
+        var ids = animals.Select(a => a.Id).ToList();
+        var examinations = uow.Query<Examination>().Where(e => ids.Contains(e.AnimalId) && e.Date >= start && e.Date < end).Select(e => new { e.AnimalId, e.Diagnosis }).ToList();
+        var treatments = uow.Query<Treatment>().Where(t => ids.Contains(t.AnimalId) && t.StartsOn >= from && t.StartsOn <= to).Select(t => new { t.AnimalId, t.Diagnosis }).ToList();
+        var diagnoses = examinations.Concat(treatments).Where(d => d.Diagnosis != "").GroupBy(d => d.Diagnosis.Trim().ToSearchKey())
+            .Select(g => (Diagnosis: g.First().Diagnosis.Trim(), Animals: g.Select(d => d.AnimalId).Distinct().Count())).OrderByDescending(d => d.Animals).ThenBy(d => d.Diagnosis).ToList();
+        var deaths = animals.Count(a => a is not PoultryFlock && a.ExitReason == ExitReason.Death && a.ExitedOn >= from && a.ExitedOn <= to)
+            + uow.Query<PoultryDeath>().Where(d => ids.Contains(d.FlockId) && d.Date >= from && d.Date <= to).Sum(d => d.Count);
+        return new FarmHealth(farm, animals.Where(a => !a.IsDeleted && a.ExitedOn is null).Sum(a => a.HeadCount), examinations.Count, treatments.Count,
+            uow.Query<Surgery>().Count(s => ids.Contains(s.AnimalId) && s.Status == SurgeryStatus.Completed && s.Date >= start && s.Date < end),
+            uow.Query<PreventiveApplication>().Count(a => ids.Contains(a.AnimalId) && !a.IsSkipped && a.Date >= start && a.Date < end),
+            uow.Query<TestResult>().Count(t => ids.Contains(t.AnimalId) && t.IsPositive == true && t.Date >= start && t.Date < end), deaths, diagnoses);
+    }
 
     public Result<ReportDocument> FieldList(Guid planId) => Read(uow =>
     {

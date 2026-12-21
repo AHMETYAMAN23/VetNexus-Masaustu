@@ -157,4 +157,20 @@ public class ReportTests(TestDatabase database) : ServiceTest(database)
         var name = new ReportDocument("Reçete / tedavi", "A:B", "", "", ReportPaper.A4, []).FileName;
         Assert.DoesNotContain('/', name);
     }
+
+    [Fact]
+    public void Farm_health_counts_only_the_records_of_that_farm()
+    {
+        var (from, to) = (Today.AddYears(-1), Today);
+        var (start, end) = (from.ToDateTime(TimeOnly.MinValue), to.AddDays(1).ToDateTime(TimeOnly.MinValue));
+        var farm = Db(uow => uow.Query<Farm>().First(f => f.Name == "Yılmaz Büyükbaş-1"));
+        var examinations = Db(uow => uow.Query<Examination>().Count(e => e.Animal.FarmId == farm.Id && e.Date >= start && e.Date < end));
+        var document = Ok(Reports.FarmHealth(farm.Id, from, to));
+        AssertTables(document);
+        Assert.True(examinations > 0);
+        Assert.Contains($"Muayene: {examinations}\n", Content(document));
+        Assert.Contains("Muayene: 0\n", Content(Ok(Reports.FarmHealth(farm.Id, Today.AddYears(-30), Today.AddYears(-29)))));
+        Fails(Reports.FarmHealth(farm.Id, to, from), "Bitiş tarihi");
+        Assert.False(Reports.FarmHealth(Guid.NewGuid(), from, to).IsSuccess);
+    }
 }

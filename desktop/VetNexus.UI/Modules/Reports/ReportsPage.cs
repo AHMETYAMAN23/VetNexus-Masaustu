@@ -42,6 +42,8 @@ public sealed class ReportsPage : ModulePage
             new("Gün sonu kasa raporu", "Açılış, kapanış, tahsilat, gider ve günün işlemleri", Inputs.Day, () => reports.DayEnd(_day.Required)),
             new("Veteriner performans raporu", "Veteriner başına muayene, tedavi, operasyon, uygulama, saha işi ve ciro", Inputs.Period, () => reports.Performance(_from.Required, _to.Required)),
             new("Akılcı antibiyotik skorları", "Son 6 ayda işletmelerin antibiyotik kullanımı ve nedenleri", Inputs.None, reports.Stewardship),
+            new("İşletme sağlık raporu", "Seçilen işletmede dönem içindeki işlemler, tanılar, geciken işler ve arınmalar", Inputs.Period | Inputs.Farm,
+                () => _farm.Value is { } id ? reports.FarmHealth(id, _from.Required, _to.Required) : Result<ReportDocument>.Fail("Önce işletme seçin.")),
             new("Süt kullanım yasağı listesi", "Sütü tanka giremeyecek hayvanlar", Inputs.Farm, () => reports.MilkBan(_farm.Value)),
             new("Kurban kontrol listesi", "Seçilen kesim gününde et arınması sürecek hayvanlar", Inputs.Day | Inputs.Farm, () => reports.Slaughter(_day.Required, _farm.Value))
         ];
