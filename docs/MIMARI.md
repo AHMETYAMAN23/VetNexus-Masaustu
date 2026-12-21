@@ -70,12 +70,12 @@ NumericUpDown → `SpinEdit`, CheckedListBox → `CheckedListBoxControl`, TabCon
 | `/hayvanlar` | `AnimalsPage`, `AnimalDialog`, `AnimalCardForm` | TabControl, DataGridView, ComboBox, DateTimePicker | `IAnimalService` |
 | `/koruyucu` | `PreventivePage`, `PreventiveApplyDialog`, `SkipDialog`, `CampaignMonthsDialog` | GridControl, LookUpEdit | `IPreventiveService` |
 | `/randevular` | `AppointmentsPage`, `WeekCalendar`, `AppointmentDialog` | SchedulerControl, GridControl, DateEdit | `IAppointmentService` |
-| `/randevular` muayene, hayvan kartı | `ExaminationDialog`, `TreatmentDialog` | TextBox, NumericUpDown, ComboBox | `IExaminationService`, `ITreatmentService` |
+| `/randevular` muayene, hayvan kartı | `ExaminationsPage`, `ExaminationDialog`, `TreatmentDialog` | GridControl, MemoEdit, SpinEdit, LookUpEdit | `IExaminationService`, `ITreatmentService` |
 | `/ureme` | `ReproductionPage` ve dialogları | TabControl, DataGridView | `IReproductionService`, `IInseminationService`, `IMilkService` |
 | `/operasyon` | `SurgeryPage`, `ConsentDialog` (fareyle imza) | TabControl, DataGridView, Panel | `ISurgeryService`, `IHospitalizationService`, `IConsentService`, `IDischargeService` |
 | `/toplu-islem` | `BulkApplicationPage` | ComboBox, CheckedListBox/DataGridView | `IBulkApplicationService` |
 | `/depo` | `StockPage`, `StockMovementsPage`, `VaccineExportPage` ve dialogları | TabControl, DataGridView, NumericUpDown | `IStockService`, `IVaccineExportService` |
-| `/arinma` | `WithdrawalPage` | TabControl, DataGridView, DateTimePicker | `IWithdrawalService` |
+| `/arinma` | `WithdrawalsPage` | XtraTabControl, GridControl, DateEdit | `IWithdrawalService` |
 | `/saha-plani` | `FieldPlanPage` | DataGridView, DateTimePicker | `IFieldPlanService` |
 | `/risk-haritasi` | `RegionalRiskPage` (tablo) | DataGridView, ComboBox | `IRegionalRiskService` |
 | `/antibiyogram` | `AntibiogramPage` | Renkli DataGridView | `IAntibiogramService` |
