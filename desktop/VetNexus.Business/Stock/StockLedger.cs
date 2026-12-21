@@ -15,6 +15,13 @@ internal sealed class StockLedger(IUnitOfWork uow, DateTime now, Guid? userId)
     private List<StockBatch> Usable(StockItem item) =>
         uow.Query<StockBatch>().Where(b => b.StockItemId == item.Id && b.Amount > 0 && b.ExpiresOn >= _today).ToList();
 
+    /// <summary>Ürünün depodaki kalemi; birden çoksa miktarı yeten seçilir. Depoda izlenmiyorsa boş.</summary>
+    public StockItem? ItemFor(Guid productId, decimal amount)
+    {
+        var items = uow.Query<StockItem>().Where(i => i.ProductId == productId).ToList();
+        return items.Find(i => Available(i) >= amount) ?? items.FirstOrDefault();
+    }
+
     /// <summary>Miktarın hangi partilerden düşüleceği; hiçbir şeyi değiştirmez. Yetersizse başarısız döner.</summary>
     /// <param name="item">Stok kalemi.</param>
     /// <param name="amount">Kalemin biriminde gereken miktar.</param>

@@ -3,6 +3,12 @@ namespace VetNexus.Business.Finance;
 /// <summary>Hizmetin kimin hesabına, kaç liraya ve hangi vadeyle yazılacağı.</summary>
 internal sealed record ServiceCharge(Customer Customer, decimal Amount, DateOnly DueDate);
 
+internal static class BillingExtensions
+{
+    /// <summary>Hayvanın borcunun yazıldığı müşteri: sahibi, yoksa işletmesinin sahibi.</summary>
+    public static Customer? PayingCustomer(this RegisteredAnimal animal) => animal.OwnerCustomer ?? animal.Farm?.Customer;
+}
+
 /// <summary>
 /// Hizmet fiyat listesinden borç üretir; koruyucu işlem, muayene, operasyon ve yatış aynı kuralı kullanır.
 /// Fiyat yoksa ya da sıfırsa borç yazılmaz. Kaydetmez.
@@ -22,15 +28,27 @@ internal sealed class ServiceBilling(IUnitOfWork uow, DateTime now)
 
     /// <param name="animal">İşletmesi (müşterisiyle) ya da sahibi yüklenmiş hayvan.</param>
     /// <param name="services">Fiyatı aranacak hizmetler; ilk bulunan geçerlidir.</param>
-    public ServiceCharge? Quote(RegisteredAnimal animal, params ServiceType[] services)
-    {
-        var price = services.Select(s => FindPrice(s, animal.Kind.Group())).FirstOrDefault(p => p is not null) ?? 0;
-        return ChargeFor(animal, price * animal.HeadCount);
-    }
+    public ServiceCharge? Quote(RegisteredAnimal animal, params ServiceType[] services) =>
+        ChargeFor(animal, (FindPrice(animal.Kind.Group(), services) ?? 0) * animal.HeadCount);
+
+    public decimal? FindPrice(AnimalGroup group, params ServiceType[] services) => services.Select(s => FindPrice(s, group)).FirstOrDefault(p => p is not null);
+
+    /// <summary>Koruyucu işlemin fiyatı önce kendi türünden, yoksa genel koruyucu işlem fiyatından bulunur.</summary>
+    public static ServiceType[] ServicesOf(PreventiveProcedure procedure) =>
+    [
+        procedure.Type switch
+        {
+            ProcedureType.Vaccine => ServiceType.Vaccine,
+            ProcedureType.Parasite => ServiceType.Parasite,
+            ProcedureType.Screening => ServiceType.LabTest,
+            _ => ServiceType.Preventive
+        },
+        ServiceType.Preventive
+    ];
 
     /// <summary>Hayvanın sahibine, tutarı belli borç; tutar sıfırsa ya da müşterisi yoksa boş.</summary>
     public ServiceCharge? ChargeFor(RegisteredAnimal animal, decimal amount) =>
-        Math.Round(amount, 2) is > 0 and var rounded && (animal.OwnerCustomer ?? animal.Farm?.Customer) is { } customer
+        Math.Round(amount, 2) is > 0 and var rounded && animal.PayingCustomer() is { } customer
             ? new ServiceCharge(customer, rounded, _today.AddDays(customer.DefaultDueDays))
             : null;
 

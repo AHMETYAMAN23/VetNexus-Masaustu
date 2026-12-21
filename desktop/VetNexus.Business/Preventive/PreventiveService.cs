@@ -91,13 +91,8 @@ internal sealed class PreventiveService(ServiceContext context) : ServiceBase(co
         return new ApplyOptions(animal.Identity, animal.HeadCount, procedures, products);
     });
 
-    private static ServiceCharge? Quote(ServiceBilling billing, RegisteredAnimal animal, PreventiveProcedure procedure) => billing.Quote(animal, procedure.Type switch
-    {
-        ProcedureType.Vaccine => ServiceType.Vaccine,
-        ProcedureType.Parasite => ServiceType.Parasite,
-        ProcedureType.Screening => ServiceType.LabTest,
-        _ => ServiceType.Preventive
-    }, ServiceType.Preventive);
+    private static ServiceCharge? Quote(ServiceBilling billing, RegisteredAnimal animal, PreventiveProcedure procedure) =>
+        billing.Quote(animal, ServiceBilling.ServicesOf(procedure));
 
     private static string Describe(ServiceCharge? charge) => charge is null
         ? "Fiyat tanımlı olmadığı için borç yazılmayacak."
@@ -138,8 +133,7 @@ internal sealed class PreventiveService(ServiceContext context) : ServiceBase(co
         {
             var ledger = new StockLedger(uow, Now, CurrentUserId);
             var amount = form.Amount ?? animal.HeadCount;
-            var items = uow.Query<StockItem>().Where(i => i.ProductId == product.Id).ToList();
-            if ((items.Find(i => ledger.Available(i) >= amount) ?? items.FirstOrDefault()) is { } item)
+            if (ledger.ItemFor(product.Id, amount) is { } item)
             {
                 var lots = ledger.Deduct(item, amount, StockMovementType.Application, SourceTypes.Preventive, application.Id, description);
                 if (!lots.IsSuccess) return Result<Guid>.Fail(lots.Message);
@@ -161,7 +155,7 @@ internal sealed class PreventiveService(ServiceContext context) : ServiceBase(co
     public Result Cancel(Guid applicationId) => Write(Permission.EditRecords, uow =>
     {
         if (uow.Find<PreventiveApplication>(applicationId) is not { IsDeleted: false, IsSkipped: false } application) return Result.Fail(NotFound);
-        if (application.BulkApplicationId is not null) return Result.Fail("Bu uygulama toplu işlemle yazılmış; tek başına iptal edilemez.");
+        if (application.BulkApplicationId is not null) return Result.Fail("Bu uygulama toplu işlemle yazılmış; tek başına iptal edilemez. İşlemin tamamını kaydedildiği gün Toplu işlem ekranından geri alabilirsiniz.");
         application.IsDeleted = true;
         new StockLedger(uow, Now, CurrentUserId).Return(SourceTypes.Preventive, application.Id, "Koruyucu uygulama iptal edildi");
         new ServiceBilling(uow, Now).Cancel(SourceTypes.Preventive, application.Id, "uygulama iptal edildi");
