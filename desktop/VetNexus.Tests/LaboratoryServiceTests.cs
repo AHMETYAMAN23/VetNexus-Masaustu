@@ -1,6 +1,4 @@
 using System.Text;
-using VetNexus.Business.Animals;
-using VetNexus.Business.Clinic;
 using VetNexus.Business.Common;
 using VetNexus.Business.Laboratory;
 using Microsoft.EntityFrameworkCore;

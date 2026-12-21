@@ -35,7 +35,6 @@ public sealed partial class Validator
     public Validator Email(string? value, string field) =>
         Check(string.IsNullOrWhiteSpace(value) || EmailPattern().IsMatch(value.Trim()), field, "Geçerli bir e-posta adresi girin.");
 
-    public Result ToResult() => IsValid ? Result.Ok() : Result.Invalid(_errors);
     public Result<T> Fail<T>() => Result<T>.Invalid(_errors);
     public Result Fail() => Result.Invalid(_errors);
 

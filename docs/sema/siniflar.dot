@@ -1,0 +1,7 @@
+digraph siniflar { rankdir=BT; nodesep=0.25; ranksep=0.55; compound=true;
+node[shape=box,style=filled,fillcolor="#f6f1e6",color="#1f3d2e",fontname="DejaVu Sans",fontsize=11]; edge[arrowhead=empty,color="#1f3d2e",fontname="DejaVu Sans",fontsize=9];
+graph[fontname="DejaVu Sans Bold",fontsize=12,color="#9aa79f",style=rounded];
+subgraph cluster_e { label="Entities: kalıtım";
+BaseEntity[label="«abstract»\nBaseEntity\nId, CreatedAt, UpdatedAt,\nIsDeleted, RowVersion"]; RegisteredAnimal[label="«abstract»\nRegisteredAnimal\nBuildIdentity(), AgeInDays(),\nMatches(), HeadCount"]; Animal[label="«abstract»\nAnimal\nGivesMilk()"]; Customer[label="«abstract»\nCustomer\nDisplayName, IdentityNo"];
+RegisteredAnimal->BaseEntity; Animal->RegisteredAnimal; PoultryFlock->RegisteredAnimal; Cattle->Animal; SmallRuminant->Animal; Horse->Animal; Pet->Animal; ExoticAnimal->Animal; Customer->BaseEntity; PersonCustomer->Customer; CompanyCustomer->Customer; }
+}

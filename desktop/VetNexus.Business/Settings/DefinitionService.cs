@@ -1,5 +1,3 @@
-using VetNexus.Business.Clinic;
-
 namespace VetNexus.Business.Settings;
 
 /// <summary>Liste satırı ve düzenleme formu; yeni kayıtta <c>Id</c> boştur.</summary>

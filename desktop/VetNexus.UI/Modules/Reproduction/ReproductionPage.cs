@@ -1,7 +1,6 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.People;
 using VetNexus.Business.Reproduction;
-using VetNexus.UI.Modules.Clinic;
 
 namespace VetNexus.UI.Modules.Reproduction;
 

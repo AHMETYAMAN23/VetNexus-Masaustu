@@ -1,0 +1,8 @@
+digraph katmanlar { rankdir=LR; nodesep=0.3; ranksep=0.8;
+node[shape=box,style=filled,fillcolor="#f6f1e6",color="#1f3d2e",fontname="DejaVu Sans",fontsize=11]; edge[color="#1f3d2e",fontname="DejaVu Sans",fontsize=9];
+graph[fontname="DejaVu Sans Bold",fontsize=12,color="#9aa79f",style=rounded];
+subgraph cluster_ui { label="UI"; ModulePage[label="«abstract»\nModulePage"]; EditDialog[label="«abstract»\nEditDialog"]; AppointmentsPage; AppointmentDialog; AppointmentsPage->ModulePage[arrowhead=empty]; AppointmentDialog->EditDialog[arrowhead=empty]; }
+subgraph cluster_b { label="Business"; IAppointmentService[label="«interface»\nIAppointmentService"]; AppointmentService; ServiceBase[label="«abstract»\nServiceBase\nRead(), Write()"]; TriageAdviser; IAiClient[label="«interface»\nIAiClient"]; AiClientBase[label="«abstract»\nAiClientBase"]; OllamaClient; GeminiClient;
+AppointmentService->IAppointmentService[arrowhead=empty,style=dashed]; AppointmentService->ServiceBase[arrowhead=empty]; AppointmentService->TriageAdviser; AiReader; TriageAdviser->AiReader; AiReader->IAiClient; AiClientBase->IAiClient[arrowhead=empty,style=dashed]; OllamaClient->AiClientBase[arrowhead=empty]; GeminiClient->AiClientBase[arrowhead=empty]; }
+subgraph cluster_d { label="DataAccess"; IUnitOfWork[label="«interface»\nIUnitOfWork"]; Repository[label="Repository<T>"]; VetNexusDbContext; IUnitOfWork->Repository; Repository->VetNexusDbContext; }
+AppointmentsPage->IAppointmentService; AppointmentDialog->IAppointmentService; ServiceBase->IUnitOfWork; }

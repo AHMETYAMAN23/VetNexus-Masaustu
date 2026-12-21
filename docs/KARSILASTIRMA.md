@@ -43,7 +43,7 @@ Kaynak: [ANALIZ.md](ANALIZ.md) (web kodundan çıkarılan envanter) ve `desktop/
 
 | Web varlığı | Masaüstü karşılığı | Durum | Not |
 |---|---|---|---|
-| Kullanici | `User` | Farklı | BCrypt (web PBKDF2); müşteri bağı portal içindi, yok |
+| Kullanici | `User` | Farklı | BCrypt (web PBKDF2) |
 | Veteriner, VeterinerCalismaSaati, VeterinerIzin | `Veterinarian`, `VeterinarianWorkingHour`, `VeterinarianLeave` | Var | |
 | Musteri (Sahis, Kurum) | `Customer` → `PersonCustomer`, `CompanyCustomer` | Var | Tek tablo, kalıtım |
 | Isletme | `Farm` | Var | |

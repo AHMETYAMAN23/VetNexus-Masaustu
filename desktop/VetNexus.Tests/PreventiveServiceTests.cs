@@ -1,7 +1,6 @@
 using VetNexus.Business.Animals;
 using VetNexus.Business.Common;
 using VetNexus.Business.Finance;
-using VetNexus.Business.People;
 using VetNexus.Business.Preventive;
 using VetNexus.Business.Stock;
 using VetNexus.DataAccess.Repositories;

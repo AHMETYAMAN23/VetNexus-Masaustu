@@ -44,18 +44,18 @@ internal sealed class WithdrawalService(ServiceContext context) : ServiceBase(co
 
     public WithdrawalCalendar Calendar(Guid? farmId) => Read(uow =>
     {
-        var rows = Rows(uow, uow.Query<Treatment>().WithWithdrawalFrom(Today), farmId);
+        var rows = Rows(uow.Query<Treatment>().WithWithdrawalFrom(Today), farmId);
         return new WithdrawalCalendar(
             rows.Where(r => r.Ends.IsActive(Today)).Select(r => r with { Ends = r.Ends.ActiveOn(Today) }).ToList(),
             rows.Where(r => r.Ends.EndsOn(Today)).ToList());
     });
 
     public IReadOnlyList<WithdrawalRow> SlaughterCheck(DateOnly day, Guid? farmId) => Read(uow =>
-        Rows(uow, uow.Query<Treatment>().Where(t => t.MeatWithdrawalEnd > day), farmId)
+        Rows(uow.Query<Treatment>().Where(t => t.MeatWithdrawalEnd > day), farmId)
             .Where(r => r.Kind is AnimalKind.Cattle or AnimalKind.Sheep or AnimalKind.Goat).ToList());
 
     /// <summary>Hayvan başına tek satır; kayıttan çıkmış hayvanlar listelenmez.</summary>
-    private List<WithdrawalRow> Rows(IUnitOfWork uow, IQueryable<Treatment> treatments, Guid? farmId) => treatments.AsNoTracking()
+    private List<WithdrawalRow> Rows(IQueryable<Treatment> treatments, Guid? farmId) => treatments.AsNoTracking()
         .Include(t => t.Animal.Farm).Include(t => t.Animal.OwnerCustomer).Include(t => t.StockItem)
         .Where(t => !t.Animal.IsDeleted && (farmId == null || t.Animal.FarmId == farmId)).ToList()
         .GroupBy(t => t.AnimalId).Select(g =>

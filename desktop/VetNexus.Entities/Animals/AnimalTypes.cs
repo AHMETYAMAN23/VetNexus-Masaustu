@@ -67,9 +67,6 @@ public class Pet : Animal
     public bool IsPetvetRegistered { get; set; }
     public DateOnly? PetvetRegisteredOn { get; set; }
 
-    public bool IsSenior(DateOnly today, BreedSize? size) =>
-        AgeInDays(today) / 365.25 >= (size is BreedSize.Large or BreedSize.Giant ? 6 : 7);
-
     public override bool Matches(PreventiveProcedure procedure, DateOnly today) =>
         base.Matches(procedure, today)
         && (procedure.NeuteredCondition is null || procedure.NeuteredCondition == IsNeutered)

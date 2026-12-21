@@ -1,5 +1,4 @@
 using VetNexus.Business.People;
-using VetNexus.Entities;
 using VetNexus.Tests.Infrastructure;
 
 namespace VetNexus.Tests;

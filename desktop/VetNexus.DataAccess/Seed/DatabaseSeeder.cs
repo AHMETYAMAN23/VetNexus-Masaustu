@@ -1,5 +1,3 @@
-using VetNexus.DataAccess.Repositories;
-
 namespace VetNexus.DataAccess.Seed;
 
 /// <summary>Veritabanını güncel şemaya getirir; boşsa tanımları, kullanıcıları ve örnek kayıtları yükler.</summary>
