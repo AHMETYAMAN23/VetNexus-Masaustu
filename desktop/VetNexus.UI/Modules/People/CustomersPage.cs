@@ -1,27 +1,32 @@
 using DevExpress.XtraEditors;
 using VetNexus.Business.Animals;
+using VetNexus.Business.Finance;
 using VetNexus.Business.People;
+using VetNexus.UI.Modules.Finance;
 
 namespace VetNexus.UI.Modules.People;
 
-/// <summary>Müşteri listesi; altta seçili müşterinin işletme ve hayvanları. Değişiklikler yalnız yönetici ve sekretere açıktır.</summary>
+/// <summary>Müşteri listesi; altta seçili müşterinin işletmeleri, hayvanları ve hesabı. Değişiklikler yalnız yönetici ve sekretere açıktır.</summary>
 public sealed class CustomersPage : ModulePage
 {
     private readonly ICustomerService _service;
     private readonly IFarmService _farms;
     private readonly IAnimalService _animals;
+    private readonly IAccountService _accounts;
     private readonly IVeterinarianService _veterinarians;
-    private readonly DataGrid _grid = new(), _farmGrid = new(), _animalGrid = new();
+    private readonly DataGrid _grid = new(), _farmGrid = new(), _animalGrid = new(), _accountGrid = new();
+    private readonly DevExpress.XtraTab.XtraTabPage _accountTab;
     private readonly SearchControl _search;
     private readonly Choice<bool?> _type;
     private readonly CheckEdit _includeInactive;
     private readonly SimpleButton _edit, _addFarm, _toggle;
 
-    public CustomersPage(ICustomerService service, IFarmService farms, IAnimalService animals, IVeterinarianService veterinarians, ICurrentUser user) : base("Müşteriler")
+    public CustomersPage(ICustomerService service, IFarmService farms, IAnimalService animals, IAccountService accounts, IVeterinarianService veterinarians, ICurrentUser user) : base("Müşteriler")
     {
         _service = service;
         _farms = farms;
         _animals = animals;
+        _accounts = accounts;
         _veterinarians = veterinarians;
         var canEdit = user.Can(Permission.EditCustomers);
 
@@ -57,6 +62,7 @@ public sealed class CustomersPage : ModulePage
         var tabs = Tabs();
         Tab(tabs, "İşletmeleri", _farmGrid);
         Tab(tabs, "Hayvanları", _animalGrid);
+        _accountTab = Tab(tabs, "Hesabı", _accountGrid.EntryColumns(withCustomer: false));
         Body.Controls.Add(Split(_grid, tabs, 240, below: true));
         Body.Controls.Add(filters);
     }
@@ -82,13 +88,18 @@ public sealed class CustomersPage : ModulePage
         {
             _farmGrid.SetRows<FarmRow>([]);
             _animalGrid.SetRows<AnimalRow>([]);
+            _accountGrid.SetRows<EntryRow>([]);
+            _accountTab.Text = "Hesabı";
             return;
         }
 
-        Fetch(() => (Farms: _farms.List(customerId: row.Id), Animals: _animals.List(new AnimalFilter { CustomerId = row.Id })), details =>
+        Fetch(() => (Farms: _farms.List(customerId: row.Id), Animals: _animals.List(new AnimalFilter { CustomerId = row.Id }), Account: _accounts.GetAccount(row.Id)), details =>
         {
             _farmGrid.SetRows(details.Farms);
             _animalGrid.SetRows(details.Animals);
+            if (!details.Account.IsSuccess) return;
+            _accountGrid.SetRows(details.Account.Value.Entries);
+            _accountTab.Text = $"Hesabı (bakiye {details.Account.Value.Balance.ToMoney()})";
         });
     }
 

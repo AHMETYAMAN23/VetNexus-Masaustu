@@ -29,7 +29,8 @@ public abstract class EditDialog : XtraForm
     /// <param name="columns">Yan yana alan sayısı.</param>
     /// <param name="height">Sabit yükseklik; 0 ise içeriğe göre.</param>
     /// <param name="saveText">Onay düğmesinin metni.</param>
-    protected EditDialog(string title, int columns = 2, int height = 0, string saveText = "Kaydet")
+    /// <param name="canCancel">Yalnız bilgi gösteren pencerede "Vazgeç" düğmesi gereksizdir.</param>
+    protected EditDialog(string title, int columns = 2, int height = 0, string saveText = "Kaydet", bool canCancel = true)
     {
         Theme.ApplyTo(this);
         Text = title;
@@ -44,6 +45,7 @@ public abstract class EditDialog : XtraForm
         var save = Theme.Button(saveText, ButtonKind.Primary, (_, _) => Submit());
         var cancel = Theme.Button("Vazgeç");
         cancel.DialogResult = DialogResult.Cancel;
+        cancel.Visible = canCancel;
         _buttons.Controls.Add(save);
         _buttons.Controls.Add(cancel);
         AcceptButton = save;
