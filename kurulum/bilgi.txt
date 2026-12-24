@@ -1,0 +1,26 @@
+﻿VetNexus - Karma Veteriner Kliniği Otomasyonu, sürüm 1.0.0
+
+Bu kurulum şunları yapar:
+
+  1. VetNexus programını Program Files\VetNexus klasörüne kopyalar.
+     .NET 8 programın içinde gelir; ayrıca kurmanız gerekmez.
+
+  2. Bilgisayarda Microsoft SQL Server LocalDB yoksa onu da kurar.
+     LocalDB, Microsoft'un ücretsiz SQL Server Express LocalDB bileşenidir;
+     Microsoft lisans koşullarına göre kurulur.
+
+  3. Masaüstüne ve Başlat menüsüne kısayol ekler.
+
+İlk açılışta veritabanı kendiliğinden kurulur ve örnek veri yüklenir.
+Bu ilk açılış bir iki dakika sürebilir.
+
+Giriş bilgileri:
+
+  Kullanıcı adı   Rol          Parola
+  admin           Yönetici     Admin123
+  yonetici        Yönetici     Demo123
+  dr.ayse         Veteriner    Demo123
+  dr.mehmet       Veteriner    Demo123
+  sekreter        Sekreter     Demo123
+
+Program kaldırıldığında veritabanı silinmez.

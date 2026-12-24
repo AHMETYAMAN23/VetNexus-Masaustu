@@ -48,6 +48,20 @@ SQL Server LocalDB, BCrypt, xUnit. Yapay zeka: Ollama (yerel) ya da Google Gemin
 Veritabanı ilk açılışta kendiliğinden kurulur ve örnek veri yüklenir; ayrıca `dotnet ef database update` gerekmez.
 Örnek veriyi baştan kurmak için veritabanını silip uygulamayı açmak yeterlidir.
 
+## Kurulum dosyası (setup.exe)
+
+Programı başka bir bilgisayara kurmak için tek dosyalık kurulum üretilir. Kurulum .NET 8'i programla birlikte getirir,
+SQL Server LocalDB yoksa onu da kurar ve kendi `appsettings.json` dosyasını koyar (yapay zeka kapalı, demo parolaları
+`Admin123` / `Demo123`).
+
+1. Inno Setup 6'yı kurun: `winget install JRSoftware.InnoSetup`
+2. `SqlLocalDB.msi` dosyasını `kurulum/` klasörüne koyun. Microsoft'un SQL Server Express kurulum aracı indirir:
+   `SQL2022-SSEI-Expr.exe /ACTION=Download /MEDIATYPE=LocalDB /QUIET /MEDIAPATH=<klasör>`
+3. `kurulum/derle.ps1` betiğini çalıştırın. Çıktı: `kurulum/cikti/VetNexus-Kurulum-1.0.0.exe`
+
+Windows Akıllı Uygulama Denetimi açık olan bilgisayarlar imzasız programları engeller; kurulum orada çalışmaz.
+Adım adım kurulum ekranları: [RAPOR.md, bölüm 5](../docs/RAPOR.md).
+
 ## Giriş
 
 | Kullanıcı | Rol | Parola |

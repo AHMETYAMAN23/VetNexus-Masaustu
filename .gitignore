@@ -19,3 +19,8 @@ graphify-out/.graphify_root
 
 # Başka bilgisayara taşınan kaynak paketi
 paket/
+
+# Kurulum paketinin üretilen ve indirilen dosyaları
+kurulum/yayin/
+kurulum/cikti/
+kurulum/SqlLocalDB.msi

@@ -1,0 +1,10 @@
+digraph etkilesim { rankdir=TB; nodesep=0.5; ranksep=0.35;
+node[fontname="DejaVu Sans",fontsize=11,color="#1f3d2e",shape=box,style="rounded,filled",fillcolor="#f6f1e6"]; edge[color="#1f3d2e",fontname="DejaVu Sans",fontsize=9];
+bas[shape=circle,style=filled,fillcolor="#1f3d2e",label="",width=0.25]; son[shape=doublecircle,style=filled,fillcolor="#1f3d2e",label="",width=0.2];
+giris[shape=tab,label="sd Giriş\nLoginForm → AuthService → Session"]; d1[shape=diamond,style=filled,fillcolor="white",label="Parola\ndoğru mu?",fontsize=10];
+menu[shape=tab,label="sd Menü\nMainForm → Navigation (role göre süzülür)"];
+d2[shape=diamond,style=filled,fillcolor="white",label="Seçilen\nsayfa",fontsize=10];
+r1[shape=tab,label="ref\nRandevu oluştur"]; r2[shape=tab,label="ref\nTedavi kaydet"]; r3[shape=tab,label="ref\nRapor üret"];
+d3[shape=diamond,style=filled,fillcolor="white",label="Çıkış mı?",fontsize=10];
+bas->giris->d1; d1->giris[label="hayır"]; d1->menu[label="evet"]; menu->d2; d2->{r1 r2 r3}; {r1 r2 r3}->d3; d3->menu[label="hayır"]; d3->son[label="evet"];
+}

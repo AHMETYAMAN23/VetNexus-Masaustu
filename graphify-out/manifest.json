@@ -492,10 +492,10 @@
     "semantic_hash": "736712b383ed384db46cfd65f4d52dd8"
   },
   "desktop/VetNexus.UI/Common/ModulePage.cs": {
-    "mtime": 1797876800.8361857,
-    "seen": 1797879460.8075886,
-    "ast_hash": "98da53902a44174649d7be5fb721b2f9",
-    "semantic_hash": "98da53902a44174649d7be5fb721b2f9"
+    "mtime": 1797973681.7148738,
+    "seen": 1797975204.271695,
+    "ast_hash": "60bb6bd53b1cca15bf4619010aa4b131",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Common/Navigation.cs": {
     "mtime": 1797875103.1127837,
@@ -534,10 +534,10 @@
     "semantic_hash": "90d9c9b8e9855c51e6f2bd8d873f79c3"
   },
   "desktop/VetNexus.UI/VetNexus.UI.csproj": {
-    "mtime": 1797875638.1969771,
-    "seen": 1797879460.8075886,
-    "ast_hash": "6eaeb96c5fbe45d8100d832181258c71",
-    "semantic_hash": "6eaeb96c5fbe45d8100d832181258c71"
+    "mtime": 1797941462.418805,
+    "seen": 1797975204.271695,
+    "ast_hash": "21548902e38a17f7fb32537b84319ae1",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.sln": {
     "mtime": 1797838281.2499993,
@@ -618,10 +618,10 @@
     "semantic_hash": "fed111285da378a64717de497b677a89"
   },
   "desktop/README.md": {
-    "mtime": 1797880358.1291807,
-    "seen": 1797880731.9396577,
-    "ast_hash": "0b3598557f9245371266c2486a26ddc0",
-    "semantic_hash": "0b3598557f9245371266c2486a26ddc0"
+    "mtime": 1797975184.190427,
+    "seen": 1797975204.271695,
+    "ast_hash": "4ac3a99f46122633018e4e799bfcd47e",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Business/Animals/AnimalExitService.cs": {
     "mtime": 1797843613.1537097,
@@ -1536,10 +1536,10 @@
     "semantic_hash": "9edd3d59b44fa1f700065f2ceb3e5718"
   },
   "desktop/VetNexus.UI/Common/TrendChart.cs": {
-    "mtime": 1797875103.1466074,
-    "seen": 1797879460.8075886,
-    "ast_hash": "2870cc536f631acd2f1794c7ec1ba62b",
-    "semantic_hash": "2870cc536f631acd2f1794c7ec1ba62b"
+    "mtime": 1797973646.0018158,
+    "seen": 1797975204.271695,
+    "ast_hash": "26c581fd5bdbb0cd5a499753428ebf11",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Common/Waiting.cs": {
     "mtime": 1797871292.9046237,
@@ -1752,10 +1752,10 @@
     "semantic_hash": "d9f87f2802d969a049b446495d330f6c"
   },
   "docs/RAPOR.md": {
-    "mtime": 1797881197.05627,
-    "seen": 1797881216.0062444,
-    "ast_hash": "dc194da0cff3a21ffeb5ed7a32eb3bbf",
-    "semantic_hash": "dc194da0cff3a21ffeb5ed7a32eb3bbf"
+    "mtime": 1798143266.9590316,
+    "seen": 1798143313.8759785,
+    "ast_hash": "2e15985daec3031e21399a7394501f48",
+    "semantic_hash": ""
   },
   "docs/ekran/01-giris.png": {
     "mtime": 1797880363.0,
@@ -1840,5 +1840,305 @@
     "seen": 1797880731.9396577,
     "ast_hash": "2dc48c6838d1edac6837f137246efa78",
     "semantic_hash": "2dc48c6838d1edac6837f137246efa78"
+  },
+  "docs/rapor_docx.py": {
+    "mtime": 1797975133.7586472,
+    "seen": 1797975204.271695,
+    "ast_hash": "914871ba108eec9536d1227c03162c10",
+    "semantic_hash": ""
+  },
+  "docs/sema/ciz.py": {
+    "mtime": 1797974897.2641501,
+    "seen": 1797975204.271695,
+    "ast_hash": "ff7122776b7c02145fe72251d83415dd",
+    "semantic_hash": ""
+  },
+  "kurulum/derle.ps1": {
+    "mtime": 1797941587.6602,
+    "seen": 1797975204.271695,
+    "ast_hash": "06d18f5afd8ef3b737237845c203d6f5",
+    "semantic_hash": ""
+  },
+  "kurulum/bilgi.txt": {
+    "mtime": 1797941587.5619562,
+    "seen": 1797975204.271695,
+    "ast_hash": "99a12499811c80c2443e64a665532ca3",
+    "semantic_hash": ""
+  },
+  "docs/RAPOR.pdf": {
+    "mtime": 1798143284.0700877,
+    "seen": 1798143313.8759785,
+    "ast_hash": "5df83af028adcea80b37bbc16248ea2c",
+    "semantic_hash": ""
+  },
+  "docs/ornek-cikti/alacak-yaslandirma-raporu.pdf": {
+    "mtime": 1797974808.3427155,
+    "seen": 1797975204.271695,
+    "ast_hash": "1b2d89850abe3c8557da660da8a43413",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/01-gosterge-paneli.png": {
+    "mtime": 1797974492.1981306,
+    "seen": 1797975204.271695,
+    "ast_hash": "259cdcb8478b2232eddad430cdd31adb",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/02-raporlar.png": {
+    "mtime": 1797974497.5815718,
+    "seen": 1797975204.271695,
+    "ast_hash": "e48090bcb6c226fd2fd1fc5ef3cee04b",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/03-musteriler.png": {
+    "mtime": 1797974503.086784,
+    "seen": 1797975204.271695,
+    "ast_hash": "6d8249709be3213270974de15bf9d607",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/04-isletmeler.png": {
+    "mtime": 1797974508.538672,
+    "seen": 1797975204.271695,
+    "ast_hash": "2bc1f84383a39ed111cdc558bc97790d",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/05-hayvanlar.png": {
+    "mtime": 1797974513.969218,
+    "seen": 1797975204.271695,
+    "ast_hash": "1cc77e273027ba2311df96f6d26f2489",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/06-randevular.png": {
+    "mtime": 1797974519.4760413,
+    "seen": 1797975204.271695,
+    "ast_hash": "e174a5f6d7ba9ed66b98cd398fb02c59",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/07-muayene-tedavi.png": {
+    "mtime": 1797974524.8989706,
+    "seen": 1797975204.271695,
+    "ast_hash": "291de6e43b7629ff4480d89a1ce0eb76",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/08-arinma-takvimi.png": {
+    "mtime": 1797974530.3440158,
+    "seen": 1797975204.271695,
+    "ast_hash": "e97dda6f62841f501edd6e0c361f64bd",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/09-koruyucu-hekimlik.png": {
+    "mtime": 1797974535.8137941,
+    "seen": 1797975204.271695,
+    "ast_hash": "d39bfd456c35638dafc94aae3c2cd33b",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/10-toplu-islem.png": {
+    "mtime": 1797974541.2498758,
+    "seen": 1797975204.271695,
+    "ast_hash": "21eaa7a583db5772f3fad8d6f2f69cad",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/11-operasyon-yatis.png": {
+    "mtime": 1797974546.674645,
+    "seen": 1797975204.271695,
+    "ast_hash": "a9b1a3e77d18b75f4e54e47b7bbbad65",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/12-ureme-tohumlama.png": {
+    "mtime": 1797974552.0512455,
+    "seen": 1797975204.271695,
+    "ast_hash": "c73f1eca38c2f079f3c24770e5cf7e44",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/13-sut-verimi.png": {
+    "mtime": 1797974557.5301993,
+    "seen": 1797975204.271695,
+    "ast_hash": "cfb85602847472b84a0b7b2fc4cf1a03",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/14-antibiyogram.png": {
+    "mtime": 1797974562.8891115,
+    "seen": 1797975204.271695,
+    "ast_hash": "3a27bb0fe6b1ac51628b4df499855576",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/15-laboratuvar.png": {
+    "mtime": 1797974568.437941,
+    "seen": 1797975204.271695,
+    "ast_hash": "2e1bb5aff3de0b7649d1de7bd64de7b3",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/16-egzotik-takip.png": {
+    "mtime": 1797974573.9537015,
+    "seen": 1797975204.271695,
+    "ast_hash": "60b0d0e450d901de50624761cf17b487",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/17-saha-plani.png": {
+    "mtime": 1797974587.1328325,
+    "seen": 1797975204.271695,
+    "ast_hash": "cd822566baf394c347538a1a47f3a5ed",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/18-bolgesel-risk.png": {
+    "mtime": 1797974592.4673972,
+    "seen": 1797975204.271695,
+    "ast_hash": "00ac7065d6e9db1a07bc6cf5a22dc0fb",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/19-cari-hesap.png": {
+    "mtime": 1797974597.9025598,
+    "seen": 1797975204.271695,
+    "ast_hash": "87be01a84603d5f1e2c3050f6cd44a84",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/20-hesap-hareketleri.png": {
+    "mtime": 1797974603.2710035,
+    "seen": 1797975204.271695,
+    "ast_hash": "61f0ad9a091fdfbb726ae90601983d92",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/21-cek-senet.png": {
+    "mtime": 1797974608.5991535,
+    "seen": 1797975204.271695,
+    "ast_hash": "0d0c5c2bfa6ccfeb9828b64aa60f79ee",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/22-kasa-giderler.png": {
+    "mtime": 1797974613.9540102,
+    "seen": 1797975204.271695,
+    "ast_hash": "f8d4c7e225a59d6ffc0ff78883259461",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/23-depo.png": {
+    "mtime": 1797974619.3763952,
+    "seen": 1797975204.271695,
+    "ast_hash": "0deda7140a8e469cc10918cc43ee61dc",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/24-stok-hareketleri.png": {
+    "mtime": 1797974624.8137636,
+    "seen": 1797975204.271695,
+    "ast_hash": "646c972e51cef14fff8fc40aeace87ea",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/25-bogalar-azot.png": {
+    "mtime": 1797974630.2166264,
+    "seen": 1797975204.271695,
+    "ast_hash": "efb875d26bb826db2aeb36b6a844a32b",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/26-ats-disa-aktarim.png": {
+    "mtime": 1797974635.570897,
+    "seen": 1797975204.271695,
+    "ast_hash": "774b2887a5e906be352ddbf8c3a92529",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/27-klinik-asistani.png": {
+    "mtime": 1797974640.8868892,
+    "seen": 1797975204.271695,
+    "ast_hash": "b5f3913f9c22a59140670d12037b0711",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/28-mesajlar.png": {
+    "mtime": 1797974646.342101,
+    "seen": 1797975204.271695,
+    "ast_hash": "33a6679bb9e861e2bd294d3d69d40eb9",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/29-veterinerler.png": {
+    "mtime": 1797974651.8570387,
+    "seen": 1797975204.271695,
+    "ast_hash": "a961c71487ca9ff121d010a7c33ccbb3",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/30-hizmet-fiyatlari.png": {
+    "mtime": 1797974662.4916284,
+    "seen": 1797975204.271695,
+    "ast_hash": "977be1fa36d2500be7dbb7d9d49d5a04",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/31-ayarlar.png": {
+    "mtime": 1797974667.7947679,
+    "seen": 1797975204.271695,
+    "ast_hash": "ae50d090fd81e59f477a47d3a4609320",
+    "semantic_hash": ""
+  },
+  "docs/ekran/formlar/32-rapor-onizleme.png": {
+    "mtime": 1797974733.0312388,
+    "seen": 1797975204.271695,
+    "ast_hash": "cb7703f0c322587e0db2ef966d8b96b6",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k01-bilgi.png": {
+    "mtime": 1797972668.4995058,
+    "seen": 1797975204.271695,
+    "ast_hash": "ffc252c47ae7ffe2b921b4943f501d7b",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k02-klasor.png": {
+    "mtime": 1797972814.7089248,
+    "seen": 1797975204.271695,
+    "ast_hash": "95925a48e7f1ada3117ea60d03bf9650",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k03-islemler.png": {
+    "mtime": 1797972818.4219968,
+    "seen": 1797975204.271695,
+    "ast_hash": "290ee4104c3f7d2edc072cc1a143b6fe",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k04-hazir.png": {
+    "mtime": 1797972822.0988934,
+    "seen": 1797975204.271695,
+    "ast_hash": "224d5963814ce020a6ed93e67ca3ad17",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k05-son.png": {
+    "mtime": 1797973091.4542072,
+    "seen": 1797975204.271695,
+    "ast_hash": "7ada1bed1bb4a805aa21c008f84a3716",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k06-giris.png": {
+    "mtime": 1797972566.1161904,
+    "seen": 1797975204.271695,
+    "ast_hash": "fedaea02f391ec818dfe2b698cc873aa",
+    "semantic_hash": ""
+  },
+  "docs/ekran/kurulum/k07-devexpress.png": {
+    "mtime": 1797974298.3302515,
+    "seen": 1797975204.271695,
+    "ast_hash": "33039e03609b71de31750a89a2e57d28",
+    "semantic_hash": ""
+  },
+  "docs/sema/aktivite.png": {
+    "mtime": 1797971902.095065,
+    "seen": 1797975204.271695,
+    "ast_hash": "f060d0f5c5278922ee26d4e04f97a71b",
+    "semantic_hash": ""
+  },
+  "docs/sema/etkilesim.png": {
+    "mtime": 1797971902.602244,
+    "seen": 1797975204.271695,
+    "ast_hash": "ccbdf203638950441094124b0cb4ff78",
+    "semantic_hash": ""
+  },
+  "docs/sema/gantt.png": {
+    "mtime": 1797974897.5016253,
+    "seen": 1797975204.271695,
+    "ast_hash": "f58aca032398c00a9f70ee77b3593df7",
+    "semantic_hash": ""
+  },
+  "docs/sema/kullanim.png": {
+    "mtime": 1797971916.5855668,
+    "seen": 1797975204.271695,
+    "ast_hash": "7d5611f25e445ecbcf7dea02398ae98c",
+    "semantic_hash": ""
+  },
+  "docs/sema/sirali.png": {
+    "mtime": 1797974897.5330825,
+    "seen": 1797975204.271695,
+    "ast_hash": "a52a9ac6734cc28d33822e7d4cc4bfd7",
+    "semantic_hash": ""
   }
 }

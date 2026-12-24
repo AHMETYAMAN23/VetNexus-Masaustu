@@ -1,0 +1,13 @@
+digraph aktivite { rankdir=TB; nodesep=0.4; ranksep=0.35;
+node[fontname="DejaVu Sans",fontsize=11,color="#1f3d2e",shape=box,style="rounded,filled",fillcolor="#f6f1e6"]; edge[color="#1f3d2e",fontname="DejaVu Sans",fontsize=9];
+bas[shape=circle,style=filled,fillcolor="#1f3d2e",label="",width=0.25];
+son[shape=doublecircle,style=filled,fillcolor="#1f3d2e",label="",width=0.2];
+sec[label="Hayvanı ve muayeneyi seç"]; gir[label="Tanı, ilaç ve doz gir"]; dog[label="Alanları doğrula",shape=diamond,style=filled,fillcolor="white",fontsize=10];
+hata[label="Hatalı alanları işaretle"]; stk[label="Stok yeterli mi?",shape=diamond,style=filled,fillcolor="white",fontsize=10]; uyar[label="Stok yetersiz uyarısı"];
+cat1[shape=box,style=filled,fillcolor="#1f3d2e",label="",height=0.06,width=3.2];
+d1[label="Son kullanma tarihi en yakın\npartiden stok düş"]; d2[label="Müşteriye borç yaz"]; d3[label="Süt / et arınma\nsüresini hesapla"];
+cat2[shape=box,style=filled,fillcolor="#1f3d2e",label="",height=0.06,width=3.2];
+kaydet[label="Tek veritabanı işleminde kaydet"]; ok[label="Başarı mesajı ve listeyi yenile"];
+bas->sec->gir->dog; dog->hata[label="hatalı"]; hata->gir; dog->stk[label="geçerli"]; stk->uyar[label="hayır"]; uyar->gir;
+stk->cat1[label="evet"]; cat1->{d1 d2 d3}; {d1 d2 d3}->cat2; cat2->kaydet->ok->son;
+}

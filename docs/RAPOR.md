@@ -1,47 +1,348 @@
-# VetNexus: Veteriner Klinik Otomasyonu
+---
+universite: FIRAT ÜNİVERSİTESİ
+fakulte: TEKNOLOJİ FAKÜLTESİ
+bolum: Yazılım Mühendisliği Bölümü
+ders: YMH219 – NESNE TABANLI PROGRAMLAMA
+alt: Dersi Proje Uygulaması ve Dokümantasyonu
+proje: VetNexus: Karma Veteriner Kliniği Otomasyonu
+gelistiren: "[DOLDURULACAK: öğrenci numarası] Ahmet YAMAN"
+yurutuculer: "Dr. Öğr. Üyesi V. Cem BAYDOĞAN; Arş. Gör. Beyzanur DURMUŞ"
+tarih: ARALIK – 2026
+---
 
-Nesne Tabanlı Programlama, Dönem Projesi Raporu
+## ÖNSÖZ VE TEŞEKKÜR
 
-| | |
-|---|---|
-| Ad soyad | **[DOLDURULACAK]** |
-| Öğrenci numarası | **[DOLDURULACAK]** |
-| Proje adı | VetNexus Veteriner Klinik Otomasyonu |
-| Proje türü | Bireysel |
-| Teslim tarihi | **[DOLDURULACAK]** |
+Hayatım boyunca ve bu çalışma süresince desteklerini esirgemeyen aileme ve arkadaşlarıma teşekkür ederim. Bu projeyi
+gerçekleştirirken yararlandığım bütün kaynakları Kaynaklar bölümünde bildirdiğimi taahhüt ederim.
 
-## 1. Özet ve projenin amacı
+Ahmet YAMAN
 
-VetNexus, hem kedi köpek hem de çiftlik hayvanı bakan karma bir veteriner kliniğinin günlük işlerini tek programda toplayan
-bir Windows masaüstü uygulamasıdır. Müşteri ve hayvan kaydından randevuya, muayeneden stok düşümüne ve tahsilata kadar
-bütün adımlar birbirine bağlıdır: bir tedavi kaydedildiğinde ilaç stoktan düşer, müşteriye borç yazılır ve hayvanın süt ile
-et arınma süresi hesaplanır.
+## İÇİNDEKİLER
 
-Projenin amacı, derste görülen nesne tabanlı programlama kavramlarını gerçek bir ihtiyacı karşılayan, veritabanına bağlı ve
-katmanlı bir uygulamada bir araya getirmektir. Uygulama aynı adlı bir web demosunun masaüstü sürümüdür; kod C# Windows Forms
-için yeniden yazılmıştır.
+## 1. GİRİŞ
+
+### 1.1. Projenin Tanıtılması
+
+VetNexus, hem kedi köpek hem de çiftlik hayvanı bakan karma bir veteriner kliniğinin günlük işlerini tek programda
+toplayan bir Windows masaüstü uygulamasıdır. Büyükbaş, küçükbaş, kanatlı, at, evcil ve egzotik hayvanlar aynı programda
+izlenir. Müşteri ve hayvan kaydından randevuya, muayeneden stok düşümüne ve tahsilata kadar bütün adımlar birbirine
+bağlıdır: bir tedavi kaydedildiğinde ilaç stoktan düşer, müşteriye borç yazılır ve hayvanın süt ile et arınma süresi
+hesaplanır.
+
+Uygulama aynı adlı bir web demosunun masaüstü sürümüdür; kod C# ve Windows Forms için yeniden yazılmıştır.
 
 Başlıca sayılar: 31 menü sayfası, 69 veritabanı tablosu, 15 yazdırılabilir belge, 233 otomatik test.
 
-## 2. Kullanılan teknolojiler
+### 1.2. Projenin Amacı
+
+- Derste görülen nesne tabanlı programlama kavramlarını (kapsülleme, kalıtım, çok biçimlilik, soyut sınıf, arayüz,
+  generic yapılar, istisna yönetimi) gerçek bir ihtiyacı karşılayan, veritabanına bağlı ve katmanlı bir uygulamada bir
+  araya getirmek.
+- Kliniğin kâğıt ve tablo üzerinde yürüyen işlerini tek yerde toplamak; aşı, arınma, borç gibi tarihe bağlı işlerin
+  unutulmasını engellemek.
+- Yapay zekayı kullanıcının yerine karar veren değil, taslak hazırlayan ve kullanıcı onayı bekleyen bir yardımcı olarak
+  kullanmak.
+
+### 1.3. Projenin Kapsamı
+
+| Alan | Kapsam |
+|---|---|
+| Kayıtlar | Müşteri, işletme, hayvan; tek tek ya da seri küpe ile ekleme, nakil ve kayıttan çıkarma |
+| Klinik | Randevu takvimi, muayene, tedavi, süt/et arınma süresi, operasyon, imzalı onam, yatış, taburcu talimatı |
+| Koruyucu hekimlik | Aşı ve parazit takvimi, sürüye toplu uygulama ve geri alma |
+| Üreme | Tohumlama, gebelik, kuruya ayırma, senkronizasyon protokolü, süt verimi |
+| Laboratuvar | Numune, cihaz CSV aktarımı, referans aralığı, antibiyogram ve direnç tablosu |
+| Saha | Önceliğe ve biyogüvenliğe göre günlük rota, bölgesel risk |
+| Finans ve depo | Borç, tahsilat, çek/senet, kasa, son kullanma tarihine göre stok düşümü, sperma ve azot tankı |
+| Yapay zeka | Randevuda aciliyet önerisi, muayene notunu alanlara dağıtma, taburcu talimatı, klinik asistanı |
+| Raporlar | 15 belge; önizleme, PDF, Excel ve yazıcı |
+
+Kapsam dışında kalanlar: gerçek SMS/WhatsApp gönderimi (simülasyondur), harita, fotoğraftan laboratuvar sonucu okuma ve
+çok şubeli kullanım.
+
+### 1.4. Kullanılacak Teknolojiler
 
 | Alan | Teknoloji | Neden |
 |---|---|---|
-| Geliştirme ortamı | Visual Studio, C# 12, .NET 8 Windows Forms | Föy gereği |
-| Arayüz | DevExpress WinForms 26.1 | Föy gereği. `GridControl` listelerde, `AccordionControl` menüde, `SchedulerControl` randevu takviminde, `ChartControl` grafiklerde, `XtraReport` belgelerde kullanıldı |
-| Veritabanı | SQL Server LocalDB | Ücretsiz, Visual Studio ile gelir |
+| Geliştirme ortamı | Visual Studio, C# 12, .NET 8 Windows Forms | Ders föyü gereği |
+| Arayüz | DevExpress WinForms 26.1 | `GridControl` listelerde, `AccordionControl` menüde, `SchedulerControl` randevu takviminde, `ChartControl` grafiklerde, `XtraReport` belgelerde |
+| Veritabanı | SQL Server LocalDB | Ücretsiz, Visual Studio ile gelir, kurulum paketine eklenebilir |
 | Veri erişimi | Entity Framework Core 8, Code First | Tablolar sınıflardan üretilir, şema değişiklikleri migration ile izlenir |
 | Yapay zeka | Ollama (yerel model) ya da Google Gemini (bulut) | `HttpClient` ile çağrılır, sağlayıcı ayar dosyasından seçilir |
 | Parola saklama | BCrypt | Parolanın kendisi veritabanında durmaz |
 | Test | xUnit | İş kuralları gerçek SQL Server üzerinde denenir |
+| Kurulum | Inno Setup 6 | Ücretsiz, betikle tekrar tekrar derlenebilir; ders notlarında anlatılan araç |
 | Sürüm kontrolü | Git, GitHub | Her modül ayrı commit |
 
-## 3. Veritabanı tasarımı
+## 2. PROJE PLANI
 
-Veritabanı 69 tablodan oluşur. Şemada en önemli 24 tablo vardır; bazı ikincil bağlar okunurluk için çizilmemiştir. Kesikli
-çizgi isteğe bağlı ilişkiyi gösterir.
+### 2.1. Sistemin Kullanıcıları
 
-![ER şeması](sema/er.png)
+Her kullanıcı rolüne göre menüyü ve düğmeleri görür. Yetki denetimi yalnız arayüzde değil, iş katmanında da yapılır:
+yetkisi olmayan bir kullanıcının isteği servis tarafından geri çevrilir.
+
+| Rol | Yapabildikleri |
+|---|---|
+| Yönetici | Her şey. Ayrıca veteriner ekleme ve düzenleme, hizmet fiyatları, ayarlar, hiç işlem görmemiş hayvanı kalıcı silme |
+| Veteriner | Klinik kayıtları (randevu, muayene, tedavi, stok, cari), hayvan ekleme ve düzenleme, hayvanı kayıttan çıkarma |
+| Sekreter | Klinik kayıtları, hayvan ekleme ve düzenleme, müşteri ekleme, düzenleme ve pasifleştirme |
+
+Örnek veride beş kullanıcı vardır: `admin` ve `yonetici` (Yönetici), `dr.ayse` ve `dr.mehmet` (Veteriner), `sekreter`
+(Sekreter). Parolalar Bölüm 5'te verilmiştir.
+
+### 2.2. GANT İş Akış Diyagramı
+
+Takvim, projenin Git geçmişindeki commit tarihlerinden çıkarılmıştır. Analiz 20 Aralık'ta, modüllerin tamamı 21 Aralık'ta
+yazıldı; 22 ve 23 Aralık kurulum paketine, Windows'ta denemeye ve rapora ayrıldı.
+
+![Geliştirme takvimi](sema/gantt.png)
+
+### 2.3. İşlevsel İhtiyaçlar (Olmazsa Olmazlar)
+
+1. Kullanıcı adı ve parolayla giriş; role göre menü ve yetki.
+2. Müşteri, işletme ve hayvan kaydı; hayvan türüne göre farklı alanlar (küpe, mikroçip, halka numarası, parti).
+3. Veteriner takvimine göre randevu; dolu ya da mesai dışı saatte en yakın boş saatlerin önerilmesi.
+4. Muayene ve tedavi kaydı; ilacın stoktan düşmesi, borcun yazılması, süt ve et arınma süresinin hesaplanması.
+5. Koruyucu hekimlik takvimi: yaklaşan ve geciken aşı ve parazit uygulamaları.
+6. Depo: parti ve son kullanma tarihi takibi, en yakın tarihli partiden düşüm, kritik seviye uyarısı.
+7. Cari hesap: borç, tahsilat, vadesi geçen alacak, makbuz ve ekstre.
+8. Her hatalı girişte alanın işaretlenmesi ve kaydın yapılmaması (doğrulama).
+9. Raporların önizlenmesi ve PDF ya da Excel olarak kaydedilmesi.
+
+### 2.4. İşlevsel Olmayan İhtiyaçlar (İlave Özellikler)
+
+- **Yapay zeka:** randevuda şikayetten aciliyet önerisi, muayene notunun alanlara dağıtılması, taburcu talimatı taslağı,
+  klinik asistanı. Model kapalıyken aynı özellikler kural tabanlı çalışır.
+- **Kişisel verinin korunması:** modele gitmeden önce ad, telefon, kimlik numarası ve adres metinden çıkarılır.
+- **Eşzamanlı düzenleme:** aynı kaydı iki kişi değiştirirse ikinciye uyarı verilir (`RowVersion`).
+- **Veri bütünlüğü:** bir tedavinin stok, borç ve arınma kayıtları tek veritabanı işleminde yazılır; finans ve stok
+  hareketleri silinmez, ters kayıtla iptal edilir.
+- **Kolay kurulum:** tek bir `setup.exe`; .NET programın içinde gelir, LocalDB yoksa kurulum onu da kurar, veritabanı ilk
+  açılışta kendiliğinden oluşur.
+- **Güvenlik:** parolalar BCrypt ile saklanır; bağlantı dizesi ve API anahtarı repoya girmez.
+- **Test edilebilirlik:** 233 otomatik test; saat ve kullanıcı arayüz üzerinden verildiği için testler bunları belirler.
+
+### 2.5. UML Diyagramları
+
+#### 2.5.1. Sınıf (Class) diyagramı
+
+Varlıklardaki kalıtım: altı hayvan türü ortak bir soyut sınıftan türer, müşteri kişi ya da kurum olabilir.
+
+![Sınıf diyagramı: varlıklar](sema/siniflar.png)
+
+Randevu modülünün katmanlardan geçişi. Her katman yalnız altındakini kullanır; arayüz projesi `DbContext` sınıfını
+göremez, kullanmaya çalışan kod derlenmez.
+
+![Sınıf diyagramı: katmanlar ve randevu modülü](sema/katmanlar.png)
+
+#### 2.5.2. Kullanım durumu (Use-Case) diyagramı
+
+Ortak işler genel "Kullanıcı" aktöründedir; Veteriner, Sekreter ve Yönetici bu aktörden türer ve kendilerine özgü işleri
+ekler. Yapay zeka dış sistem olarak gösterilmiştir; iki kullanım durumunu genişletir (`«extend»`).
+
+![Kullanım durumu diyagramı](sema/kullanim.png)
+
+#### 2.5.3. Aktivite (Activity) diyagramı
+
+Tedavi kaydı. Doğrulama ve stok denetimi geçilince stok düşümü, borç ve arınma hesabı birlikte yapılır ve tek işlemde
+kaydedilir.
+
+![Aktivite diyagramı: tedavi kaydı](sema/aktivite.png)
+
+#### 2.5.4. Sıralı (Sequence) diyagram
+
+Randevu oluşturma: arayüz isteği servise iletir; servis yetkiyi, alanları ve veterinerin müsaitliğini denetler, sonra kaydı
+yazar ve sonucu `Result` nesnesiyle döndürür.
+
+![Sıralı diyagram: randevu oluşturma](sema/sirali.png)
+
+#### 2.5.5. Etkileşim (Interaction Overview) diyagramı
+
+Uygulamanın genel akışı: giriş, role göre süzülen menü ve sayfaların her biri ayrı bir etkileşim olarak.
+
+![Etkileşim diyagramı](sema/etkilesim.png)
+
+## 3. PROJE GERÇEKLEŞTİRİLMESİ
+
+### 3.1. Modüllerin ve Tüm Formların Tasarımı
+
+Bütün ekran görüntüleri kurulum dosyasıyla kurulan program üzerinde, Windows 11'de (ekran ölçeği %125) alınmıştır.
+Ekranlardaki kişi ve işletmeler örnek veridir. Ana pencerede solda gruplanmış menü, sağda seçilen sayfa durur; sayfaların
+hepsi aynı düzeni izler: üstte işlem düğmeleri ve süzgeçler, ortada liste, gerekiyorsa sağda ya da altta seçili kaydın
+ayrıntısı.
+
+#### Giriş formu
+
+Kullanıcı adı ve parola istenir. Hatalı girişte "Kullanıcı adı veya parola hatalı" uyarısı çıkar.
+
+![Giriş formu](ekran/kurulum/k06-giris.png)
+
+#### Genel
+
+**Gösterge paneli.** Açılış ekranı. Üstte günün sayıları (randevu, geciken koruyucu işlem, yatan hayvan, arınmadaki hayvan,
+azalan stok, açık alacak); altta günün ajandası, ilgilenilmesi gereken uyarılar, hayvan varlığı ve alacak yaşlandırma
+grafiği. Bir satıra çift tıklanınca ilgili sayfa açılır.
+
+![Gösterge paneli](ekran/formlar/01-gosterge-paneli.png)
+
+**Raporlar.** Dönem, gün, müşteri ve işletme seçilerek klinik raporları önizlenir.
+
+![Raporlar](ekran/formlar/02-raporlar.png)
+
+#### Kayıtlar
+
+**Müşteriler.** Kişi ve kurum müşteriler; altta seçili müşterinin işletmeleri, hayvanları ve hesabı. Değişiklikler yalnız
+yönetici ve sekretere açıktır.
+
+![Müşteriler](ekran/formlar/03-musteriler.png)
+
+**İşletmeler.** Çiftlikler, işletme numarası, konum ve sorumlu veteriner; altta işletmedeki hayvanlar.
+
+![İşletmeler](ekran/formlar/04-isletmeler.png)
+
+**Hayvanlar.** Bütün türler tek listede. Kırmızı satırlar arınma süresi dolmamış hayvanlardır. Sağda künye, geçmiş ve
+koruyucu takvim durur.
+
+![Hayvanlar](ekran/formlar/05-hayvanlar.png)
+
+#### Klinik
+
+**Randevular.** Haftalık takvim ve liste. Dolu ya da mesai dışı saat seçilirse en yakın boş saatler önerilir.
+
+![Randevular](ekran/formlar/06-randevular.png)
+
+**Muayene ve tedavi.** Bütün hayvanların muayene ve tedavi kayıtları; sağda seçili muayenenin bulguları.
+
+![Muayene ve tedavi](ekran/formlar/07-muayene-tedavi.png)
+
+**Arınma takvimi.** Sütü ya da eti henüz kullanılamayan hayvanlar ve kurban (kesim) öncesi et arınması kontrolü.
+
+![Arınma takvimi](ekran/formlar/08-arinma-takvimi.png)
+
+**Koruyucu hekimlik.** Aşı ve parazit takvimi; geciken uygulamalar kırmızıyla gösterilir.
+
+![Koruyucu hekimlik](ekran/formlar/09-koruyucu-hekimlik.png)
+
+**Toplu işlem.** Bir işletmedeki hayvanlara aynı koruyucu işlemi tek seferde uygulama ve gerekirse geri alma.
+
+![Toplu işlem](ekran/formlar/10-toplu-islem.png)
+
+**Operasyon ve yatış.** Operasyonlar, yatan hayvanlar, onam ve taburcu işlemleri.
+
+![Operasyon ve yatış](ekran/formlar/11-operasyon-yatis.png)
+
+**Üreme ve tohumlama.** Bekleyen üreme işleri, tohumlama ve gebelik kayıtları, senkronizasyon protokolleri.
+
+![Üreme ve tohumlama](ekran/formlar/12-ureme-tohumlama.png)
+
+**Süt verimi.** İşletme bazında günlük süt ölçümü girişi, süt grafiği ve verim düşüşü uyarıları.
+
+![Süt verimi](ekran/formlar/13-sut-verimi.png)
+
+**Antibiyogram ve direnç.** Bölgesel direnç tablosu, antibiyogram kayıtları ve işletmelerin akılcı antibiyotik skoru.
+
+![Antibiyogram ve direnç](ekran/formlar/14-antibiyogram.png)
+
+**Laboratuvar.** Sonuçlar, cihazdan gelenlerin onayı, numuneler ve cihaz tanımları; referans dışı değerler renklenir ve
+seçili parametrenin eğilimi grafikte görülür.
+
+![Laboratuvar](ekran/formlar/15-laboratuvar.png)
+
+**Egzotik takip.** Egzotik hayvanların uyarıları, bakım koşulları (sıcaklık, nem, UVB) ve türe özel kayıtları.
+
+![Egzotik takip](ekran/formlar/16-egzotik-takip.png)
+
+#### Saha
+
+**Saha planı.** Bekleyen saha işlerinden önceliğe göre günün rotası çıkarılır; şüpheli işletmeler biyogüvenlik için en
+sona kalır.
+
+![Saha planı](ekran/formlar/17-saha-plani.png)
+
+**Bölgesel risk.** İlçelerin ve işletmelerin hastalık riski, puanı ve nedenleri.
+
+![Bölgesel risk](ekran/formlar/18-bolgesel-risk.png)
+
+#### Finans
+
+**Cari hesap.** Müşteri bakiyeleri; altta seçili müşterinin hareketleri, ekstresi ve borç yaşlandırması.
+
+![Cari hesap](ekran/formlar/19-cari-hesap.png)
+
+**Hesap hareketleri.** Bütün müşterilerin borç ve tahsilat hareketleri, tarih ve türe göre süzülerek.
+
+![Hesap hareketleri](ekran/formlar/20-hesap-hareketleri.png)
+
+**Çek ve senetler.** Alınan çek ve senetler, vadesi ve durumu (portföyde, tahsil edildi, karşılıksız).
+
+![Çek ve senetler](ekran/formlar/21-cek-senet.png)
+
+**Kasa ve giderler.** Seçilen günün nakit kasası (açılış, tahsilat, gider, kapanış) ve o ayın giderleri.
+
+![Kasa ve giderler](ekran/formlar/22-kasa-giderler.png)
+
+#### Depo
+
+**Depo.** Aşı, ilaç ve sarf kalemleri; sağda seçili kalemin partileri. Tükenen, kritik seviyenin altına inen ve son
+kullanma tarihi yaklaşan kalemler renklenir.
+
+![Depo](ekran/formlar/23-depo.png)
+
+**Stok hareketleri.** Giriş, uygulama, satış, sayım ve imha hareketleri.
+
+![Stok hareketleri](ekran/formlar/24-stok-hareketleri.png)
+
+**Boğalar ve azot tankları.** Boğalar, azot tankları, payetlerin tanktaki yeri ve tohumlayıcılar.
+
+![Boğalar ve azot tankları](ekran/formlar/25-bogalar-azot.png)
+
+**ATS dışa aktarım.** Seçilen aralıktaki aşıları Bakanlık Aşı Takip Sistemi'ne aktarılacak CSV dosyasına yazar.
+
+![ATS dışa aktarım](ekran/formlar/26-ats-disa-aktarim.png)
+
+#### Yönetim
+
+**Klinik asistanı.** Türkçe soru yazılır; yanıt klinik kayıtlarından gelir ve ilgili sayfa tek düğmeyle açılır. Sağda
+örnek sorular durur.
+
+![Klinik asistanı](ekran/formlar/27-klinik-asistani.png)
+
+**Mesajlar.** Giden kutusu, günlük otomatik mesajlar (yarınki aşı ve randevu hatırlatması, borç hatırlatması, arınması biten hayvan bildirimi) ve şablonlar.
+
+![Mesajlar](ekran/formlar/28-mesajlar.png)
+
+**Veterinerler.** Veteriner listesi, uzmanlık alanları ve takvim rengi. Ekleme, düzenleme, çalışma saati ve izin yalnız
+yöneticiye açıktır.
+
+![Veterinerler](ekran/formlar/29-veterinerler.png)
+
+**Hizmet fiyatları.** Muayene, aşı gibi hizmetlerin, borç kendiliğinden yazılırken kullanılan fiyatları. Yalnız yönetici
+görür.
+
+![Hizmet fiyatları](ekran/formlar/30-hizmet-fiyatlari.png)
+
+**Ayarlar.** Yöneticinin düzenlediği süreler, eşikler ve tanım listeleri. Her değerin izin verilen aralığı yanında yazar.
+
+![Ayarlar](ekran/formlar/31-ayarlar.png)
+
+#### Kayıt pencereleri
+
+Ekleme ve düzenleme pencereleri ortak bir soyut sınıftan (`EditDialog`) türer. Hatalı alanlar işaretlenir, imleç ilk
+hataya gider ve kayıt yapılmaz.
+
+![Doğrulama: kayıt penceresinde hatalı alanlar](ekran/05-dogrulama.png)
+
+Yapay zeka taslağı: üstteki serbest muayene notu alttaki alanlara dağıtılır; kullanıcı düzenleyip onaylamadan hiçbir şey
+kaydedilmez.
+
+![Yapay zeka taslağı](ekran/06-yapay-zeka-taslagi.png)
+
+### 3.2. Veritabanı Tasarımı (ER Diyagramı)
+
+Veritabanı 69 tablodan oluşur. Şemada en önemli 24 tablo vardır; bazı ikincil bağlar okunurluk için çizilmemiştir.
+Kesikli çizgi isteğe bağlı ilişkiyi gösterir.
+
+![ER diyagramı](sema/er.png)
 
 Öne çıkan kararlar:
 
@@ -51,138 +352,196 @@ Veritabanı 69 tablodan oluşur. Şemada en önemli 24 tablo vardır; bazı ikin
 - **Çoktan çoğa ilişki** ara tabloyla kurulur. Bir ödeme birden çok borcu, bir borç birden çok ödemeyle kapanabilir;
   `PaymentAllocation` hangi ödemenin hangi borcun ne kadarını kapattığını tutar.
 - **Finans ve stok hareketleri silinmez.** Yanlış kayıt, ters hareketle iptal edilir.
-- **Eşzamanlı değişiklik** `RowVersion` sütunuyla yakalanır; ikinci kullanıcı "Bu kayıt başka bir kullanıcı tarafından
-  değiştirildi" uyarısını görür.
+- **Eşzamanlı değişiklik** `RowVersion` sütunuyla yakalanır.
 
-## 4. Sınıf yapısı ve mimari
+### 3.3. Çıktılar & Raporlar
 
-Çözüm dört katman ve bir test projesinden oluşur. Her katman yalnız altındakini kullanır; arayüz projesi `DbContext` sınıfını
-göremez, kullanmaya çalışan kod derlenmez. Aşağıda randevu modülünün katmanlardan geçişi görülüyor.
+Uygulama 15 belge üretir. Her belge önce önizlenir; önizleme penceresinden PDF ya da Excel olarak kaydedilir veya
+yazdırılır. Belgelerin hepsi ortak bir soyut sınıftan (`ClinicReport`) türer; başlık, klinik adı ve sayfa numarası bu
+sınıftan gelir.
 
-![Katmanlar](sema/katmanlar.png)
-
-| Katman | Görev |
+| Belge | Nereden alınır |
 |---|---|
-| `VetNexus.Entities` | Varlıklar ve enum'lar |
-| `VetNexus.DataAccess` | `DbContext`, tablo eşlemeleri, `Repository<T>`, `UnitOfWork`, örnek veri |
-| `VetNexus.Business` | İş kuralları, doğrulama, yetki, rapor içeriği, yapay zeka |
-| `VetNexus.UI` | Formlar, sayfalar, rapor çizimi |
-| `VetNexus.Tests` | Otomatik testler |
+| Cari hesap ekstresi, alacak yaşlandırma raporu, gün sonu kasa raporu, veteriner performans raporu, akılcı antibiyotik skorları, işletme sağlık raporu, süt kullanım yasağı listesi, kurban kontrol listesi | Raporlar sayfası |
+| Reçete / tedavi talimatı | Muayene ve tedavi |
+| Onam formu, taburcu talimatı | Operasyon ve yatış |
+| Aşı karnesi | Hayvanlar |
+| Laboratuvar sonuç raporu | Laboratuvar |
+| Tahsilat makbuzu | Cari hesap |
+| Saha listesi | Saha planı |
 
-Varlıklardaki kalıtım:
+Örnek: alacak yaşlandırma raporunun önizlemesi. Bu raporun PDF çıktısı proje klasöründe
+`docs/ornek-cikti/alacak-yaslandirma-raporu.pdf` olarak teslim edilmiştir.
 
-![Sınıf şeması](sema/siniflar.png)
+![Rapor önizleme ve PDF olarak kaydetme](ekran/formlar/32-rapor-onizleme.png)
 
-### OOP kavramları nerede kullanıldı
+## 4. PROJEDE ÖNGÖRÜLEN EKSİKLİKLER
 
-| Kavram | Projedeki yeri |
+### 4.1. Proje planında yapılması planlanmış ancak eksik kalan modüllerin listesi
+
+- **SMS ve WhatsApp gönderimi:** mesajlar oluşturulur ve giden kutusuna yazılır, ancak gerçek bir servise gönderilmez
+  (simülasyon).
+- **Harita:** saha planı ve bölgesel risk harita yerine tablo olarak gösterilir.
+- **Fotoğraftan laboratuvar sonucu okuma:** sonuçlar cihazın CSV dosyasından ya da elle girilir.
+- **Çiftçi rolü:** rol tanımlıdır ve yazma yetkisi yoktur, ancak çiftçiye özel bir ekran yapılmadı; örnek veride çiftçi
+  kullanıcısı yoktur.
+- **DevExpress lisansı:** projede kullanılan DevExpress sürümü deneme lisansıyla derlendi. Program açılışta DevExpress'in
+  deneme penceresini gösterir ve belgelerin altında "For evaluation purposes only" yazısı çıkar.
+
+### 4.2. Projeye eklenmesi içeriği zenginleştirecek modüllerin listesi
+
+- Gerçek SMS/WhatsApp sağlayıcısıyla bağlantı ve randevu hatırlatma.
+- Harita üzerinde saha rotası (ör. OpenStreetMap).
+- Çok şubeli klinik ve şubeler arası stok aktarımı.
+- Müşterinin kendi hayvanlarını ve borcunu gördüğü web ya da mobil portal.
+- Laboratuvar cihazlarıyla doğrudan (seri port / HL7) bağlantı.
+- Otomatik veritabanı yedeği ve geri yükleme ekranı.
+- Kod imzalama sertifikası: kurulum dosyasının Windows Akıllı Uygulama Denetimi açık bilgisayarlarda da çalışması için.
+
+## 5. PROJE TESLİM
+
+Proje, kaynak kodlarla birlikte tek bir kurulum dosyası olarak teslim edilmiştir.
+
+| Teslim edilen | Açıklama |
 |---|---|
-| Kapsülleme | `Session.CurrentUser` yalnız `Start` ve `End` ile değişir. `Result` nesnesi yalnız kendi `Ok` / `Fail` yöntemleriyle oluşur |
-| Kalıtım | `BaseEntity` → `RegisteredAnimal` → `Animal` → `Cattle`, `Pet`, `Horse`… 40 servis `ServiceBase`'den, kayıt pencereleri `EditDialog`'dan türer |
-| Çok biçimlilik | Hayvan türleri `Matches` ve `GivesMilk` yöntemlerini gerektiğinde kendine göre ezer. Koruyucu takvim, altı `ScheduleRule` alt sınıfını türünü sormadan çalıştırır |
-| Soyut sınıf | `ServiceBase`, `ModulePage`, `EditDialog`, `ClinicReport`, `AiClientBase` |
-| Arayüz | Her servisin bir arayüzü vardır. `IClock` ve `ICurrentUser` sayesinde testler saati ve kullanıcıyı belirler |
-| Generic | `Repository<T>`, `Result<T>`, `Choice<T>` |
-| Koleksiyon | Alan hataları `Dictionary` ile, rapor bölümleri `List` ile taşınır |
-| İstisna yönetimi | `ServiceBase.Write` veritabanı hatalarını Türkçe mesaja çevirir. `GlobalExceptionHandler` beklenmeyen hatayı günlüğe yazar |
+| `VetNexus-Kurulum-1.0.0.exe` | Kurulum dosyası (yaklaşık 160 MB). Programı, .NET 8'i ve gerekirse SQL Server LocalDB'yi kurar |
+| Kaynak kod | `desktop/` klasörü ve `VetNexus.sln`; depo: https://github.com/AHMETYAMAN23/VetNexus-Masaustu |
+| Kurulum betiği | `kurulum/VetNexus.iss` (Inno Setup) ve onu derleyen `kurulum/derle.ps1` |
+| Örnek PDF çıktısı | `docs/ornek-cikti/alacak-yaslandirma-raporu.pdf` |
 
-### Yapay zeka
+### 5.1. Kurulum dosyasının nasıl hazırlandığı
 
-Dört özellik vardır: randevuda şikayetten aciliyet önerisi, serbest muayene notunun alanlara dağıtılması, taburcu talimatı
-taslağı ve klinik kayıtlarıyla soru yanıtlayan asistan. Ortak kurallar:
+Ders notlarındaki Inno Setup yöntemi izlendi; .NET Framework kurulumunu `[Run]` bölümüne eklemek yerine günümüzdeki
+karşılıkları kullanıldı:
 
-- Modele gitmeden önce kişi adı, telefon, kimlik numarası ve adres metinden çıkarılır.
-- Modelin yazdığı hiçbir şey kendiliğinden kaydedilmez; kullanıcı düzenleyip onaylar.
-- Taslakta nottakinden farklı bir sayı varsa uyarı çıkar.
-- Asistan rakam üretmez. Model yalnız sorunun konusunu seçer, yanıtı uygulamanın servisleri veritabanından hazırlar.
-- Hayati tehlike sözcüğü geçen bir şikayetin aciliyetini model düşüremez.
-- Model kapalıysa dört özellik de kural tabanlı çalışır.
+1. **Program kendi .NET'iyle derlenir:** `dotnet publish -c Release -r win-x64 --self-contained true`. Hedef bilgisayarda
+   .NET kurulu olması gerekmez.
+2. **Veritabanı sunucusu kuruluma eklenir:** Microsoft'un SQL Server Express LocalDB kurulum dosyası (`SqlLocalDB.msi`)
+   pakete konur. `[Run]` bölümünde, bilgisayarda LocalDB yoksa sessizce kurulur; varsa atlanır.
+3. **Ayar dosyası kuruluma özeldir:** LocalDB bağlantısı ve demo parolaları içerir. Geliştiricinin kendi ayar dosyası
+   (API anahtarı içerebilir) yayına hiç girmez.
+4. Betik `kurulum/derle.ps1` ile derlenir; çıktı `kurulum/cikti/VetNexus-Kurulum-1.0.0.exe` dosyasıdır.
 
-## 5. Ekran görüntüleri ile tanıtım
+### 5.2. Kurulum adımları
 
-Ekranlardaki kişi ve işletmeler örnek veridir.
+**1. Kurulum dosyasını çalıştırın.** `VetNexus-Kurulum-1.0.0.exe` dosyasına çift tıklayın. Windows yönetici onayı ister;
+**Evet** deyin.
 
-**Giriş.** Kullanıcı rolüne göre menüyü görür.
+**2. Bilgiler.** Kurulumun ne yapacağı ve giriş bilgileri gösterilir. **Sonraki**'ye tıklayın.
 
-![Giriş](ekran/01-giris.png)
+![Kurulum: bilgiler](ekran/kurulum/k01-bilgi.png)
 
-**Gösterge paneli.** Günün randevuları, geciken işler, stok ve laboratuvar uyarıları, alacakların yaşı.
+**3. Kurulum konumu.** Varsayılan klasör `C:\Program Files\VetNexus`'tur; istenirse **Göz at** ile değiştirilir. (Görüntü,
+yönetici onayı istemeyen deneme derlemesinden alındığı için kullanıcı klasörünü gösteriyor.)
 
-![Gösterge paneli](ekran/02-gosterge-paneli.png)
+![Kurulum: konum seçimi](ekran/kurulum/k02-klasor.png)
 
-**Hayvanlar.** Kırmızı satırlar arınma süresi dolmamış hayvanlardır. Sağda künye, geçmiş ve koruyucu takvim durur.
+**4. Ek işlemler.** Masaüstü kısayolu isteğe bağlıdır.
 
-![Hayvanlar](ekran/03-hayvanlar.png)
+![Kurulum: ek işlemler](ekran/kurulum/k03-islemler.png)
 
-**Randevular.** Haftalık takvim. Dolu ya da mesai dışı saat seçilirse en yakın boş saatler önerilir.
+**5. Kurulmaya hazır.** Seçimler özetlenir. **Kur**'a tıklayın. Bilgisayarda LocalDB yoksa bu adımda o da kurulur; bu bir
+iki dakika sürebilir.
 
-![Randevular](ekran/04-randevular.png)
+![Kurulum: kurulmaya hazır](ekran/kurulum/k04-hazir.png)
 
-**Doğrulama.** Hatalı alanlar işaretlenir, imleç ilk hataya gider, kayıt yapılmaz.
+**6. Tamamlandı.** "VetNexus uygulamasını çalıştır" işaretliyken **Bitti**'ye tıklayın.
 
-![Doğrulama](ekran/05-dogrulama.png)
+![Kurulum: tamamlandı](ekran/kurulum/k05-son.png)
 
-**Yapay zeka taslağı.** Üstteki serbest not, alttaki alanlara dağıtıldı; ateş değeri de ayrı alana yazıldı.
+**7. İlk açılış.** DevExpress'in deneme penceresi çıkarsa kapatın. Veritabanı ilk açılışta kendiliğinden kurulur ve örnek
+veri yüklenir; bu bir iki dakika sürebilir. Ardından giriş formu açılır.
 
-![Yapay zeka taslağı](ekran/06-yapay-zeka-taslagi.png)
+![DevExpress deneme penceresi](ekran/kurulum/k07-devexpress.png)
 
-**Klinik asistanı.** Türkçe soru yazılır; yanıt klinik kayıtlarından gelir ve ilgili sayfa tek düğmeyle açılır.
+**8. Giriş.** Aşağıdaki kullanıcılardan biriyle giriş yapın.
 
-![Klinik asistanı](ekran/07-klinik-asistani.png)
+| Kullanıcı adı | Rol | Parola |
+|---|---|---|
+| `admin` | Yönetici | `Admin123` |
+| `yonetici` | Yönetici | `Demo123` |
+| `dr.ayse`, `dr.mehmet` | Veteriner | `Demo123` |
+| `sekreter` | Sekreter | `Demo123` |
 
-**Antibiyogram.** Etkene göre antibiyotik direnci. Az sayıda örnekte oran gösterilmez.
+### 5.3. Kurulumla ilgili notlar
 
-![Antibiyogram](ekran/08-antibiyogram.png)
+- **Sistem gereksinimi:** Windows 10 ya da 11, 64 bit, yaklaşık 300 MB boş alan.
+- **Windows Akıllı Uygulama Denetimi:** Bu koruma açık olan bilgisayarlarda, dijital imzası olmayan programlar
+  engellenir. Kurulum dosyası imzalı olmadığı için bu bilgisayarlarda çalışmaz. Koruma Windows Güvenliği → Uygulama ve
+  tarayıcı denetimi → Akıllı Uygulama Denetimi sayfasından kapatılabilir.
+- **Kaldırma:** Ayarlar → Uygulamalar listesinden ya da Başlat menüsündeki "VetNexus uygulamasını kaldır" kısayoluyla. Veritabanı
+  kaldırma sırasında silinmez.
+- **Yapay zeka:** Kurulumda yapay zeka kapalı gelir; özellikler kural tabanlı çalışır. Ollama kuruluysa
+  `C:\Program Files\VetNexus\appsettings.json` dosyasında `Ai:Provider` değeri `Ollama` yapılarak açılır.
+- **Denendiği ortam:** Windows 11 26H2. Teslim edilen kurulum dosyası programı `C:\Program Files\VetNexus` klasörüne
+  kurdu ve program buradan açıldı. Yönetici onayı istemeyen deneme derlemesiyle ayrıca kurma, kaldırma ve yeniden kurma
+  denendi; veritabanı ilk açılışta kendiliğinden kuruldu. LocalDB'nin kurulum tarafından kurulduğu adım denenemedi,
+  çünkü bu bilgisayarda LocalDB zaten kuruluydu; teslimden önce temiz bir bilgisayarda denenmesi önerilir.
+- **Yapılan denemeler:** 233 otomatik testin hepsi geçti. Ayrıca bir deneme programı Yönetici, Veteriner ve Sekreter
+  rolleriyle sırayla giriş yaptı; her rolün menüsündeki bütün sayfaları açtı, bütün sekmeleri gezdi ve görünen her düğmeye
+  bastı (yaklaşık 390 düğme, 290 pencere). Açılan kayıt pencerelerinde boş kayıt denendi, onay sorularına hem "Hayır" hem
+  "Evet" dendi. Hiçbir denemede beklenmeyen hata çıkmadı; yapılamayan işlemlerde (ör. işlem görmüş hayvanı silmek)
+  program nedenini açıklayan bir uyarı gösterdi.
 
-**Saha planı.** İşletmeler önceliğe göre seçilir; şüpheli işletmeler en sona kalacak biçimde rota çıkarılır.
+## 6. SONUÇ
 
-![Saha planı](ekran/09-saha-plani.png)
-
-**Cari hesap.** Borç, tahsilat, vadesi geçen alacak ve hesap hareketleri.
-
-![Cari hesap](ekran/10-cari-hesap.png)
-
-**Raporlar.** Her belge önce önizlenir; PDF ya da Excel olarak kaydedilir veya yazdırılır.
-
-![İşletme raporu](ekran/11-isletme-raporu.png)
-
-## 6. Karşılaşılan zorluklar ve çözümler
-
-| Zorluk | Çözüm |
-|---|---|
-| Altı hayvan türünün hem ortak hem kendine özgü alanları var | Soyut sınıftan türetme ve tek tabloda saklama. Tür farkı `if` zincirleriyle değil ezilen yöntemlerle çözülür |
-| Bir tedavi aynı anda stok, borç ve arınma kaydı üretir | Hepsi tek veritabanı işleminde yazılır; biri başarısız olursa hiçbiri kalmaz |
-| Stoktan hangi partinin düşeceği | Son kullanma tarihi en yakın olan önce düşer, tarihi geçmiş olan kullanılmaz |
-| Yalnız alt kayıtlar değişince eşzamanlı düzenleme fark edilmiyordu | Üst kaydın damgası da yenilenir; test eklendi |
-| Yapay zeka notta olmayan sayı yazabilir | Taslaktaki sayılar notla karşılaştırılır, fazlası uyarı olarak gösterilir |
-| Geliştirme bilgisayarında Windows Akıllı Uygulama Denetimi imzasız programı engelledi | Güvenlik ayarı kapatılmadı. Ekranlar ayrı bir kapsayıcıda Wine ile açılıp denendi; ekran görüntüleri oradan alındı |
-| DevExpress deneme süresi doldu | Uygulama çalışır, ancak belgelerin altında deneme yazısı çıkar |
-| Parola ve anahtarların repoya girmemesi | `appsettings.json` repoya alınmaz; yerine değerleri boş bir örnek dosya bulunur |
-
-## 7. Sonuç
+### 6.1. Projenin genel değerlendirmesi
 
 Klinik işlerinin kayıttan tahsilata bütün halkaları çalışır durumdadır ve 233 otomatik testle denetlenir. Katmanlı yapı en
 çok sonradan eklenen özelliklerde işe yaradı: randevuya aciliyet önerisi eklenirken veritabanına ve öteki modüllere
 dokunulmadı.
 
-Bilinen sınırlar: SMS ve WhatsApp gönderimi simülasyondur. Harita yerine tablo kullanılır. Laboratuvar sonucu fotoğraftan
-okunmaz, CSV dosyasından ya da elle girilir.
+**Artıları**
 
-### Yapay zeka araçlarının kullanımı
+- Bir işlemin bütün sonuçları (stok, borç, arınma) tek işlemde ve tutarlı yazılır.
+- Hayvan türleri arasındaki fark `if` zincirleriyle değil, kalıtım ve ezilen yöntemlerle çözüldü.
+- Yapay zeka kapalıyken de bütün özellikler çalışır; model hiçbir kaydı kullanıcı onayı olmadan yazamaz.
+- Tek dosyalık kurulum; hedef bilgisayarda .NET ya da SQL Server bilgisi gerekmez.
 
-Bu proje geliştirilirken Claude Code (Anthropic) kullanıldı. Kodun, testlerin ve belgelerin büyük bölümü bu araçla yazıldı;
-commit mesajlarında ortak yazar olarak görünür. Uygulamanın içindeki yapay zeka özellikleri ise Ollama ve Gemini'yi çağırır.
+**Eksileri**
+
+- DevExpress deneme lisansı: açılışta deneme penceresi ve belgelerde deneme yazısı.
+- Kurulum dosyası imzasız; Akıllı Uygulama Denetimi açık bilgisayarlarda engellenir.
+- SMS, harita ve fotoğraftan okuma simülasyon ya da tablo düzeyinde kaldı.
+
+**Tercih edilme sebebi.** Karma klinikler hem evcil hem çiftlik hayvanına bakar; piyasadaki programların çoğu bunlardan
+yalnız birine göre tasarlanmıştır. VetNexus arınma süresi, sürüye toplu aşı, tohumlama ve saha rotası gibi çiftlik
+işlerini evcil hayvan kliniğinin randevu ve muayene akışıyla aynı programda toplar.
+
+### 6.2. Karşılaşılan zorluklar ve çözümler
+
+| Zorluk | Çözüm |
+|---|---|
+| Altı hayvan türünün hem ortak hem kendine özgü alanları var | Soyut sınıftan türetme ve tek tabloda saklama |
+| Bir tedavi aynı anda stok, borç ve arınma kaydı üretir | Hepsi tek veritabanı işleminde yazılır; biri başarısız olursa hiçbiri kalmaz |
+| Stoktan hangi partinin düşeceği | Son kullanma tarihi en yakın olan önce düşer, tarihi geçmiş olan kullanılmaz |
+| Yapay zeka notta olmayan sayı yazabilir | Taslaktaki sayılar notla karşılaştırılır, fazlası uyarı olarak gösterilir |
+| Geliştirme bilgisayarında Akıllı Uygulama Denetimi imzasız programı engelledi | Geliştirme sırasında ekranlar Docker içinde Wine ile denendi; teslimden önce koruma kapatılarak program Windows'ta doğrudan kuruldu ve denendi |
+| Windows'ta ilk denemede iki hata bulundu: süt verimi grafiği boşken yeniden çizilince hata veriyordu; %125 ekran ölçeğinde tarih kutuları dar kalıyordu | Grafik serisi artık gizlenmiyor; süzgeç genişlikleri ekran ölçeğine göre büyütülüyor |
+| Parola ve anahtarların repoya girmemesi | `appsettings.json` repoya ve kurulum paketine alınmaz; kurulum kendi ayar dosyasını koyar |
+
+### 6.3. Projenin geliştirme süresi boyunca bana katkısı
+
+**[DOLDURULACAK: projenin size neler kattığını kendi cümlelerinizle yazın. Örnek başlıklar: katmanlı mimari, Entity
+Framework ile Code First, DevExpress bileşenleri, kurulum paketi hazırlama, yapay zekayı güvenli kullanma.]**
+
+### 6.4. Yapay zeka araçlarının kullanımı
+
+Bu proje geliştirilirken Claude Code (Anthropic) kullanıldı. Kodun, testlerin, kurulum betiğinin ve belgelerin büyük
+bölümü bu araçla yazıldı; commit mesajlarında ortak yazar olarak görünür. Uygulamanın içindeki yapay zeka özellikleri ise
+Ollama ve Gemini'yi çağırır.
 
 **[DOLDURULACAK: kendi katkılarınızı ve aracı nasıl kullandığınızı bir iki cümleyle yazın.]**
 
-### Repo bağlantısı
-
-https://github.com/AHMETYAMAN23/VetNexus-Masaustu
-
-### Kaynaklar
+## 7. KAYNAKLAR
 
 - Microsoft, Entity Framework Core belgeleri: https://learn.microsoft.com/ef/core
 - Microsoft, Windows Forms belgeleri: https://learn.microsoft.com/dotnet/desktop/winforms
+- Microsoft, .NET uygulama yayımlama (self-contained): https://learn.microsoft.com/dotnet/core/deploying
+- Microsoft, SQL Server Express LocalDB: https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb
 - DevExpress WinForms belgeleri: https://docs.devexpress.com/WindowsForms
+- Inno Setup belgeleri: https://jrsoftware.org/ishelp
 - Ollama: https://ollama.com
+- YMH219 Nesne Tabanlı Programlama ders notları: "C#'da Setup Hazırlama" (Inno Setup ve Install Creator) bölümü
 - VetNexus web demosu: https://github.com/AHMETYAMAN23/VetNexusweb
+- Proje deposu: https://github.com/AHMETYAMAN23/VetNexus-Masaustu

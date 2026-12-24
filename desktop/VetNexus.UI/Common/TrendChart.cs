@@ -38,7 +38,15 @@ public sealed class TrendChart : ChartControl
     public void SetPoints(string title, IEnumerable<(DateOnly Day, decimal Value)> points, decimal? low = null, decimal? high = null)
     {
         _title.Text = title;
-        var axis = ((XYDiagram)Diagram).AxisY;
+        // Seri hiç gizlenmez: gizlenirse DevExpress diyagramı kaldırır ve sonraki çağrıda Diagram null olur.
+        // Nokta yoksa grafik EmptyChartText'i kendisi gösterir.
+        _series.Points.BeginUpdate();
+        _series.Points.Clear();
+        foreach (var (day, value) in points) _series.Points.Add(new SeriesPoint(day.ToDateTime(TimeOnly.MinValue), (double)value));
+        _series.Points.EndUpdate();
+
+        if (Diagram is not XYDiagram diagram) return;
+        var axis = diagram.AxisY;
         axis.ConstantLines.Clear();
         foreach (var (limit, name) in new[] { (low, "Alt sınır"), (high, "Üst sınır") })
         {
@@ -48,11 +56,5 @@ public sealed class TrendChart : ChartControl
             line.Title.TextColor = Theme.MutedText;
             axis.ConstantLines.Add(line);
         }
-
-        _series.Points.BeginUpdate();
-        _series.Points.Clear();
-        foreach (var (day, value) in points) _series.Points.Add(new SeriesPoint(day.ToDateTime(TimeOnly.MinValue), (double)value));
-        _series.Points.EndUpdate();
-        _series.Visible = _series.Points.Count > 0;
     }
 }

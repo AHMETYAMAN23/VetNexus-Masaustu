@@ -87,7 +87,7 @@ public abstract class ModulePage : XtraUserControl
     /// <summary>Yazma bitince (300 ms) listeyi yenileyen arama kutusu.</summary>
     protected SearchControl Search(string placeholder, int width = 240, FlowLayoutPanel? bar = null, Action? onSearch = null)
     {
-        var box = new SearchControl { Width = width, Margin = new Padding(0, 4, 8, 0), AccessibleName = placeholder };
+        var box = new SearchControl { Width = LogicalToDeviceUnits(width), Margin = new Padding(0, 4, 8, 0), AccessibleName = placeholder };
         box.Properties.NullValuePrompt = placeholder;
         var timer = new System.Windows.Forms.Timer { Interval = 300 };
         timer.Tick += (_, _) =>
@@ -110,7 +110,8 @@ public abstract class ModulePage : XtraUserControl
     {
         control.Margin = new Padding(0, control is CheckEdit ? 8 : 4, 8, 0);
         if (control is CheckEdit check) check.Properties.AutoWidth = true;
-        else control.Width = width;
+        // Sayfa sonradan eklendiği için Windows ölçeklemesi genişliğe uygulanmaz; %125 gibi ayarlarda kendimiz ölçekleriz.
+        else control.Width = LogicalToDeviceUnits(width);
         control.EditValueChanged += (_, _) =>
         {
             if (IsHandleCreated) (onChange ?? Reload)();
