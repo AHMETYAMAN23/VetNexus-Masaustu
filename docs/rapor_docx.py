@@ -15,7 +15,9 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 DOCS = Path(__file__).parent
-G = RGBColor(0x1F, 0x3D, 0x2E)
+BLACK = RGBColor(0, 0, 0)
+# Şablondaki bölüm başlığı şeritlerinin renkleri (1. GİRİŞ ... 7. KAYNAKLAR)
+BANDS = {"1": "9BC2E5", "2": "F3B083", "3": "FFD965", "4": "FE60DC", "5": "ADB9CA", "6": "C4E0B2", "7": "A6A6A6"}
 
 d = Document()
 s = d.sections[0]
@@ -29,9 +31,9 @@ n.font.name = "Times New Roman"; n.font.size = Pt(12)
 n.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
 n.paragraph_format.space_after = Pt(6); n.paragraph_format.line_spacing = 1.15
 lang = OxmlElement("w:lang"); lang.set(qn("w:val"), "tr-TR"); n.element.get_or_add_rPr().append(lang)
-for level, size in ((1, 15), (2, 13), (3, 12)):
+for level, size in ((1, 14), (2, 12), (3, 12)):
     h = d.styles[f"Heading {level}"]
-    h.font.name = "Times New Roman"; h.font.size = Pt(size); h.font.bold = True; h.font.color.rgb = G
+    h.font.name = "Times New Roman"; h.font.size = Pt(size); h.font.bold = True; h.font.color.rgb = BLACK; h.font.italic = False
     for a in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
         h.element.rPr.rFonts.attrib.pop(qn(a), None)
     h.paragraph_format.space_before = Pt(14 if level == 1 else 10); h.paragraph_format.space_after = Pt(6)
@@ -72,7 +74,7 @@ def table(rows):
             c = t.cell(i, j); c.width = int(W * widths[j]); p = c.paragraphs[0]
             p.paragraph_format.space_after = Pt(2); p.paragraph_format.line_spacing = 1.0
             if i == 0:
-                shade(c, "1F3D2E"); runs(p, f"**{v}**", RGBColor(255, 255, 255), Pt(10.5))
+                shade(c, "D9D9D9"); runs(p, f"**{v}**", size=Pt(10.5))
             else:
                 runs(p, v, size=Pt(10.5))
         trp = t.rows[i]._tr.get_or_add_trPr(); trp.append(OxmlElement("w:cantSplit"))
@@ -90,6 +92,17 @@ def field(p, code):
             e = OxmlElement("w:instrText"); e.set(qn("xml:space"), "preserve"); e.text = text; r._r.append(e)
         else:
             r.text = "İçindekiler tablosunu güncellemek için sağ tıklayıp \"Alanı Güncelleştir\" seçin."
+
+
+def band(p, fill):
+    """Şablondaki gibi başlığı renkli, çerçeveli bir şeride koyar."""
+    ppr = p._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    for side in ("top", "left", "bottom", "right"):
+        e = OxmlElement(f"w:{side}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:space"), "2"); e.set(qn("w:color"), "808080")
+        borders.append(e)
+    ppr.append(borders)
+    x = OxmlElement("w:shd"); x.set(qn("w:val"), "clear"); x.set(qn("w:fill"), fill); ppr.append(x)
 
 
 def page_break():
@@ -110,18 +123,22 @@ text = (DOCS / "RAPOR.md").read_text(encoding="utf-8")
 front, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
 meta = {k.strip(): v.strip().strip('"') for k, v in (line.split(":", 1) for line in front.splitlines())}
 
-# Kapak: şablondaki sırayla
-for key, size in (("universite", 16), ("fakulte", 15), ("bolum", 14)):
-    centered(meta[key], size, True, after=2)
-centered(meta["ders"], 14, True, before=40, after=2)
-centered(meta["alt"], 13, after=2)
-centered(meta["proje"], 20, True, before=70, after=6, color=G)
-centered("Geliştiren", 13, True, before=90, after=2)
-centered(meta["gelistiren"], 13, after=2)
-centered("Proje Yürütücüleri", 13, True, before=36, after=2)
+# Kapak: şablondaki sırayla (her satır 14 punto, Times New Roman, siyah)
+p = d.add_paragraph(); p.alignment = A.CENTER; p.paragraph_format.space_after = Pt(18)
+p.add_run().add_picture(str(DOCS / "sema" / "firat-logo.png"), width=Cm(4.9))
+centered(meta["universite"], 14, True, after=10)
+centered(meta["fakulte"], 14, after=0)
+centered(meta["bolum"], 14, after=0)
+centered(meta["ders"], 14, True, before=36, after=0)
+centered(meta["alt"], 14, after=0)
+centered(meta["proje"], 14, True, before=90, after=0)
+centered("Geliştiren", 14, True, before=60, after=0)
+centered(meta["gelistiren"], 14, after=0)
+centered("Proje Yürütücüleri", 14, True, before=60, after=0)
 for name in meta["yurutuculer"].split(";"):
-    centered(name.strip(), 13, after=2)
-centered(meta["tarih"], 13, True, before=90)
+    centered(name.strip(), 14, after=0)
+centered(meta["tarih"], 14, True, before=48)
+SIGNATURE = meta["gelistiren"].split(" ", 1)[1]
 
 L = body.split("\n"); i = 0; fig = 0; first = True; number = 0; prev_numbered = False
 
@@ -143,7 +160,11 @@ while i < len(L):
     if line.startswith("## "):
         title = line[3:]
         page_break()
-        d.add_heading(title, 1); i += 1
+        h = d.add_heading(title, 1); i += 1
+        if title[0].isdigit():
+            band(h, BANDS[title[0]])
+        else:
+            h.alignment = A.CENTER
         if title == "İÇİNDEKİLER":
             field(d.add_paragraph(), 'TOC \\o "1-3" \\h \\z \\u')
         first = False
@@ -181,7 +202,10 @@ while i < len(L):
         p.paragraph_format.space_after = Pt(3); runs(p, t); prev_numbered = numbered; continue
     else:
         t = " ".join(block(lambda x: x.strip() and not re.match(r"[#|!]|- |\d+\. ", x)))
-        p = d.add_paragraph(); p.alignment = A.JUSTIFY; runs(p, t)
+        p = d.add_paragraph(); p.alignment = A.JUSTIFY
+        if t == SIGNATURE:  # önsözün altındaki imza, şablondaki gibi sağda ve kalın
+            p.alignment = A.RIGHT; p.paragraph_format.space_before = Pt(24); t = f"**{t}**"
+        runs(p, t)
         nxt = next((x for x in L[i:] if x.strip()), "")
         p.paragraph_format.keep_with_next = nxt.startswith(("![", "|"))
 

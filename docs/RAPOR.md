@@ -5,15 +5,15 @@ bolum: Yazılım Mühendisliği Bölümü
 ders: YMH219 – NESNE TABANLI PROGRAMLAMA
 alt: Dersi Proje Uygulaması ve Dokümantasyonu
 proje: VetNexus: Karma Veteriner Kliniği Otomasyonu
-gelistiren: "[DOLDURULACAK: öğrenci numarası] Ahmet YAMAN"
+gelistiren: "250541014 Ahmet YAMAN"
 yurutuculer: "Dr. Öğr. Üyesi V. Cem BAYDOĞAN; Arş. Gör. Beyzanur DURMUŞ"
 tarih: ARALIK – 2026
 ---
 
 ## ÖNSÖZ VE TEŞEKKÜR
 
-Hayatım boyunca ve bu çalışma süresince desteklerini esirgemeyen aileme ve arkadaşlarıma teşekkür ederim. Bu projeyi
-gerçekleştirirken yararlandığım bütün kaynakları Kaynaklar bölümünde bildirdiğimi taahhüt ederim.
+Hayatım boyunca ve bu çalışma süresince desteklerini esirgemeyen ailem ve arkadaşlarıma teşekkürü bir borç bilirim. Bu
+projeyi gerçekleştirme aşamasında yararlandığım her kaynağı kaynaklar kısmında bildirdiğimi taahhüt ederim.
 
 Ahmet YAMAN
 
@@ -485,7 +485,7 @@ veri yüklenir; bu bir iki dakika sürebilir. Ardından giriş formu açılır.
 
 ## 6. SONUÇ
 
-### 6.1. Projenin genel değerlendirmesi
+### 6.1. Projenin genel değerlendirmesi (artıları, eksileri, tercih edilme sebebi)
 
 Klinik işlerinin kayıttan tahsilata bütün halkaları çalışır durumdadır ve 233 otomatik testle denetlenir. Katmanlı yapı en
 çok sonradan eklenen özelliklerde işe yaradı: randevuya aciliyet önerisi eklenirken veritabanına ve öteki modüllere
@@ -508,7 +508,7 @@ dokunulmadı.
 yalnız birine göre tasarlanmıştır. VetNexus arınma süresi, sürüye toplu aşı, tohumlama ve saha rotası gibi çiftlik
 işlerini evcil hayvan kliniğinin randevu ve muayene akışıyla aynı programda toplar.
 
-### 6.2. Karşılaşılan zorluklar ve çözümler
+**Karşılaşılan zorluklar ve çözümler**
 
 | Zorluk | Çözüm |
 |---|---|
@@ -520,18 +520,29 @@ işlerini evcil hayvan kliniğinin randevu ve muayene akışıyla aynı programd
 | Windows'ta ilk denemede iki hata bulundu: süt verimi grafiği boşken yeniden çizilince hata veriyordu; %125 ekran ölçeğinde tarih kutuları dar kalıyordu | Grafik serisi artık gizlenmiyor; süzgeç genişlikleri ekran ölçeğine göre büyütülüyor |
 | Parola ve anahtarların repoya girmemesi | `appsettings.json` repoya ve kurulum paketine alınmaz; kurulum kendi ayar dosyasını koyar |
 
-### 6.3. Projenin geliştirme süresi boyunca bana katkısı
+### 6.2. Projenin geliştirme süresi boyunca bana katkısı
 
-**[DOLDURULACAK: projenin size neler kattığını kendi cümlelerinizle yazın. Örnek başlıklar: katmanlı mimari, Entity
-Framework ile Code First, DevExpress bileşenleri, kurulum paketi hazırlama, yapay zekayı güvenli kullanma.]**
+Bu proje, derste ayrı ayrı gördüğüm nesne tabanlı programlama kavramlarını tek bir uygulamada birlikte kullanmamı
+sağladı. Soyut sınıf, kalıtım ve çok biçimliliğin altı farklı hayvan türünü tek bir yapıda toplarken ne kadar işe
+yaradığını, arayüzlerin ise katmanları birbirinden ayırırken neden gerekli olduğunu uygulamada gördüm.
 
-### 6.4. Yapay zeka araçlarının kullanımı
+- **Katmanlı mimari:** Arayüz, iş kuralları ve veri erişimini ayrı projelere bölmeyi; bir katmanı değiştirirken ötekilere
+  dokunmadan ilerlemeyi öğrendim.
+- **Veritabanı:** Entity Framework Core ile Code First yaklaşımını, ilişkileri, migration'ları ve birden çok kaydın tek
+  işlemde (transaction) yazılmasını uyguladım.
+- **Arayüz bileşenleri:** DevExpress'in tablo, takvim, grafik ve rapor bileşenleriyle çalıştım; raporları PDF ve Excel
+  olarak dışa aktarmayı öğrendim.
+- **Test:** İş kurallarını otomatik testlerle denetlemenin, sonradan yapılan değişikliklerde hataları erkenden
+  yakaladığını gördüm.
+- **Teslim:** Programı kendi .NET'iyle yayımlamayı, Inno Setup ile kurulum dosyası hazırlamayı ve programı başka bir
+  bilgisayarda çalışacak hale getirmeyi öğrendim.
+- **Yapay zeka:** Yapay zekayı kullanıcının yerine karar vermeyen, taslak hazırlayıp onay bekleyen bir yardımcı olarak
+  tasarlamayı ve kişisel verileri modele göndermeden önce temizlemeyi öğrendim.
 
-Bu proje geliştirilirken Claude Code (Anthropic) kullanıldı. Kodun, testlerin, kurulum betiğinin ve belgelerin büyük
-bölümü bu araçla yazıldı; commit mesajlarında ortak yazar olarak görünür. Uygulamanın içindeki yapay zeka özellikleri ise
-Ollama ve Gemini'yi çağırır.
-
-**[DOLDURULACAK: kendi katkılarınızı ve aracı nasıl kullandığınızı bir iki cümleyle yazın.]**
+**Yapay zeka araçlarının kullanımı.** Bu proje geliştirilirken Claude Code (Anthropic) kullanıldı. Kodun, testlerin,
+kurulum betiğinin ve belgelerin büyük bölümü bu araçla yazıldı; commit mesajlarında ortak yazar olarak görünür. Projenin
+konusunu, kapsamını ve modüllerini ben belirledim; aracın ürettiklerini çalıştırıp denedim, kurulumu kendi bilgisayarımda
+yaptım ve gerekli düzeltmeleri istedim. Uygulamanın içindeki yapay zeka özellikleri ise Ollama ve Gemini'yi çağırır.
 
 ## 7. KAYNAKLAR
 
