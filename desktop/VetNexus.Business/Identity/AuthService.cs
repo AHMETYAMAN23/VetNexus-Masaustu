@@ -23,13 +23,17 @@ internal sealed class AuthService(IUnitOfWorkFactory units, Session session, ICl
 
         using var uow = units.Create();
         var name = userName.Trim();
-        var user = uow.Query<User>().Include(u => u.Veterinarian).FirstOrDefault(u => u.UserName == name);
+        var user = uow.Query<User>().Include(u => u.Veterinarian).Include(u => u.Customer).FirstOrDefault(u => u.UserName == name);
         var matches = BCrypt.Net.BCrypt.Verify(password, user?.PasswordHash ?? DummyHash);
         if (user is null || !matches) return Result<SessionUser>.Fail(InvalidLogin);
+        // Müşteriye bağlı olmayan üretici hesabı hiçbir veriyi göremeyeceği için girişe izin verilmez.
+        if (user.Role is Role.Farmer && user.CustomerId is null)
+            return Result<SessionUser>.Fail("Bu üretici hesabı bir müşteriye bağlı değil. Kliniğe başvurun.");
 
         user.LastLoginAt = clock.Now;
         uow.SaveChanges();
-        var sessionUser = new SessionUser(user.Id, user.UserName, user.Role, user.VeterinarianId, user.Veterinarian?.FullName ?? user.UserName);
+        var displayName = user.Veterinarian?.FullName ?? (user.Role is Role.Farmer ? user.Customer?.DisplayName : null) ?? user.UserName;
+        var sessionUser = new SessionUser(user.Id, user.UserName, user.Role, user.VeterinarianId, displayName, user.Role is Role.Farmer ? user.CustomerId : null);
         session.Start(sessionUser);
         return sessionUser;
     }

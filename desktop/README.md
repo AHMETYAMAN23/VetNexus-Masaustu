@@ -69,6 +69,7 @@ Adım adım kurulum ekranları: [RAPOR.md, bölüm 5](../docs/RAPOR.md).
 | `admin`, `yonetici` | Yönetici | `admin` için `Seed:AdminPassword`, ötekiler için `Seed:DemoPassword` |
 | `dr.ayse`, `dr.mehmet` | Veteriner | `Seed:DemoPassword` |
 | `sekreter` | Sekreter | `Seed:DemoPassword` |
+| `uretici` | Üretici (yalnız kendi çiftliği, salt okunur; randevu talebi) | `Seed:DemoPassword` |
 
 ## Mimari
 

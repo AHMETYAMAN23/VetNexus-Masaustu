@@ -21,6 +21,10 @@ public sealed record AppointmentRow(
     string Veterinarian, string Color, string Complaint, Urgency Urgency, bool IsFieldVisit, AppointmentStatus Status, string? CancelReason)
 {
     public bool IsPlanned => Status == AppointmentStatus.Planned;
+    public bool IsRequested => Status == AppointmentStatus.Requested;
+
+    /// <summary>Düzenlenebilir ya da iptal edilebilir: planlanmış randevu ya da onay bekleyen talep.</summary>
+    public bool IsOpen => IsPlanned || IsRequested;
     public string Time => $"{StartsAt:HH:mm} – {EndsAt:HH:mm}";
     public string Place => IsFieldVisit ? "Saha" : "Klinik";
 

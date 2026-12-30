@@ -13,6 +13,9 @@ public interface IAppointmentService
     Result<Guid> Save(AppointmentForm form);
     Result Cancel(Guid id, string? reason);
 
+    /// <summary>Üreticinin randevu talebini onaylar; randevu planlanmış olur.</summary>
+    Result Confirm(Guid id);
+
     Availability CheckAvailability(Guid veterinarianId, DateTime startsAt, int minutes, Guid? exceptAppointmentId = null);
 
     /// <summary>O gün boş saati olan ve hayvanın türüne bakan veterinerler; hayvan seçilmemişse hepsi.</summary>
@@ -113,9 +116,18 @@ internal sealed class AppointmentService(ServiceContext context, TriageAdviser a
         return Result.Ok("Randevu iptal edildi.");
     });
 
-    private static string? Locked(Appointment appointment) => appointment.Status == AppointmentStatus.Planned
+    public Result Confirm(Guid id) => Write(Permission.EditRecords, uow =>
+    {
+        if (uow.Find<Appointment>(id) is not { IsDeleted: false } appointment) return Result.Fail(NotFound);
+        if (appointment.Status != AppointmentStatus.Requested) return Result.Fail($"Yalnız onay bekleyen talep onaylanabilir; bu randevunun durumu: {appointment.Status.Text()}.");
+        if (appointment.StartsAt < Now) return Result.Fail("Talep edilen saat geçti. Önce randevuyu yeni bir saate taşıyın.");
+        appointment.Status = AppointmentStatus.Planned;
+        return Result.Ok($"Randevu talebi onaylandı: {appointment.StartsAt.ToText()}.");
+    });
+
+    private static string? Locked(Appointment appointment) => appointment.Status is AppointmentStatus.Planned or AppointmentStatus.Requested
         ? null
-        : $"Yalnız planlanmış randevu değiştirilebilir; bu randevunun durumu: {appointment.Status.Text()}.";
+        : $"Yalnız planlanmış randevu ya da onay bekleyen talep değiştirilebilir; bu randevunun durumu: {appointment.Status.Text()}.";
 
     public Availability CheckAvailability(Guid veterinarianId, DateTime startsAt, int minutes, Guid? exceptAppointmentId) => Read(uow =>
     {

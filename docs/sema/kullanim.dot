@@ -1,7 +1,7 @@
 digraph kullanim { rankdir=LR; nodesep=0.25; ranksep=1.1;
 node[fontname="DejaVu Sans",fontsize=11,color="#1f3d2e"]; edge[color="#1f3d2e",arrowhead=none,fontname="DejaVu Sans",fontsize=9];
 graph[fontname="DejaVu Sans Bold",fontsize=12];
-node[shape=none]; Kullanici[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Kullanıcı</TD></TR></TABLE>>]; Veteriner[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Veteriner</TD></TR></TABLE>>]; Sekreter[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Sekreter</TD></TR></TABLE>>]; Yonetici[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Yönetici</TD></TR></TABLE>>];
+node[shape=none]; Kullanici[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Kullanıcı</TD></TR></TABLE>>]; Veteriner[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Veteriner</TD></TR></TABLE>>]; Sekreter[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Sekreter</TD></TR></TABLE>>]; Yonetici[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Yönetici</TD></TR></TABLE>>]; Uretici[label=<<TABLE BORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/tmp/aktor.png"/></TD></TR><TR><TD>Üretici</TD></TR></TABLE>>];
 Veteriner->Kullanici[arrowhead=empty]; Sekreter->Kullanici[arrowhead=empty]; Yonetici->Kullanici[arrowhead=empty];
 subgraph cluster_s { label="VetNexus"; style=rounded; color="#9aa79f"; node[shape=ellipse,style=filled,fillcolor="#f6f1e6"];
  giris[label="Giriş yap"]; panel[label="Gösterge panelini izle"]; randevu[label="Randevu oluştur"]; muayene[label="Muayene ve tedavi kaydet"];
@@ -9,10 +9,11 @@ subgraph cluster_s { label="VetNexus"; style=rounded; color="#9aa79f"; node[shap
  cikar[label="Hayvanı kayıttan çıkar"]; musteri[label="Müşteri ekle / düzenle"];
  vet[label="Veteriner yönet"]; ayar[label="Ayarlar ve hizmet fiyatları"]; sil[label="Hayvanı kalıcı sil"];
  aciliyet[label="Aciliyet önerisi al"]; taslak[label="Muayene notunu alanlara dağıt"];
+ ciftlik[label="Kendi çiftliğini, hayvanlarını\nve borcunu görüntüle"]; talep[label="Randevu talebi gönder"]; onay[label="Randevu talebini onayla"];
 }
 node[shape=none]; Yz[label="«sistem»\nYapay zeka\n(Ollama / Gemini)"];
 Kullanici->{giris panel randevu muayene hayvan stok tahsilat rapor};
-Veteriner->cikar; Sekreter->musteri; Yonetici->{cikar musteri vet ayar sil};
+Veteriner->{cikar onay}; Sekreter->{musteri onay}; Uretici->{giris ciftlik talep}; Yonetici->{cikar musteri vet ayar sil};
 randevu->aciliyet[arrowhead=open,style=dashed,label="«extend»",dir=back]; muayene->taslak[arrowhead=open,style=dashed,label="«extend»",dir=back];
 aciliyet->Yz; taslak->Yz;
 }

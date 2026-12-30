@@ -18,6 +18,9 @@ public enum AppointmentStatus
     [Description("Tamamlandı")] Completed,
     [Description("İptal")] Cancelled,
     [Description("Gelmedi")] NoShow,
+
+    /// <summary>Üreticinin gönderdiği, klinikte onay bekleyen randevu; saati dolu sayılır.</summary>
+    [Description("Onay bekliyor")] Requested,
 }
 
 /// <summary>İlaç uygulama yolu.</summary>

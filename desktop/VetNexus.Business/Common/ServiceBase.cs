@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using VetNexus.Business.Producer;
 
 namespace VetNexus.Business.Common;
 
@@ -22,6 +23,9 @@ public abstract class ServiceBase(ServiceContext context)
 
     protected T Read<T>(Func<IUnitOfWork, T> query)
     {
+        // Üretici yalnız kendi verisini görür: klinik servislerine ancak üretici servisi, kayıtları süzmek üzere açtığında ulaşır.
+        if (User.CurrentUser?.Role is Role.Farmer && !ProducerScope.IsOpen)
+            throw new UnauthorizedAccessException("Üretici hesabı klinik kayıtlarını göremez.");
         using var uow = Units.Create();
         return query(uow);
     }

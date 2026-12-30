@@ -31,7 +31,7 @@ hesaplanır.
 
 Uygulama aynı adlı bir web demosunun masaüstü sürümüdür; kod C# ve Windows Forms için yeniden yazılmıştır.
 
-Başlıca sayılar: 31 menü sayfası, 69 veritabanı tablosu, 15 yazdırılabilir belge, 233 otomatik test.
+Başlıca sayılar: 32 menü sayfası, 69 veritabanı tablosu, 15 yazdırılabilir belge, 244 otomatik test.
 
 ### 1.2. Projenin Amacı
 
@@ -86,9 +86,14 @@ yetkisi olmayan bir kullanıcının isteği servis tarafından geri çevrilir.
 | Yönetici | Her şey. Ayrıca veteriner ekleme ve düzenleme, hizmet fiyatları, ayarlar, hiç işlem görmemiş hayvanı kalıcı silme |
 | Veteriner | Klinik kayıtları (randevu, muayene, tedavi, stok, cari), hayvan ekleme ve düzenleme, hayvanı kayıttan çıkarma |
 | Sekreter | Klinik kayıtları, hayvan ekleme ve düzenleme, müşteri ekleme, düzenleme ve pasifleştirme |
+| Üretici | Yalnız bağlı olduğu müşterinin işletmelerini, hayvanlarını, hayvanların sağlık geçmişini, aşı ve parazit takvimini, arınmadaki hayvanlarını, kliniğe borcunu ve randevularını görür. Hiçbir kaydı ekleyemez ve değiştiremez; yalnız randevu talebi gönderebilir |
 
-Örnek veride beş kullanıcı vardır: `admin` ve `yonetici` (Yönetici), `dr.ayse` ve `dr.mehmet` (Veteriner), `sekreter`
-(Sekreter). Parolalar Bölüm 5'te verilmiştir.
+Örnek veride altı kullanıcı vardır: `admin` ve `yonetici` (Yönetici), `dr.ayse` ve `dr.mehmet` (Veteriner), `sekreter`
+(Sekreter) ve `uretici` (Üretici, Yılmaz Tarım A.Ş.'ye bağlı). Parolalar Bölüm 5'te verilmiştir.
+
+Üretici hesabı için yetki iki katta denetlenir. Menüde üretici yalnız "Çiftliğim" sayfasını görür. İş katmanı da üretici
+oturumundan gelen bütün okuma isteklerini reddeder; yalnız üretici servisi, sonucu o üreticinin müşteri kaydına süzerek
+okuyabilir. Böylece üretici başka bir müşterinin hayvanına, borcuna ya da telefonuna hiçbir yoldan ulaşamaz.
 
 ### 2.2. GANT İş Akış Diyagramı
 
@@ -120,7 +125,10 @@ yazıldı; 22 ve 23 Aralık kurulum paketine, Windows'ta denemeye ve rapora ayr�
 - **Kolay kurulum:** tek bir `setup.exe`; .NET programın içinde gelir, LocalDB yoksa kurulum onu da kurar, veritabanı ilk
   açılışta kendiliğinden oluşur.
 - **Güvenlik:** parolalar BCrypt ile saklanır; bağlantı dizesi ve API anahtarı repoya girmez.
-- **Test edilebilirlik:** 233 otomatik test; saat ve kullanıcı arayüz üzerinden verildiği için testler bunları belirler.
+- **Üretici hesabı:** üretici kendi işletmesinin bilgilerini salt okunur görür ve kliniğe randevu talebi gönderir; talep
+  veteriner ya da sekreter onaylayınca kesinleşir. Kayıtlar yalnız klinikte girildiği için veriler üretici tarafından
+  değiştirilemez.
+- **Test edilebilirlik:** 244 otomatik test; saat ve kullanıcı arayüz üzerinden verildiği için testler bunları belirler.
 
 ### 2.5. UML Diyagramları
 
@@ -166,7 +174,7 @@ Uygulamanın genel akışı: giriş, role göre süzülen menü ve sayfaların h
 
 ### 3.1. Modüllerin ve Tüm Formların Tasarımı
 
-Bütün ekran görüntüleri kurulum dosyasıyla kurulan program üzerinde, Windows 11'de (ekran ölçeği %125) alınmıştır.
+Ekran görüntüleri kurulum dosyasıyla kurulan program üzerinde, Windows 11'de (ekran ölçeği %125) alınmıştır; sonradan eklenen üretici sayfasının görüntüleri aynı bilgisayarda geliştirme derlemesinden alınmıştır.
 Ekranlardaki kişi ve işletmeler örnek veridir. Ana pencerede solda gruplanmış menü, sağda seçilen sayfa durur; sayfaların
 hepsi aynı düzeni izler: üstte işlem düğmeleri ve süzgeçler, ortada liste, gerekiyorsa sağda ya da altta seçili kaydın
 ayrıntısı.
@@ -207,7 +215,9 @@ koruyucu takvim durur.
 
 #### Klinik
 
-**Randevular.** Haftalık takvim ve liste. Dolu ya da mesai dışı saat seçilirse en yakın boş saatler önerilir.
+**Randevular.** Haftalık takvim ve liste. Dolu ya da mesai dışı saat seçilirse en yakın boş saatler önerilir. Üreticinin
+gönderdiği talepler "TALEP" etiketiyle sarı görünür; "Talebi onayla" düğmesiyle kesinleşir, gerekirse önce başka bir saate
+alınır ya da gerekçe yazılarak reddedilir.
 
 ![Randevular](ekran/formlar/06-randevular.png)
 
@@ -325,6 +335,29 @@ görür.
 
 ![Ayarlar](ekran/formlar/31-ayarlar.png)
 
+#### Üretici
+
+Üretici hesabıyla giriş yapılınca menüde yalnız **Çiftliğim** sayfası görünür. Üstteki kartlarda hayvan sayısı, kliniğe
+borç, geciken ve yaklaşan bakım uygulamaları ile arınmadaki hayvan sayısı yer alır.
+
+**Hayvanlarım ve sağlık geçmişi.** Üreticinin bütün işletmelerindeki hayvanlar. Arınma süresi dolmamış hayvanlar kırmızı
+görünür. Bir hayvan seçilince sağda muayene, tedavi, aşı, parazit uygulaması ve tahlil geçmişi tarih sırasıyla listelenir.
+
+![Çiftliğim: hayvanlar ve sağlık geçmişi](ekran/formlar/33-ciftligim.png)
+
+**Aşı ve parazit takvimi, Arınmadakiler.** Geciken uygulamalar kırmızı, bir hafta içinde yapılacaklar sarı görünür. Arınma
+sekmesinde sütü, eti ya da yumurtası henüz kullanılamayan hayvanlar ve ne zamana kadar kullanılamayacakları yer alır.
+
+**Hesabım.** Kliniğe borcun ekstresi ve açık bakiyenin vadesine göre dağılımı. Ekstre Excel'e aktarılabilir.
+
+![Çiftliğim: hesap ekstresi](ekran/formlar/34-ciftligim-hesap.png)
+
+**Randevularım.** Son 60 günün ve ileri tarihli randevular. "Randevu talebi" ile hayvan, gün, saat ve şikayet girilir.
+Sistem işletmenin sorumlu veterinerini, o saatte dolu ise hayvanın türüne bakan başka bir boş veterineri atar. Kimse boş
+değilse en yakın boş saatleri önerir. Onaylanmamış talep geri çekilebilir.
+
+![Çiftliğim: randevular](ekran/formlar/35-ciftligim-randevu.png)
+
 #### Kayıt pencereleri
 
 Ekleme ve düzenleme pencereleri ortak bir soyut sınıftan (`EditDialog`) türer. Hatalı alanlar işaretlenir, imleç ilk
@@ -383,8 +416,8 @@ sınıftan gelir.
   (simülasyon).
 - **Harita:** saha planı ve bölgesel risk harita yerine tablo olarak gösterilir.
 - **Fotoğraftan laboratuvar sonucu okuma:** sonuçlar cihazın CSV dosyasından ya da elle girilir.
-- **Çiftçi rolü:** rol tanımlıdır ve yazma yetkisi yoktur, ancak çiftçiye özel bir ekran yapılmadı; örnek veride çiftçi
-  kullanıcısı yoktur.
+- **Üretici hesabı açma ekranı:** örnek veride bir üretici hesabı (`uretici`) hazır gelir, ancak yeni üretici hesabını
+  program içinden açan bir ekran yapılmadı.
 - **DevExpress lisansı:** projede kullanılan DevExpress sürümü deneme lisansıyla derlendi. Program açılışta DevExpress'in
   deneme penceresini gösterir ve belgelerin altında "For evaluation purposes only" yazısı çıkar.
 
@@ -393,7 +426,8 @@ sınıftan gelir.
 - Gerçek SMS/WhatsApp sağlayıcısıyla bağlantı ve randevu hatırlatma.
 - Harita üzerinde saha rotası (ör. OpenStreetMap).
 - Çok şubeli klinik ve şubeler arası stok aktarımı.
-- Müşterinin kendi hayvanlarını ve borcunu gördüğü web ya da mobil portal.
+- Üretici sayfasının web ya da mobil sürümü: üretici bugün kliniğin bilgisayarındaki programdan giriş yapar; kendi
+  çiftliğinden bağlanabilmesi için verinin sunucuda tutulması gerekir.
 - Laboratuvar cihazlarıyla doğrudan (seri port / HL7) bağlantı.
 - Otomatik veritabanı yedeği ve geri yükleme ekranı.
 - Kod imzalama sertifikası: kurulum dosyasının Windows Akıllı Uygulama Denetimi açık bilgisayarlarda da çalışması için.
@@ -462,6 +496,7 @@ veri yüklenir; bu bir iki dakika sürebilir. Ardından giriş formu açılır.
 | `yonetici` | Yönetici | `Demo123` |
 | `dr.ayse`, `dr.mehmet` | Veteriner | `Demo123` |
 | `sekreter` | Sekreter | `Demo123` |
+| `uretici` | Üretici | `Demo123` |
 
 ### 5.3. Kurulumla ilgili notlar
 
@@ -477,8 +512,8 @@ veri yüklenir; bu bir iki dakika sürebilir. Ardından giriş formu açılır.
   kurdu ve program buradan açıldı. Yönetici onayı istemeyen deneme derlemesiyle ayrıca kurma, kaldırma ve yeniden kurma
   denendi; veritabanı ilk açılışta kendiliğinden kuruldu. LocalDB'nin kurulum tarafından kurulduğu adım denenemedi,
   çünkü bu bilgisayarda LocalDB zaten kuruluydu; teslimden önce temiz bir bilgisayarda denenmesi önerilir.
-- **Yapılan denemeler:** 233 otomatik testin hepsi geçti. Ayrıca bir deneme programı Yönetici, Veteriner ve Sekreter
-  rolleriyle sırayla giriş yaptı; her rolün menüsündeki bütün sayfaları açtı, bütün sekmeleri gezdi ve görünen her düğmeye
+- **Yapılan denemeler:** 244 otomatik testin hepsi geçti. Ayrıca bir deneme programı Yönetici, Veteriner, Sekreter ve
+  Üretici rolleriyle sırayla giriş yaptı; her rolün menüsündeki bütün sayfaları açtı, bütün sekmeleri gezdi ve görünen her düğmeye
   bastı (yaklaşık 390 düğme, 290 pencere). Açılan kayıt pencerelerinde boş kayıt denendi, onay sorularına hem "Hayır" hem
   "Evet" dendi. Hiçbir denemede beklenmeyen hata çıkmadı; yapılamayan işlemlerde (ör. işlem görmüş hayvanı silmek)
   program nedenini açıklayan bir uyarı gösterdi.
@@ -487,7 +522,7 @@ veri yüklenir; bu bir iki dakika sürebilir. Ardından giriş formu açılır.
 
 ### 6.1. Projenin genel değerlendirmesi (artıları, eksileri, tercih edilme sebebi)
 
-Klinik işlerinin kayıttan tahsilata bütün halkaları çalışır durumdadır ve 233 otomatik testle denetlenir. Katmanlı yapı en
+Klinik işlerinin kayıttan tahsilata bütün halkaları çalışır durumdadır ve 244 otomatik testle denetlenir. Katmanlı yapı en
 çok sonradan eklenen özelliklerde işe yaradı: randevuya aciliyet önerisi eklenirken veritabanına ve öteki modüllere
 dokunulmadı.
 

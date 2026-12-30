@@ -7,6 +7,7 @@ using VetNexus.UI.Modules.Finance;
 using VetNexus.UI.Modules.Laboratory;
 using VetNexus.UI.Modules.Messaging;
 using VetNexus.UI.Modules.People;
+using VetNexus.UI.Modules.Producer;
 using VetNexus.UI.Modules.Preventive;
 using VetNexus.UI.Modules.Reports;
 using VetNexus.UI.Modules.Reproduction;
@@ -17,7 +18,7 @@ namespace VetNexus.UI.Common;
 
 /// <param name="Title">Menüde görünen ad.</param>
 /// <param name="Page">Açılacak <see cref="ModulePage"/> tipi.</param>
-/// <param name="Permission">Boşsa bütün roller görür.</param>
+/// <param name="Permission">Boşsa kliniğin kullanıcıları (üretici dışındaki roller) görür.</param>
 public sealed record MenuEntry(string Title, Type Page, Permission? Permission = null);
 
 public sealed record MenuGroup(string Title, params MenuEntry[] Entries);
@@ -25,8 +26,13 @@ public sealed record MenuGroup(string Title, params MenuEntry[] Entries);
 /// <summary>Sol menünün tek tanımı. Sıra web uygulamasındaki gibidir.</summary>
 public static class Navigation
 {
+    /// <summary>Üretici yalnız kendi sayfasını, klinik kullanıcıları yalnız klinik sayfalarını görür.</summary>
+    public static bool CanSee(this MenuEntry entry, ICurrentUser user) => user.Can(entry.Permission ?? Permission.ViewClinic);
+
     public static readonly IReadOnlyList<MenuGroup> Groups =
     [
+        new("Üretici",
+            new MenuEntry("Çiftliğim", typeof(ProducerPage), Permission.ViewOwnFarm)),
         new("Genel",
             new MenuEntry("Gösterge paneli", typeof(DashboardPage)),
             new MenuEntry("Raporlar", typeof(ReportsPage))),

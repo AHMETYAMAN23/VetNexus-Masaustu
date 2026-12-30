@@ -20,7 +20,7 @@ public sealed class AppointmentsPage : ModulePage
     private readonly XtraTabControl _tabs = Tabs();
     private readonly Choice<Guid?> _veterinarian;
     private readonly LabelControl _range = Theme.Label("", Theme.BoldFont, Theme.Primary);
-    private readonly SimpleButton _examine, _edit, _postpone, _cancel;
+    private readonly SimpleButton _confirm, _examine, _edit, _postpone, _cancel;
     private DateOnly _day = DateOnly.FromDateTime(DateTime.Today);
 
     public AppointmentsPage(IAppointmentService service, ICustomerService customers, IAnimalService animals, IVeterinarianService veterinarians,
@@ -30,12 +30,13 @@ public sealed class AppointmentsPage : ModulePage
         (_service, _customers, _animals, _veterinarians, _examinations) = (service, customers, animals, veterinarians, examinations);
         _canEdit = user.Can(Permission.EditRecords);
         Command("Yeni randevu", () => OpenNew(NextQuarter()), ButtonKind.Primary, _canEdit);
+        _confirm = Command("Talebi onayla", Confirm, ButtonKind.Primary, _canEdit);
         _examine = Command("Muayene et", Examine, visible: _canEdit);
         _edit = Command("Düzenle", () => Edit(0, "Randevuyu düzenle"), visible: _canEdit);
         _postpone = Command("Ertele", () => Edit(1, "Randevuyu ertele"), visible: _canEdit);
         _cancel = Command("İptal et", () =>
         {
-            if (Selected is { IsPlanned: true } row) Open(new AppointmentCancelDialog(_service, row));
+            if (Selected is { IsOpen: true } row) Open(new AppointmentCancelDialog(_service, row));
         }, ButtonKind.Danger, _canEdit);
         ExcelCommand(_grid);
 
@@ -55,6 +56,7 @@ public sealed class AppointmentsPage : ModulePage
         _grid.RowColor = row => row switch
         {
             AppointmentRow { Status: AppointmentStatus.Cancelled or AppointmentStatus.Completed } => Theme.Line,
+            AppointmentRow { IsRequested: true } => Theme.WarningBack,
             AppointmentRow { Urgency: Urgency.Emergency } => Theme.ErrorBack,
             AppointmentRow { Urgency: Urgency.Today } => Theme.WarningBack,
             _ => null
@@ -95,14 +97,16 @@ public sealed class AppointmentsPage : ModulePage
             _grid.SetRows(week.Appointments);
             ShowSelected();
             var cancelled = week.Appointments.Count(a => a.Status == AppointmentStatus.Cancelled);
-            Idle($"{week.Appointments.Count - cancelled} randevu, {cancelled} iptal, {week.Tasks.Count} protokol işi");
+            var requested = week.Appointments.Count(a => a.IsRequested);
+            Idle($"{week.Appointments.Count - cancelled} randevu, {cancelled} iptal, {week.Tasks.Count} protokol işi"
+                + (requested > 0 ? $" · {requested} talep onay bekliyor" : ""));
         });
     }
 
     private static CalendarEntry ToEntry(AppointmentRow a, bool withVeterinarian)
     {
-        string?[] title = [a.Badge, a.Customer, a.Animal, withVeterinarian ? $"Dr. {a.Veterinarian}" : ""];
-        var color = a.IsPlanned ? ColorTranslator.FromHtml(a.Color) : Theme.Line;
+        string?[] title = [a.IsRequested ? "TALEP" : "", a.Badge, a.Customer, a.Animal, withVeterinarian ? $"Dr. {a.Veterinarian}" : ""];
+        var color = a.IsPlanned ? ColorTranslator.FromHtml(a.Color) : a.IsRequested ? Theme.WarningBack : Theme.Line;
         return new CalendarEntry(a, a.StartsAt, a.EndsAt, false, string.Join(" · ", title.Where(t => !string.IsNullOrEmpty(t))), a.Complaint, color);
     }
 
@@ -116,7 +120,9 @@ public sealed class AppointmentsPage : ModulePage
     private void ShowSelected()
     {
         var row = Selected;
-        _examine.Enabled = _edit.Enabled = _postpone.Enabled = _cancel.Enabled = row is { IsPlanned: true };
+        _examine.Enabled = row is { IsPlanned: true };
+        _edit.Enabled = _postpone.Enabled = _cancel.Enabled = row is { IsOpen: true };
+        _confirm.Enabled = row is { IsRequested: true };
         if (_tabs.SelectedTabPageIndex == 0 && _calendar.SelectedRow is ProtocolTaskRow task)
         {
             _info.SetRows<DetailLine>([new("Protokol", task.Protocol), new("İş", task.Description), new("Hayvan", task.Animal), new("Tarih", task.Date.ToText()),
@@ -151,10 +157,17 @@ public sealed class AppointmentsPage : ModulePage
 
     private void Edit(int postponeDays, string title)
     {
-        if (Selected is not { IsPlanned: true } row) return;
+        if (Selected is not { IsOpen: true } row) return;
         var form = _service.GetForm(row.Id);
         if (form.IsSuccess) OpenForm(form.Value, title, postponeDays);
         else Dialogs.Error(FindForm(), form.Message);
+    }
+
+    /// <summary>Üreticinin talebini onaylar; saat uygun değilse önce düzenlenip başka saate alınabilir.</summary>
+    private void Confirm()
+    {
+        if (Selected is { IsRequested: true } row)
+            Execute(() => _service.Confirm(row.Id), $"{row.Customer} için {row.StartsAt.ToText()}, Dr. {row.Veterinarian} randevu talebi onaylanacak.");
     }
 
     /// <summary>Muayeneyi randevunun bilgileriyle açar; kaydedilince randevu tamamlanır.</summary>

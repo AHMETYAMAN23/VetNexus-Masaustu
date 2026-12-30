@@ -106,6 +106,8 @@ internal sealed partial class DemoDataBuilder(
             Person("Hasan", "Öztürk", "55555555555", "05300000005", "Sürsürü Mah. 1453 Sk. No:9, Merkez/Elazığ", false, false),
         ];
         db.AddRange(_customers);
+        // Üretici hesabı yalnız bağlı olduğu müşterinin işletmelerini, hayvanlarını ve borcunu görür.
+        db.Add(new User { UserName = "uretici", PasswordHash = hashPassword(passwords.Demo), Role = Role.Farmer, Customer = _customers[0] });
     }
 
     private void AddFarms()

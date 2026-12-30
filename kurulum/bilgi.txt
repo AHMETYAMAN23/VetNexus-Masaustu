@@ -22,5 +22,6 @@ Giriş bilgileri:
   dr.ayse         Veteriner    Demo123
   dr.mehmet       Veteriner    Demo123
   sekreter        Sekreter     Demo123
+  uretici         Üretici      Demo123
 
 Program kaldırıldığında veritabanı silinmez.

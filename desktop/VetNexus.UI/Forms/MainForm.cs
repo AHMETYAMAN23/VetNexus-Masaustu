@@ -69,7 +69,7 @@ public class MainForm : XtraForm
         _menu.BeginUpdate();
         foreach (var group in Navigation.Groups)
         {
-            var items = group.Entries.Where(e => e.Permission is not { } p || session.Can(p))
+            var items = group.Entries.Where(e => e.CanSee(session))
                 .Select(e => new AccordionControlElement(ElementStyle.Item) { Text = e.Title, Tag = e.Page }).ToArray();
             if (items.Length == 0) continue;
             var element = new AccordionControlElement(ElementStyle.Group) { Text = group.Title, Expanded = true };

@@ -1,7 +1,8 @@
 namespace VetNexus.Business.Common;
 
 /// <summary>Oturumdaki kullanıcının servislerin ve ekranların bildiği bilgisi.</summary>
-public sealed record SessionUser(Guid Id, string UserName, Role Role, Guid? VeterinarianId, string DisplayName);
+/// <param name="CustomerId">Üretici hesabında hesabın bağlı olduğu müşteri; diğer rollerde boş.</param>
+public sealed record SessionUser(Guid Id, string UserName, Role Role, Guid? VeterinarianId, string DisplayName, Guid? CustomerId = null);
 
 public interface ICurrentUser
 {

@@ -8,7 +8,7 @@ public enum Role
     [Description("Yönetici")] Administrator,
     [Description("Veteriner")] Veterinarian,
     [Description("Sekreter")] Secretary,
-    [Description("Çiftçi")] Farmer,
+    [Description("Üretici")] Farmer,
 }
 
 /// <summary>İşletme türü.</summary>
