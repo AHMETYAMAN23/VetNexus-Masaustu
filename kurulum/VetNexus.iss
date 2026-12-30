@@ -44,7 +44,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; Uygulama: .NET 8 içinde gelir (self-contained), ayrıca .NET kurmak gerekmez.
 Source: "yayin\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Kuruluma özel ayar dosyası: LocalDB bağlantısı, demo parolaları, yapay zeka kapalı.
-Source: "appsettings.kurulum.json"; DestDir: "{app}"; DestName: "appsettings.json"; Flags: ignoreversion
+Source: "appsettings.kurulum.json"; DestDir: "{app}"; DestName: "appsettings.json"; Flags: onlyifdoesntexist
 ; SQL Server LocalDB: yalnız bilgisayarda hiç yoksa kurulur.
 Source: "SqlLocalDB.msi"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: LocalDbMissing
 
