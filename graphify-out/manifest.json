@@ -180,10 +180,10 @@
     "semantic_hash": "574801eaffe4236b991a556ddc1f1a37"
   },
   "desktop/VetNexus.DataAccess/Seed/DatabaseSeeder.cs": {
-    "mtime": 1797880091.3999875,
-    "seen": 1797880731.9396577,
-    "ast_hash": "60b682618c2f18135e496d95bfbde0f2",
-    "semantic_hash": "60b682618c2f18135e496d95bfbde0f2"
+    "mtime": 1798629918.8343608,
+    "seen": 1798630078.134493,
+    "ast_hash": "745ac263de4641e398bebe8a19e9a6c7",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.DataAccess/Seed/DemoDataBuilder.Animals.cs": {
     "mtime": 1797859383.8742414,
@@ -1752,9 +1752,9 @@
     "semantic_hash": "d9f87f2802d969a049b446495d330f6c"
   },
   "docs/RAPOR.md": {
-    "mtime": 1798143266.9590316,
-    "seen": 1798143313.8759785,
-    "ast_hash": "2e15985daec3031e21399a7394501f48",
+    "mtime": 1798469599.4028075,
+    "seen": 1798630078.134493,
+    "ast_hash": "3a0a92fc68874ba90197598d78172f0d",
     "semantic_hash": ""
   },
   "docs/ekran/01-giris.png": {
@@ -1842,9 +1842,9 @@
     "semantic_hash": "2dc48c6838d1edac6837f137246efa78"
   },
   "docs/rapor_docx.py": {
-    "mtime": 1797975133.7586472,
-    "seen": 1797975204.271695,
-    "ast_hash": "914871ba108eec9536d1227c03162c10",
+    "mtime": 1798469618.3246393,
+    "seen": 1798630078.134493,
+    "ast_hash": "eca2fe7de2425653bfdc975a4bff63b8",
     "semantic_hash": ""
   },
   "docs/sema/ciz.py": {
@@ -1866,9 +1866,9 @@
     "semantic_hash": ""
   },
   "docs/RAPOR.pdf": {
-    "mtime": 1798143284.0700877,
-    "seen": 1798143313.8759785,
-    "ast_hash": "5df83af028adcea80b37bbc16248ea2c",
+    "mtime": 1798469661.817284,
+    "seen": 1798630078.134493,
+    "ast_hash": "6f5a42a4000e0499891143e07d896a5f",
     "semantic_hash": ""
   },
   "docs/ornek-cikti/alacak-yaslandirma-raporu.pdf": {
@@ -2139,6 +2139,12 @@
     "mtime": 1797974897.5330825,
     "seen": 1797975204.271695,
     "ast_hash": "a52a9ac6734cc28d33822e7d4cc4bfd7",
+    "semantic_hash": ""
+  },
+  "docs/sema/firat-logo.png": {
+    "mtime": 1798469645.3079584,
+    "seen": 1798630078.134493,
+    "ast_hash": "2c836b225379b499d57114fb5f146c17",
     "semantic_hash": ""
   }
 }

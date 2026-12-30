@@ -7,6 +7,7 @@ public class DatabaseSeeder(IDbContextFactory<VetNexusDbContext> contextFactory,
     public void MigrateAndSeed(Func<string, string> hashPassword, DateOnly today)
     {
         using var db = contextFactory.CreateDbContext();
+        AttachLeftoverFile(db);
         db.Database.Migrate();
         if (db.Set<User>().Any()) return;
         using var transaction = db.Database.BeginTransaction();
@@ -20,6 +21,35 @@ public class DatabaseSeeder(IDbContextFactory<VetNexusDbContext> contextFactory,
     {
         using (var db = contextFactory.CreateDbContext()) db.Database.EnsureDeleted();
         MigrateAndSeed(hashPassword, today);
+    }
+
+    /// <summary>
+    /// LocalDB örneği silinip yeniden oluşunca veritabanı kaydı gider ama .mdf dosyası kullanıcı klasöründe kalır;
+    /// bu durumda yeni veritabanı aynı adla oluşturulamaz. Kalan dosya varsa veriyle birlikte geri bağlanır.
+    /// </summary>
+    private static void AttachLeftoverFile(VetNexusDbContext db)
+    {
+        var builder = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(db.Database.GetConnectionString());
+        if (!builder.DataSource.StartsWith("(localdb)", StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(builder.InitialCatalog)) return;
+        var file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), builder.InitialCatalog + ".mdf");
+        if (!File.Exists(file) || db.Database.CanConnect()) return;
+
+        var name = builder.InitialCatalog.Replace("]", "]]");
+        builder.InitialCatalog = "master";
+        try
+        {
+            using var connection = new Microsoft.Data.SqlClient.SqlConnection(builder.ConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = $"CREATE DATABASE [{name}] ON (FILENAME = N'{file.Replace("'", "''")}') FOR ATTACH";
+            command.ExecuteNonQuery();
+            // Az önceki başarısız bağlantı havuzda bekler; temizlenmezse Migrate veritabanını yok sanar.
+            Microsoft.Data.SqlClient.SqlConnection.ClearAllPools();
+        }
+        catch (Microsoft.Data.SqlClient.SqlException)
+        {
+            // Bağlanamazsa Migrate asıl hatayı gösterir.
+        }
     }
 
     private static void SeedCatalog(VetNexusDbContext db)
