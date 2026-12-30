@@ -18,9 +18,9 @@
     "semantic_hash": "4e0f67a3d3e229b761e06691a91b6e9e"
   },
   "desktop/VetNexus.Business/Common/Permission.cs": {
-    "mtime": 1798631945.2469866,
-    "seen": 1798632872.9348638,
-    "ast_hash": "ab5a5b4b4bcc5926f85b54388531d2e4",
+    "mtime": 1798633031.338539,
+    "seen": 1798634194.2531745,
+    "ast_hash": "681f72104d906d8831a5995b418afa25",
     "semantic_hash": ""
   },
   "desktop/VetNexus.Business/Common/Result.cs": {
@@ -438,10 +438,10 @@
     "semantic_hash": "6895b6b956eed0e5f4c77a491c96a09d"
   },
   "desktop/VetNexus.Tests/Infrastructure/ServiceTest.cs": {
-    "mtime": 1797840174.7204096,
-    "seen": 1797840486.5707138,
-    "ast_hash": "c1e69dec9f4afc2f25187449debb76fb",
-    "semantic_hash": "c1e69dec9f4afc2f25187449debb76fb"
+    "mtime": 1798633087.118359,
+    "seen": 1798634194.2531745,
+    "ast_hash": "562ea443d7582c07b83be1e42cc90b19",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/Infrastructure/TestDatabase.cs": {
     "mtime": 1797840357.037051,
@@ -774,10 +774,10 @@
     "semantic_hash": "591975b83020540fbb9b07fdba8158ee"
   },
   "desktop/VetNexus.Tests/AnimalServiceTests.cs": {
-    "mtime": 1797880091.4284155,
-    "seen": 1797880731.9396577,
-    "ast_hash": "1f64fec7a9f7b722a7c61921f2c43324",
-    "semantic_hash": "1f64fec7a9f7b722a7c61921f2c43324"
+    "mtime": 1798633134.08875,
+    "seen": 1798634194.2531745,
+    "ast_hash": "d3d97dd401ed4bf5fc6bdf4a5d001961",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/CustomerServiceTests.cs": {
     "mtime": 1797843264.3015776,
@@ -822,10 +822,10 @@
     "semantic_hash": "3d8cfb00d762f8d448c1a2ea19edb07c"
   },
   "desktop/VetNexus.UI/Modules/Animals/AnimalsPage.cs": {
-    "mtime": 1797875103.1466074,
-    "seen": 1797879460.8075886,
-    "ast_hash": "23856a816bcb8f48b9b66370d57b468a",
-    "semantic_hash": "23856a816bcb8f48b9b66370d57b468a"
+    "mtime": 1798633025.2579765,
+    "seen": 1798634194.2531745,
+    "ast_hash": "d4a2e264e778730f132128a31d1d115a",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Modules/Animals/MeasurementDialogs.cs": {
     "mtime": 1797843613.1567135,
@@ -978,10 +978,10 @@
     "semantic_hash": "cad2676eff989a7c5f464bbfd0c60fce"
   },
   "desktop/VetNexus.Tests/PreventiveServiceTests.cs": {
-    "mtime": 1797880091.5529184,
-    "seen": 1797880731.9396577,
-    "ast_hash": "2e9f246c74fcfe090dca551671cb12a7",
-    "semantic_hash": "2e9f246c74fcfe090dca551671cb12a7"
+    "mtime": 1798633087.1202068,
+    "seen": 1798634194.2531745,
+    "ast_hash": "4eedb48fe7c3323664a2413c2f85f610",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/ScheduleRuleTests.cs": {
     "mtime": 1797844960.165153,
@@ -1050,16 +1050,16 @@
     "semantic_hash": "3735b95a283c33390c5a43b9880b7d73"
   },
   "desktop/VetNexus.Tests/ExaminationServiceTests.cs": {
-    "mtime": 1797845778.427969,
-    "seen": 1797845961.8969674,
-    "ast_hash": "622a6b01d192c98d41440dab730bfaff",
-    "semantic_hash": "622a6b01d192c98d41440dab730bfaff"
+    "mtime": 1798633087.1198976,
+    "seen": 1798634194.2531745,
+    "ast_hash": "f21b9d46ce5baeb2bb2c66e1546dfb81",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/TreatmentServiceTests.cs": {
-    "mtime": 1797845904.3039303,
-    "seen": 1797845961.8969674,
-    "ast_hash": "551c4ef2126904efc79afca7b53b3c33",
-    "semantic_hash": "551c4ef2126904efc79afca7b53b3c33"
+    "mtime": 1798633087.1202068,
+    "seen": 1798634194.2531745,
+    "ast_hash": "9baba635bd1b19ae6965fa21f0e23708",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/WithdrawalTests.cs": {
     "mtime": 1797845778.427969,
@@ -1464,10 +1464,10 @@
     "semantic_hash": "5dc7ec7e35ce31787887f1b8a64a8c83"
   },
   "desktop/VetNexus.Tests/BulkApplicationServiceTests.cs": {
-    "mtime": 1797856924.6159127,
-    "seen": 1797879460.8075886,
-    "ast_hash": "447d05c4820481d36608d6e5f63552ed",
-    "semantic_hash": "447d05c4820481d36608d6e5f63552ed"
+    "mtime": 1798633087.118359,
+    "seen": 1798634194.2531745,
+    "ast_hash": "3a078727ba9dec556af2cb5cd3ea3bf2",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/ExoticServiceTests.cs": {
     "mtime": 1797859357.1585262,
@@ -1482,10 +1482,10 @@
     "semantic_hash": "1d7648433624913b16ed17b2045a1d88"
   },
   "desktop/VetNexus.Tests/InpatientServiceTests.cs": {
-    "mtime": 1797861241.8874834,
-    "seen": 1797879460.8075886,
-    "ast_hash": "9f3679b7a367535de79ec5b52735673f",
-    "semantic_hash": "9f3679b7a367535de79ec5b52735673f"
+    "mtime": 1798633087.1202068,
+    "seen": 1798634194.2531745,
+    "ast_hash": "9d6ee40440181860597d863b452ba238",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/LaboratoryServiceTests.cs": {
     "mtime": 1797880091.4897847,
@@ -1506,10 +1506,10 @@
     "semantic_hash": "b108da13776e2e1f12f9b3412dff216c"
   },
   "desktop/VetNexus.Tests/ReproductionServiceTests.cs": {
-    "mtime": 1797858280.4211662,
-    "seen": 1797879460.8075886,
-    "ast_hash": "b525a925048ca2f244912488ef4da0ee",
-    "semantic_hash": "b525a925048ca2f244912488ef4da0ee"
+    "mtime": 1798633087.1202068,
+    "seen": 1798634194.2531745,
+    "ast_hash": "ddd240e2e001860c3ecd84f0c6e146d7",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Tests/SettingsServiceTests.cs": {
     "mtime": 1797861138.3995013,
@@ -1752,9 +1752,9 @@
     "semantic_hash": "d9f87f2802d969a049b446495d330f6c"
   },
   "docs/RAPOR.md": {
-    "mtime": 1798632729.3600204,
-    "seen": 1798632872.9358845,
-    "ast_hash": "ac36945937d30f5703be9d405e2e0243",
+    "mtime": 1798633780.958119,
+    "seen": 1798634194.2531745,
+    "ast_hash": "0b6b401b2e8b7e50ed13429ebdd73ca1",
     "semantic_hash": ""
   },
   "docs/ekran/01-giris.png": {
@@ -1866,9 +1866,9 @@
     "semantic_hash": ""
   },
   "docs/RAPOR.pdf": {
-    "mtime": 1798632747.5371194,
-    "seen": 1798632872.9358845,
-    "ast_hash": "c50800ff94cf8db357f16ab2ec96e887",
+    "mtime": 1798634094.5439124,
+    "seen": 1798634194.2531745,
+    "ast_hash": "d4e7efb5e9e6da887068a05f8ce55761",
     "semantic_hash": ""
   },
   "docs/ornek-cikti/alacak-yaslandirma-raporu.pdf": {
@@ -1902,9 +1902,9 @@
     "semantic_hash": ""
   },
   "docs/ekran/formlar/05-hayvanlar.png": {
-    "mtime": 1797974513.969218,
-    "seen": 1797975204.271695,
-    "ast_hash": "1cc77e273027ba2311df96f6d26f2489",
+    "mtime": 1798634047.5299468,
+    "seen": 1798634194.2531745,
+    "ast_hash": "f15ac34b0c18a928a2f2b614c160c4f9",
     "semantic_hash": ""
   },
   "docs/ekran/formlar/06-randevular.png": {

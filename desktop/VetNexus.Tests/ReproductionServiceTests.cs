@@ -70,10 +70,10 @@ public class ReproductionServiceTests(TestDatabase database) : ServiceTest(datab
     private Animal Animal(Guid id) => Db(uow => (Animal)uow.Find<RegisteredAnimal>(id)!);
     private int Straws(string bull) => Semen.Overview().Bulls.Single(b => b.Name == bull).Straws;
 
-    private Guid NewCow(int ageDays = 1200, Sex sex = Sex.Female) => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewCow(int ageDays = 1200, Sex sex = Sex.Female) => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Cattle, FarmId = Farm.Id, EarTag = $"TR23-{++_tag}", Sex = sex, BirthDate = Today.AddDays(-ageDays)
-    }));
+    })));
 
     private InseminationForm Form(Guid animal, int daysAgo = 0, string bull = "Çınar") => new()
     {

@@ -81,11 +81,15 @@ Kapsam dışında kalanlar: gerçek SMS/WhatsApp gönderimi (simülasyondur), ha
 Her kullanıcı rolüne göre menüyü ve düğmeleri görür. Yetki denetimi yalnız arayüzde değil, iş katmanında da yapılır:
 yetkisi olmayan bir kullanıcının isteği servis tarafından geri çevrilir.
 
+Hayvan kaydını yalnız veteriner açar ve değiştirir. Küpe, ırk, doğum tarihi ve sürü bilgisi aşı, arınma ve üreme
+hesaplarının temeli olduğu için bu bilgilerin yalnız hayvanı muayene eden hekim tarafından girilmesi, verinin sonradan
+değiştirilmesini önler. Kilo ve ölüm kaydı gibi günlük girişler bütün klinik kullanıcılarına açıktır.
+
 | Rol | Yapabildikleri |
 |---|---|
-| Yönetici | Her şey. Ayrıca veteriner ekleme ve düzenleme, hizmet fiyatları, ayarlar, hiç işlem görmemiş hayvanı kalıcı silme |
-| Veteriner | Klinik kayıtları (randevu, muayene, tedavi, stok, cari), hayvan ekleme ve düzenleme, hayvanı kayıttan çıkarma |
-| Sekreter | Klinik kayıtları, hayvan ekleme ve düzenleme, müşteri ekleme, düzenleme ve pasifleştirme |
+| Yönetici | Hayvan ekleme ve düzenleme dışında her şey. Ayrıca veteriner ekleme ve düzenleme, hizmet fiyatları, ayarlar, hiç işlem görmemiş hayvanı kalıcı silme |
+| Veteriner | Klinik kayıtları (randevu, muayene, tedavi, stok, cari), hayvan ekleme (tek tek ya da seri küpe ile) ve düzenleme, hayvanı kayıttan çıkarma |
+| Sekreter | Klinik kayıtları, müşteri ekleme, düzenleme ve pasifleştirme |
 | Üretici | Yalnız bağlı olduğu müşterinin işletmelerini, hayvanlarını, hayvanların sağlık geçmişini, aşı ve parazit takvimini, arınmadaki hayvanlarını, kliniğe borcunu ve randevularını görür. Hiçbir kaydı ekleyemez ve değiştiremez; yalnız randevu talebi gönderebilir |
 
 Örnek veride altı kullanıcı vardır: `admin` ve `yonetici` (Yönetici), `dr.ayse` ve `dr.mehmet` (Veteriner), `sekreter`
@@ -209,7 +213,7 @@ yönetici ve sekretere açıktır.
 ![İşletmeler](ekran/formlar/04-isletmeler.png)
 
 **Hayvanlar.** Bütün türler tek listede. Kırmızı satırlar arınma süresi dolmamış hayvanlardır. Sağda künye, geçmiş ve
-koruyucu takvim durur.
+koruyucu takvim durur. "Yeni hayvan", "Seri ekle" ve "Düzenle" düğmeleri yalnız veteriner hesabında görünür.
 
 ![Hayvanlar](ekran/formlar/05-hayvanlar.png)
 

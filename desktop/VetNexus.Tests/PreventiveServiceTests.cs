@@ -18,10 +18,10 @@ public class PreventiveServiceTests(TestDatabase database) : ServiceTest(databas
     private PreventiveProcedure Procedure(string name) => Db(uow => uow.Query<PreventiveProcedure>().First(p => p.Name == name));
     private Farm FarmOf(string name) => Db(uow => uow.Query<Farm>().First(f => f.Name == name));
 
-    private Guid NewCattle(string farm = "Öztürk Aile İşletmesi", int ageDays = 900) => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewCattle(string farm = "Öztürk Aile İşletmesi", int ageDays = 900) => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Cattle, FarmId = FarmOf(farm).Id, EarTag = $"TR23-{++_tag}", Sex = Sex.Female, BirthDate = Today.AddDays(-ageDays)
-    }));
+    })));
 
     private PreventiveForm Form(Guid animal, string procedure, string vet = "Ayşe")
     {

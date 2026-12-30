@@ -4,6 +4,7 @@ public enum Permission
 {
     /// <summary>Özel kısıtı olmayan klinik kayıtları (randevu, muayene, stok, cari ...).</summary>
     EditRecords,
+    /// <summary>Hayvan ve seri küpe ile sürü kaydı açmak ya da künyeyi değiştirmek; yalnız veteriner.</summary>
     EditAnimals,
     ExitAnimals,
     DeleteAnimals,
@@ -26,7 +27,9 @@ public static class Permissions
 {
     public static bool Has(this Role role, Permission permission) => permission switch
     {
-        Permission.EditRecords or Permission.EditAnimals or Permission.ViewClinic => role is not Role.Farmer,
+        Permission.EditRecords or Permission.ViewClinic => role is not Role.Farmer,
+        // Hayvan kaydını yalnız veteriner açar ve değiştirir; künye ve sürü bilgisi başka kimse tarafından değiştirilemez.
+        Permission.EditAnimals => role is Role.Veterinarian,
         Permission.ViewOwnFarm or Permission.RequestAppointment => role is Role.Farmer,
         Permission.ExitAnimals => role is Role.Administrator or Role.Veterinarian,
         Permission.EditCustomers => role is Role.Administrator or Role.Secretary,

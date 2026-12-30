@@ -26,6 +26,23 @@ public abstract class ServiceTest
         Get<Session>().Start(new SessionUser(user.Id, user.UserName, user.Role, user.VeterinarianId, user.UserName));
     }
 
+    /// <summary>Hayvan kaydını yalnız veteriner açabildiği için hazırlık adımlarını veteriner oturumunda çalıştırır, sonra eski oturuma döner.</summary>
+    protected T AsVeterinarian<T>(Func<T> action)
+    {
+        var session = Get<Session>();
+        var previous = session.CurrentUser;
+        LoginAs(Role.Veterinarian);
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            if (previous is null) session.End();
+            else session.Start(previous);
+        }
+    }
+
     protected T Db<T>(Func<IUnitOfWork, T> query)
     {
         using var uow = Get<IUnitOfWorkFactory>().Create();

@@ -20,10 +20,10 @@ public class TreatmentServiceTests(TestDatabase database) : ServiceTest(database
     private decimal Stock(Guid item) => Get<IStockService>().List().Single(i => i.Id == item).Available;
     private decimal Balance => Ok(Get<IAccountService>().GetAccount(Db(uow => uow.Query<Farm>().First(f => f.Name == FarmName).CustomerId))).Balance;
 
-    private Guid NewCattle(int ageDays = 300, Sex sex = Sex.Female) => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewCattle(int ageDays = 300, Sex sex = Sex.Female) => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Cattle, FarmId = Farm, EarTag = $"TR23-{++_tag}", Sex = sex, BirthDate = Today.AddDays(-ageDays)
-    }));
+    })));
 
     private TreatmentForm Form(Guid animal, string medicine = "Oksitetrasiklin", decimal dose = 10) => new()
     {
@@ -92,11 +92,11 @@ public class TreatmentServiceTests(TestDatabase database) : ServiceTest(database
     [Fact]
     public void Layer_flock_gets_egg_withdrawal()
     {
-        var flock = Ok(Get<IAnimalService>().Save(new AnimalForm
+        var flock = AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
         {
             Kind = AnimalKind.Chicken, FarmId = Db(uow => uow.Query<Farm>().First(f => f.Type == FarmType.Poultry).Id), BatchNo = $"YUM-{++_tag}",
             Purpose = PoultryPurpose.Egg, EnteredOn = Today.AddDays(-30), InitialCount = 500, EntryAgeDays = 100, House = "K-1"
-        }));
+        })));
         var preview = Ok(Service.Preview(Form(flock, "Doksisiklin", 100) with { Route = AdministrationRoute.DrinkingWater, Days = 5 }));
         Assert.Equal(new Withdrawal(null, Today.AddDays(11), Today.AddDays(11)), preview.Withdrawal);
         Assert.Contains(preview.Warnings, w => w.StartsWith("Yumurtacı parti"));

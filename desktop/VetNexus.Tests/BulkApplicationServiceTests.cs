@@ -16,10 +16,10 @@ public class BulkApplicationServiceTests(TestDatabase database) : ServiceTest(da
     private PreventiveProcedure Fmd => Db(uow => uow.Query<PreventiveProcedure>().First(p => p.Name == "Şap Aşısı (Büyükbaş)"));
     private decimal Balance => Ok(Get<IAccountService>().GetAccount(Farm.CustomerId)).Balance;
 
-    private Guid NewCattle(Sex sex = Sex.Female) => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewCattle(Sex sex = Sex.Female) => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Cattle, FarmId = Farm.Id, EarTag = $"TR23-{++_tag}", Sex = sex, BirthDate = Today.AddDays(-900)
-    }));
+    })));
 
     private decimal Stock(Guid? product) => Db(uow => uow.Query<StockBatch>().Where(b => b.StockItem.ProductId == product && b.ExpiresOn >= Today).Sum(b => b.Amount));
 

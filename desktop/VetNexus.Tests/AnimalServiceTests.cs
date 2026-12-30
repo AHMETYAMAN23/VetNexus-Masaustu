@@ -6,8 +6,11 @@ using VetNexus.Tests.Infrastructure;
 
 namespace VetNexus.Tests;
 
-public class AnimalServiceTests(TestDatabase database) : ServiceTest(database)
+public class AnimalServiceTests : ServiceTest
 {
+    /// <summary>Hayvan kaydını yalnız veteriner açıp değiştirebildiği için senaryolar veteriner oturumuyla başlar.</summary>
+    public AnimalServiceTests(TestDatabase database) : base(database) => LoginAs(Role.Veterinarian);
+
     private static int _number = 500000;
     private IAnimalService Service => Get<IAnimalService>();
     private IAnimalExitService Exits => Get<IAnimalExitService>();
@@ -85,6 +88,7 @@ public class AnimalServiceTests(TestDatabase database) : ServiceTest(database)
         Fails(Service.Save(calf with { BirthDate = Today.AddYears(-5), MotherEarTag = mother.EarTag }), "önce doğmuş olmalıdır");
         var id = Ok(Service.Save(calf with { MotherEarTag = mother.EarTag }));
         Assert.Equal(motherId, Db(uow => uow.Find<Animal>(id)!.MotherId));
+        LoginAs(Role.Administrator);
         Fails(Exits.Delete(motherId), "yavru kaydı");
     }
 
@@ -151,6 +155,7 @@ public class AnimalServiceTests(TestDatabase database) : ServiceTest(database)
         Fails(Measurements.AddWeight(id, Today, 4, null), "Veteriner seçilmelidir");
         Ok(Measurements.AddWeight(id, Today, 4.25m, Vet));
         Assert.Contains(Ok(Service.GetDetails(id)).History, e => e is { Type: "Kilo", Description: "4,25 kg" });
+        LoginAs(Role.Administrator);
         Fails(Exits.Delete(id), "kilo ölçümü");
     }
 
@@ -216,11 +221,15 @@ public class AnimalServiceTests(TestDatabase database) : ServiceTest(database)
     {
         var id = Ok(Service.Save(Cow()));
         LoginAs(Role.Secretary);
-        Ok(Service.Save(Ok(Service.GetForm(id)) with { Color = "Kara" }));
+        Fails(Service.Save(Cow()), "yetkiniz yok");
+        Fails(Service.Save(Ok(Service.GetForm(id)) with { Color = "Kara" }), "yetkiniz yok");
+        Fails(Get<IAnimalSeriesService>().Save(new AnimalSeriesForm(Farm(), AnimalKind.Cattle, "TR98-0001", "TR98-0002", Today.Year - 2, 1,
+            Sex.Female, null, CattleUse.Dairy)), "yetkiniz yok");
         Fails(Exits.Exit(new AnimalExitForm(id, ExitReason.Sale, Today)), "yetkiniz yok");
         LoginAs(Role.Veterinarian);
         Fails(Exits.Delete(id), "yetkiniz yok");
         LoginAs(Role.Administrator);
+        Fails(Service.Save(Cow()), "yetkiniz yok");
         Ok(Exits.Delete(id));
         Fails(Service.GetDetails(id), "bulunamadı");
     }

@@ -18,10 +18,10 @@ public class InpatientServiceTests(TestDatabase database) : ServiceTest(database
     private Guid Owner => Db(uow => uow.Query<Customer>().AsEnumerable().First(c => c.DisplayName == "Mehmet Arslan").Id);
     private decimal Balance => Ok(Get<IAccountService>().GetAccount(Owner)).Balance;
 
-    private Guid NewDog(Sex sex = Sex.Female) => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewDog(Sex sex = Sex.Female) => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Dog, OwnerCustomerId = Owner, Name = $"Deneme {Guid.NewGuid():N}"[..16], Sex = sex, BirthDate = Today.AddDays(-800)
-    }));
+    })));
 
     private SurgeryForm Form(Guid animal) => new()
     {

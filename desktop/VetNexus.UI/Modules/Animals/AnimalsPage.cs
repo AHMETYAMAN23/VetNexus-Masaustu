@@ -46,13 +46,14 @@ public sealed class AnimalsPage : ModulePage
         Command("Yeni hayvan", AddAnimal, ButtonKind.Primary, canEdit);
         Command("Seri ekle", () => Open(new AnimalSeriesDialog(_series, _service, _farms, _farm!.Value)), visible: canEdit);
         _edit = Command("Düzenle", Edit, visible: canEdit);
-        _weight = Command("Kilo ekle", () => WithSelected<AnimalRow>(_grid, a => Open(new WeightDialog(_measurements, _veterinarians, a, _currentVeterinarianId))), visible: canEdit);
+        _weight = Command("Kilo ekle", () => WithSelected<AnimalRow>(_grid, a => Open(new WeightDialog(_measurements, _veterinarians, a, _currentVeterinarianId))),
+            visible: user.Can(Permission.EditRecords));
         _preventiveApply = Command("Koruyucu uygula", ApplyPreventive, visible: user.Can(Permission.EditRecords));
         _examine = Command("Muayene", () => WithSelected<AnimalRow>(_grid, a => Open(new ExaminationDialog(_examinations, _service, _veterinarians,
             new ExaminationForm { AnimalId = a.Id, Date = DateTime.Now, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
         _treat = Command("Tedavi", () => WithSelected<AnimalRow>(_grid, a => Open(new TreatmentDialog(_treatments, _stock, _service, _veterinarians, _exotics,
             new TreatmentForm { AnimalId = a.Id, VeterinarianId = _currentVeterinarianId }))), visible: user.Can(Permission.EditRecords));
-        _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: canEdit);
+        _deaths = Command("Ölüm kaydet", () => WithSelected<AnimalRow>(_grid, a => Open(new FlockDeathDialog(_measurements, a))), visible: user.Can(Permission.EditRecords));
         _exit = Command("Kayıttan çıkar", () => WithSelected<AnimalRow>(_grid, a => Open(new AnimalExitDialog(_exits, _farms, a))), visible: user.Can(Permission.ExitAnimals));
         Command("Kalıcı sil", Delete, ButtonKind.Danger, user.Can(Permission.DeleteAnimals));
         Command("Aşı karnesi", () => WithSelected<AnimalRow>(_grid, a => Print(() => reports.VaccinationCard(a.Id))));

@@ -17,10 +17,10 @@ public class ExaminationServiceTests(TestDatabase database) : ServiceTest(databa
     private Guid Vet => Db(uow => uow.Query<Veterinarian>().First().Id);
     private decimal Balance(Guid customer) => Ok(Get<IAccountService>().GetAccount(customer)).Balance;
 
-    private Guid NewCattle() => Ok(Get<IAnimalService>().Save(new AnimalForm
+    private Guid NewCattle() => AsVeterinarian(() => Ok(Get<IAnimalService>().Save(new AnimalForm
     {
         Kind = AnimalKind.Cattle, FarmId = Farm.Id, EarTag = $"TR23-{++_tag}", Sex = Sex.Female, BirthDate = Today.AddDays(-900)
-    }));
+    })));
 
     private ExaminationForm Form(Guid? animal) => new()
     {
