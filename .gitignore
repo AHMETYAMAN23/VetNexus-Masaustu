@@ -14,7 +14,7 @@ appsettings.json
 graphify-out/.graphify_python
 graphify-out/.graphify_root
 
-# Bu bilgisayara özgü Claude Code ayarları
+# Bu bilgisayara özgü editör ayarları
 .claude/
 
 # Başka bilgisayara taşınan kaynak paketi

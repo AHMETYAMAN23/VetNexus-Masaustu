@@ -1,14 +1,13 @@
 # Dönem Projesi Föyüne Uyum
 
-Kaynak: Nesne Tabanlı Programlama, Dönem Projesi Yönergesi (kullanıcı, 21.12.2026: "buna uygun olacak").
-Föy ile `VETNEXUS_PROMPT.md` çelişirse **föy geçerlidir**.
+Kaynak: Nesne Tabanlı Programlama, Dönem Projesi Yönergesi.
 
 | Föy maddesi | Karşılığı | Durum |
 |---|---|---|
 | 2.1 Visual Studio, C#, Windows Forms | .NET 8 WinForms, `desktop/VetNexus.sln` | Var |
 | 2.2 DevExpress zorunlu | DevExpress WinForms 26.1: `XtraForm`, `AccordionControl`, `GridControl`, editörler, `DXErrorProvider` | Var |
 | 2.3 Access dışında veritabanı, EF Core önerilir | SQL Server LocalDB, EF Core 8 Code First | Var |
-| 2.4 GitHub reposu, süreç içinde commit, README | Adım ve modül başına commit | Var: https://github.com/AHMETYAMAN23/VetNexus-Masaustu (özel; hocaya erişim verilmeli ya da herkese açılmalı) |
+| 2.4 GitHub reposu, süreç içinde commit, README | Adım ve modül başına commit | Var: https://github.com/AHMETYAMAN23/VetNexus-Masaustu (herkese açık) |
 | 2.4 Bağlantı dizesi, parola, API anahtarı repoda olmaz | `appsettings.json` `.gitignore`'da, `appsettings.example.json` repoda | Var; geçmiş de temizlendi |
 | 2.5 Yapay zeka zorunlu | Dört özellik, MIMARI.md bölüm 12 | Var |
 | 3 OOP kavramları | Aşağıdaki tablo | Var |

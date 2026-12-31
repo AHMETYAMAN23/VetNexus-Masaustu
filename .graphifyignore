@@ -1,8 +1,5 @@
 web/
 graphify-out/
-VETNEXUS_PROMPT.md
-.claude/
-CLAUDE.md
 desktop/VetNexus.DataAccess/Migrations/
 appsettings*.json
 *.docx
