@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "desktop/VetNexus.UI/VetNexus.UI.csproj": {
-    "mtime": 1797941462.418805,
-    "seen": 1797975204.271695,
-    "ast_hash": "21548902e38a17f7fb32537b84319ae1",
+    "mtime": 1798705719.4699717,
+    "seen": 1798706313.1323662,
+    "ast_hash": "a439be1b2cd36e21e356dd595d1cb677",
     "semantic_hash": ""
   },
   "desktop/VetNexus.sln": {
@@ -552,16 +552,10 @@
     "semantic_hash": "9a9e00bbbd99176b3304bc55c26bfea3"
   },
   "docs/FOY_UYUM.md": {
-    "mtime": 1797881197.0572762,
-    "seen": 1797881216.0062444,
-    "ast_hash": "96553a5b90fa45507007fa40dbf39d08",
-    "semantic_hash": "96553a5b90fa45507007fa40dbf39d08"
-  },
-  "docs/ILERLEME.md": {
-    "mtime": 1797881197.0572762,
-    "seen": 1797881216.0062444,
-    "ast_hash": "a205c3461d3b87480477ac00f0af147e",
-    "semantic_hash": "a205c3461d3b87480477ac00f0af147e"
+    "mtime": 1798704615.1672125,
+    "seen": 1798706313.1323662,
+    "ast_hash": "1af9741c37ddd627094ac284c853adbd",
+    "semantic_hash": ""
   },
   "docs/MIMARI.md": {
     "mtime": 1797879929.9617422,
@@ -618,9 +612,9 @@
     "semantic_hash": "fed111285da378a64717de497b677a89"
   },
   "desktop/README.md": {
-    "mtime": 1798632644.6666045,
-    "seen": 1798632872.9358845,
-    "ast_hash": "28d50110117fc8bb66ce8c066c5df965",
+    "mtime": 1798706294.1602776,
+    "seen": 1798706313.1323662,
+    "ast_hash": "a6364670974ec23677e995d6efd85690",
     "semantic_hash": ""
   },
   "desktop/VetNexus.Business/Animals/AnimalExitService.cs": {
@@ -1218,10 +1212,10 @@
     "semantic_hash": "f8943672526bc715308e6a7cfa1f8361"
   },
   "desktop/VetNexus.Business/Field/RegionalRiskService.cs": {
-    "mtime": 1797860091.9396193,
-    "seen": 1797879460.8075886,
-    "ast_hash": "5df6230e9aad7189179e3140c46ab88d",
-    "semantic_hash": "5df6230e9aad7189179e3140c46ab88d"
+    "mtime": 1798705742.2052639,
+    "seen": 1798706313.1313908,
+    "ast_hash": "d2103bd6843f188506ac27093aa7698d",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Business/Field/RiskData.cs": {
     "mtime": 1797860091.9365985,
@@ -1596,10 +1590,10 @@
     "semantic_hash": "252436b81377882c531c19d481e8ac6c"
   },
   "desktop/VetNexus.UI/Modules/Field/RegionalRiskPage.cs": {
-    "mtime": 1797860091.942139,
-    "seen": 1797879460.8075886,
-    "ast_hash": "7996ca296962284b51347cd23604ef71",
-    "semantic_hash": "7996ca296962284b51347cd23604ef71"
+    "mtime": 1798705788.8145382,
+    "seen": 1798706313.1323662,
+    "ast_hash": "49ec5e50e12c3be96a2b0628d30fa6dd",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Modules/Laboratory/AntibiogramDialog.cs": {
     "mtime": 1797858907.7560287,
@@ -1746,15 +1740,15 @@
     "semantic_hash": "c0c6186c74c4cb41d62a88f83ba1efd3"
   },
   "docs/KARSILASTIRMA.md": {
-    "mtime": 1797880618.4856627,
-    "seen": 1797880731.9396577,
-    "ast_hash": "d9f87f2802d969a049b446495d330f6c",
-    "semantic_hash": "d9f87f2802d969a049b446495d330f6c"
+    "mtime": 1798706294.090346,
+    "seen": 1798706313.1323662,
+    "ast_hash": "ab704930093b0044d1b7d5f557073e84",
+    "semantic_hash": ""
   },
   "docs/RAPOR.md": {
-    "mtime": 1798633780.958119,
-    "seen": 1798634194.2531745,
-    "ast_hash": "0b6b401b2e8b7e50ed13429ebdd73ca1",
+    "mtime": 1798706304.1868646,
+    "seen": 1798706313.1323662,
+    "ast_hash": "a37568dfe29923891c32c1ffdae832d3",
     "semantic_hash": ""
   },
   "docs/ekran/01-giris.png": {
@@ -2235,6 +2229,18 @@
     "mtime": 1798648605.6863835,
     "seen": 1798702491.1678662,
     "ast_hash": "6252cb4e463a98912e78ddc54af3c13c",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.UI/Modules/Field/RiskMap.cs": {
+    "mtime": 1798706217.4103403,
+    "seen": 1798706313.1323662,
+    "ast_hash": "2c65d03b2dc80b4c9a6d83bd355ac64e",
+    "semantic_hash": ""
+  },
+  "docs/ekran/12-risk-haritasi.png": {
+    "mtime": 1798706266.7533631,
+    "seen": 1798706313.1323662,
+    "ast_hash": "954b0404c69ffb04e0e36c20783fb115",
     "semantic_hash": ""
   }
 }

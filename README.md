@@ -17,7 +17,7 @@ tutulur. Nesne Tabanlı Programlama dersi dönem projesidir.
 | Koruyucu hekimlik | Aşı ve parazit takvimi, sürüye toplu uygulama ve geri alma |
 | Üreme | Tohumlama, gebelik, kuruya ayırma, senkronizasyon protokolü, süt verimi |
 | Laboratuvar | Numune, cihaz CSV aktarımı, referans aralığı, antibiyogram |
-| Saha | Önceliğe ve biyogüvenliğe göre günlük rota, bölgesel risk |
+| Saha | Önceliğe ve biyogüvenliğe göre günlük rota; Elazığ haritasında işletmelerin hastalık riski |
 | Finans ve depo | Cari hesap, tahsilat, çek/senet, kasa; son kullanma tarihine göre stok düşümü |
 | Yapay zeka | Randevu aciliyeti, muayene notunu alanlara dağıtma, taburcu talimatı, klinik asistanı |
 | Raporlar | 15 belge; önizleme, PDF, Excel ve yazıcı |
@@ -67,7 +67,7 @@ nereden geldiği ekranda yazar.
 
 ## Teknolojiler
 
-.NET 8, Windows Forms, DevExpress WinForms 26.1 (Grid, Scheduler, Charts, Reporting), Entity Framework Core 8
+.NET 8, Windows Forms, DevExpress WinForms 26.1 (Grid, Scheduler, Charts, Map, Reporting), Entity Framework Core 8
 (Code First, migration), SQL Server LocalDB, BCrypt, xUnit, Inno Setup.
 
 ## Proje yapısı

@@ -4,7 +4,7 @@ using VetNexus.Business.People;
 
 namespace VetNexus.UI.Modules.Field;
 
-/// <summary>İlçelerin ve işletmelerin hastalık riski, nedenleriyle.</summary>
+/// <summary>İlçelerin ve işletmelerin hastalık riski, nedenleriyle; sağda işletmeler Elazığ haritasında risk rengiyle.</summary>
 public sealed class RegionalRiskPage : ModulePage
 {
     private readonly IRegionalRiskService _service;
@@ -15,6 +15,7 @@ public sealed class RegionalRiskPage : ModulePage
     private readonly Choice<Guid?> _veterinarian;
     private readonly LabelControl _warning = Theme.Label("", Theme.BoldFont, Theme.Error);
     private readonly SimpleButton _add;
+    private readonly RiskMap _map = new();
 
     public RegionalRiskPage(IRegionalRiskService service, IVeterinarianService veterinarians, FieldSelection selection, ICurrentUser user) : base("Bölgesel risk")
     {
@@ -38,7 +39,7 @@ public sealed class RegionalRiskPage : ModulePage
         var bottom = new Panel();
         bottom.Controls.AddRange([_farms, _warning]);
         _farms.Dock = DockStyle.Fill;
-        Body.Controls.Add(Split(_regions, bottom, 260, below: true));
+        Body.Controls.Add(Split(Split(_regions, bottom, 260, below: true), _map, 520));
     }
 
     public static Color? ColorOf(RiskLevel level) => level switch
@@ -53,6 +54,7 @@ public sealed class RegionalRiskPage : ModulePage
         {
             var rows = result.IsSuccess ? result.Value : [];
             _regions.SetRows(rows);
+            _map.Show(rows);
             ShowRegion();
             Idle(result.IsSuccess ? $"{rows.Sum(r => r.FarmCount)} işletme · {rows.Count(r => r.Level >= RiskLevel.High)} ilçede risk yüksek. İlçenin riski en riskli işletmesininkidir." : result.Message);
         });
@@ -65,6 +67,7 @@ public sealed class RegionalRiskPage : ModulePage
         _warning.Text = region?.Warning ?? "";
         _warning.Visible = region?.Warning is not null;
         _add.Enabled = region is { FarmCount: > 0 };
+        _map.ZoomTo(region);
     }
 
     private void AddRegion() => WithSelected<RiskRegion>(_regions, region =>

@@ -12,14 +12,14 @@ saha, depo ve finans işlemleri. C# ve Windows Forms ile yazılmış, Nesne Taba
 - **Koruyucu hekimlik:** aşı ve parazit takvimi, sürüye toplu uygulama ve geri alma
 - **Üreme:** tohumlama, gebelik, kuruya ayırma, senkronizasyon protokolü, süt verimi
 - **Laboratuvar:** numune, cihaz CSV aktarımı, referans aralığı, antibiyogram ve direnç tablosu
-- **Saha:** önceliğe ve biyogüvenliğe göre günlük rota, bölgesel risk
+- **Saha:** önceliğe ve biyogüvenliğe göre günlük rota, Elazığ haritasında bölgesel risk
 - **Finans ve depo:** borç, tahsilat, çek/senet, kasa, son kullanma tarihine göre stok düşümü, sperma ve azot tankı
 - **Yapay zeka:** randevuda aciliyet önerisi, muayene notunu alanlara dağıtma, taburcu talimatı, klinik asistanı
 - **Raporlar:** 15 belge; önizleme, PDF, Excel ve yazıcı
 
 ## Teknolojiler
 
-.NET 8, Windows Forms, DevExpress WinForms 26.1 (Grid, Scheduler, Charts, Reporting), Entity Framework Core 8,
+.NET 8, Windows Forms, DevExpress WinForms 26.1 (Grid, Scheduler, Charts, Map, Reporting), Entity Framework Core 8,
 SQL Server LocalDB, BCrypt, xUnit. Yapay zeka: Ollama (yerel) ya da Google Gemini (bulut).
 
 ## Gerekenler
@@ -91,6 +91,8 @@ Ayrıntı: [MIMARI.md](../docs/MIMARI.md). Web sürümüyle farklar: [KARSILASTI
 | ![Randevular](../docs/ekran/04-randevular.png) | ![Hayvanlar](../docs/ekran/03-hayvanlar.png) |
 | ![Saha planı](../docs/ekran/09-saha-plani.png) | ![Cari hesap](../docs/ekran/10-cari-hesap.png) |
 | ![Yapay zeka taslağı](../docs/ekran/06-yapay-zeka-taslagi.png) | ![Klinik asistanı](../docs/ekran/07-klinik-asistani.png) |
+
+![Bölgesel risk haritası](../docs/ekran/12-risk-haritasi.png)
 
 ## Testler
 

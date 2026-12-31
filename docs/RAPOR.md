@@ -57,7 +57,7 @@ Başlıca sayılar: 32 menü sayfası, 69 veritabanı tablosu, 15 yazdırılabil
 | Yapay zeka | Randevuda aciliyet önerisi, muayene notunu alanlara dağıtma, taburcu talimatı, klinik asistanı |
 | Raporlar | 15 belge; önizleme, PDF, Excel ve yazıcı |
 
-Kapsam dışında kalanlar: gerçek SMS/WhatsApp gönderimi (simülasyondur), harita, fotoğraftan laboratuvar sonucu okuma ve
+Kapsam dışında kalanlar: gerçek SMS/WhatsApp gönderimi (simülasyondur), saha rotasının haritada çizimi, fotoğraftan laboratuvar sonucu okuma ve
 çok şubeli kullanım.
 
 ### 1.4. Kullanılacak Teknolojiler
@@ -418,7 +418,7 @@ sınıftan gelir.
 
 - **SMS ve WhatsApp gönderimi:** mesajlar oluşturulur ve giden kutusuna yazılır, ancak gerçek bir servise gönderilmez
   (simülasyon).
-- **Harita:** saha planı ve bölgesel risk harita yerine tablo olarak gösterilir.
+- **Harita:** bölgesel risk, ilçe tablosunun yanında Elazığ haritasında gösterilir (zemin için internet gerekir); saha planı ise sıralı liste olarak kalır.
 - **Fotoğraftan laboratuvar sonucu okuma:** sonuçlar cihazın CSV dosyasından ya da elle girilir.
 - **Üretici hesabı açma ekranı:** örnek veride bir üretici hesabı (`uretici`) hazır gelir, ancak yeni üretici hesabını
   program içinden açan bir ekran yapılmadı.
@@ -541,7 +541,7 @@ dokunulmadı.
 
 - DevExpress deneme lisansı: açılışta deneme penceresi ve belgelerde deneme yazısı.
 - Kurulum dosyası imzasız; Akıllı Uygulama Denetimi açık bilgisayarlarda engellenir.
-- SMS, harita ve fotoğraftan okuma simülasyon ya da tablo düzeyinde kaldı.
+- SMS ve fotoğraftan okuma simülasyon düzeyinde kaldı; saha rotası haritada değil listede.
 
 **Tercih edilme sebebi.** Karma klinikler hem evcil hem çiftlik hayvanına bakar; piyasadaki programların çoğu bunlardan
 yalnız birine göre tasarlanmıştır. VetNexus arınma süresi, sürüye toplu aşı, tohumlama ve saha rotası gibi çiftlik

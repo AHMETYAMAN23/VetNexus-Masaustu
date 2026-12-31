@@ -4,6 +4,9 @@ namespace VetNexus.Business.Field;
 
 public sealed record RiskFarmRow(Guid Id, string Name, string Village, RiskLevel Level, double Score, string Reasons)
 {
+    /// <summary>İşletmenin haritadaki yeri; koordinatı girilmemişse null.</summary>
+    public GeoPoint? Location { get; init; }
+
     public int Percent => (int)Math.Round(Score * 100);
 }
 
@@ -38,7 +41,7 @@ internal sealed class RegionalRiskService(ServiceContext context) : ServiceBase(
     /// <summary>İlçenin riski en riskli işletmesininkidir; kaydı olmayan ilçe "Veri yok" görünür.</summary>
     private static RiskRegion Region(string district, List<FarmRisk> farms, DateOnly to)
     {
-        var rows = farms.OrderByDescending(f => f.Score).Select(f => new RiskFarmRow(f.Farm.Id, f.Farm.Name, f.Farm.Village, f.Level, f.Score, string.Join(" · ", f.Reasons))).ToList();
+        var rows = farms.OrderByDescending(f => f.Score).Select(f => new RiskFarmRow(f.Farm.Id, f.Farm.Name, f.Farm.Village, f.Level, f.Score, string.Join(" · ", f.Reasons)) { Location = f.Farm.Location }).ToList();
         var known = farms.Where(f => f.Level != RiskLevel.NoData).OrderByDescending(f => f.Score).ToList();
         if (known.Count == 0)
             return new RiskRegion(district, RiskLevel.NoData, 0, farms.Count == 0 ? "Kayıtlı işletme yok" : $"Son {RiskRules.NoDataDays} günde kayıt yok", null, rows);

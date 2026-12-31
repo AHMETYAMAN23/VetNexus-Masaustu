@@ -24,7 +24,7 @@ Kaynak: [ANALIZ.md](ANALIZ.md) (web kodundan çıkarılan envanter) ve `desktop/
 | Depo | Depo; Stok hareketleri; ATS dışa aktarım | Var | |
 | Arınma takvimi | Arınma takvimi | Var | Kurban kontrolü dahil |
 | Saha planı | Saha planı | Farklı | Rota haritada değil sıralı listede |
-| Risk haritası | Bölgesel risk | Farklı | Aynı hesap, harita yerine tablo; Leaflet web'e özgü |
+| Risk haritası | Bölgesel risk | Var | Aynı hesap; ilçe tablosunun yanında DevExpress MapControl ile OpenStreetMap haritası (web'de Leaflet) |
 | Antibiyogram | Antibiyogram ve direnç | Var | Direnç tablosu, en etkili üç antibiyotik |
 | Laboratuvar ve doğrulama | Laboratuvar | Farklı | CSV ve elle giriş var; fotoğraf/PDF okuma yok (görüntü modeli gerektirir) |
 | Müşteriler | Müşteriler | Farklı | Portal bağlantısı yok |
