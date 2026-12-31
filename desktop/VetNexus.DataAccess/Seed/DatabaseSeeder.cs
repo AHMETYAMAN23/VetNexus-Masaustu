@@ -7,6 +7,7 @@ public class DatabaseSeeder(IDbContextFactory<VetNexusDbContext> contextFactory,
     public void MigrateAndSeed(Func<string, string> hashPassword, DateOnly today)
     {
         using var db = contextFactory.CreateDbContext();
+        if (db.Database.GetConnectionString() is { } connection) LocalDbGuard.EnsureRunning(connection);
         AttachLeftoverFile(db);
         db.Database.Migrate();
         if (db.Set<User>().Any()) return;

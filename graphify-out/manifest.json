@@ -180,9 +180,9 @@
     "semantic_hash": "574801eaffe4236b991a556ddc1f1a37"
   },
   "desktop/VetNexus.DataAccess/Seed/DatabaseSeeder.cs": {
-    "mtime": 1798629918.8343608,
-    "seen": 1798630078.134493,
-    "ast_hash": "745ac263de4641e398bebe8a19e9a6c7",
+    "mtime": 1798702335.3258698,
+    "seen": 1798702491.1678662,
+    "ast_hash": "90c0f02d7b01400501700e98a14e46e2",
     "semantic_hash": ""
   },
   "desktop/VetNexus.DataAccess/Seed/DemoDataBuilder.Animals.cs": {
@@ -222,10 +222,10 @@
     "semantic_hash": "0aca5c1b8608733b79a427c8121e4b98"
   },
   "desktop/VetNexus.DataAccess/VetNexus.DataAccess.csproj": {
-    "mtime": 1797838693.2836068,
-    "seen": 1797840486.5707138,
-    "ast_hash": "fab6411209d8dd139c7b17fc28fe4eaf",
-    "semantic_hash": "fab6411209d8dd139c7b17fc28fe4eaf"
+    "mtime": 1798702339.4897835,
+    "seen": 1798702491.1678662,
+    "ast_hash": "890c31083ba97f1a38f61c8ec4518102",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.DataAccess/VetNexusDbContext.cs": {
     "mtime": 1797838707.3332136,
@@ -528,10 +528,10 @@
     "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Program.cs": {
-    "mtime": 1797871292.9976254,
-    "seen": 1797879460.8075886,
-    "ast_hash": "90d9c9b8e9855c51e6f2bd8d873f79c3",
-    "semantic_hash": "90d9c9b8e9855c51e6f2bd8d873f79c3"
+    "mtime": 1798702351.2699876,
+    "seen": 1798702491.1678662,
+    "ast_hash": "73808704e2f9697f0e52d46905d4b7d3",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/VetNexus.UI.csproj": {
     "mtime": 1797941462.418805,
@@ -876,10 +876,10 @@
     "semantic_hash": "1b0f90e66e3c27208e2129226223f86e"
   },
   "desktop/VetNexus.UI/Modules/People/CustomersPage.cs": {
-    "mtime": 1797844003.6611204,
-    "seen": 1797844418.6197937,
-    "ast_hash": "376a29ca7ac29f7893585b5c68c84658",
-    "semantic_hash": "376a29ca7ac29f7893585b5c68c84658"
+    "mtime": 1798692295.2954168,
+    "seen": 1798702491.1678662,
+    "ast_hash": "094a20dabb23325e91f6830d04e08d33",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.UI/Modules/People/FarmDialog.cs": {
     "mtime": 1797843301.9404964,
@@ -1722,10 +1722,10 @@
     "semantic_hash": "05ac29723f8f763b806aaee2ced1b7c9"
   },
   "desktop/VetNexus.UI/Assets/logo-light.png": {
-    "mtime": 1797875638.1860385,
-    "seen": 1797879460.8075886,
-    "ast_hash": "f982817ba2f930b1accfa02ae433e195",
-    "semantic_hash": "f982817ba2f930b1accfa02ae433e195"
+    "mtime": 1798648606.0049703,
+    "seen": 1798702491.1678662,
+    "ast_hash": "a35c07f6dc9265ab5bb16a4b6f8751f4",
+    "semantic_hash": ""
   },
   "desktop/VetNexus.Business/Ai/TriageAdviser.cs": {
     "mtime": 1797879570.6055107,
@@ -2187,6 +2187,54 @@
     "mtime": 1798632608.1043663,
     "seen": 1798632872.9358845,
     "ast_hash": "24ccef3eeee53b9f143a6a4dfd67eec1",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.DataAccess/Seed/LocalDbGuard.cs": {
+    "mtime": 1798702326.8997684,
+    "seen": 1798702491.1678662,
+    "ast_hash": "0275825dabd36569a7ea050132e3ca79",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.Tests/LocalDbGuardTests.cs": {
+    "mtime": 1798702364.3371341,
+    "seen": 1798702491.1678662,
+    "ast_hash": "b65d90a8492d0cdd8438b1341bbe67d9",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.UI/Assets/simge_uret.py": {
+    "mtime": 1798648598.3337374,
+    "seen": 1798702491.1678662,
+    "ast_hash": "81316510a6bcb198c0fb3284a0f6f0c1",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.UI/Common/SingleInstance.cs": {
+    "mtime": 1798702410.194524,
+    "seen": 1798702491.1678662,
+    "ast_hash": "ae6d9b3654bb3a01d8641d49b13dce2f",
+    "semantic_hash": ""
+  },
+  "docs/SUNUM-HAZIRLIK.md": {
+    "mtime": 1798692301.813482,
+    "seen": 1798702491.1678662,
+    "ast_hash": "3456b4c3e09b5573445593da65afda95",
+    "semantic_hash": ""
+  },
+  "docs/SISTEM-REHBERI.pdf": {
+    "mtime": 1798702208.7895584,
+    "seen": 1798702491.1678662,
+    "ast_hash": "a30fd6eea67791405c463f5fb4e948cb",
+    "semantic_hash": ""
+  },
+  "docs/SUNUM-RAPORU.pdf": {
+    "mtime": 1798699142.735894,
+    "seen": 1798702491.1678662,
+    "ast_hash": "e2b3edec9d85dbcb2ce2783a74eba41f",
+    "semantic_hash": ""
+  },
+  "desktop/VetNexus.UI/Assets/simge-kaynak.png": {
+    "mtime": 1798648605.6863835,
+    "seen": 1798702491.1678662,
+    "ast_hash": "6252cb4e463a98912e78ddc54af3c13c",
     "semantic_hash": ""
   }
 }

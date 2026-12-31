@@ -13,6 +13,15 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
+        // Simgeye üst üste tıklanınca açılan her kopya LocalDB'yi aynı anda başlatmaya çalışır ve örneği bozar;
+        // uygulama zaten açıksa onun penceresi öne getirilir.
+        using var single = new Mutex(true, SingleInstance.MutexName, out var isFirst);
+        if (!isFirst)
+        {
+            SingleInstance.ActivateRunning();
+            return;
+        }
+
         ApplicationConfiguration.Initialize();
         var culture = CultureInfo.GetCultureInfo("tr-TR");
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
